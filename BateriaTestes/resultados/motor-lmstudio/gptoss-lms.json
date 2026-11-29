@@ -1,0 +1,36 @@
+[
+  {
+    "label": "fit",
+    "args": "-fit on",
+    "load": 17,
+    "mem": {
+      "dedicated": 6875,
+      "shared": 5164
+    },
+    "pp": 96.8,
+    "ppTokens": 2152,
+    "tg": 7.1,
+    "memAfter": {
+      "dedicated": 6753,
+      "shared": 5321
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "perfil",
+    "args": "--n-cpu-moe 12 -ctk q8_0 -ctv q8_0 -fa on -t 6 -b 1024 -ub 512",
+    "load": 8,
+    "mem": {
+      "dedicated": 6002,
+      "shared": 1140
+    },
+    "pp": 44.1,
+    "ppTokens": 2152,
+    "tg": 20,
+    "memAfter": {
+      "dedicated": 6009,
+      "shared": 1279
+    },
+    "deviceLost": false
+  }
+]

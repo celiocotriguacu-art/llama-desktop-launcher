@@ -1,0 +1,14 @@
+[
+  {
+    "label": "fit",
+    "args": "-fit on --reasoning-effort low",
+    "error": "saiu ao carregar (1): 0.01.666.357 E srv    load_model: failed to load model, 'C:\\models\\Inkling-2-Mini-GGUF\\Inkling-2-Mini-UD-Q4_K_M.gguf': error loading model: unknown model architecture: 'inkling2_loop' | LMSTUDIO_STARTUP_ERROR:{\"schemaVersion\":1,\"code\":\"model_load_failed\",\"message\":\"error loading model: unknown model architecture: 'inkling2_loop'\"} | 0.01.667.419 E srv  llama_server: exiting due to model loading error",
+    "deviceLost": false
+  },
+  {
+    "label": "n19",
+    "args": "--n-cpu-moe 19 --reasoning-effort low",
+    "error": "saiu ao carregar (1): 0.00.856.167 E srv    load_model: failed to load model, 'C:\\models\\Inkling-2-Mini-GGUF\\Inkling-2-Mini-UD-Q4_K_M.gguf': error loading model: unknown model architecture: 'inkling2_loop' | LMSTUDIO_STARTUP_ERROR:{\"schemaVersion\":1,\"code\":\"model_load_failed\",\"message\":\"error loading model: unknown model architecture: 'inkling2_loop'\"} | 0.00.857.492 E srv  llama_server: exiting due to model loading error",
+    "deviceLost": false
+  }
+]

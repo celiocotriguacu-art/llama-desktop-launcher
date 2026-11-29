@@ -1,0 +1,13 @@
+{
+  "model": "C:\\models\\Ternary-Bonsai-2-27B-Heretic-GGUF\\Ternary-Bonsai-2-27B-Uncensored-Heretic-PTQ1_0.gguf",
+  "engine": "vulkan",
+  "loadFailed": "saiu com código 1",
+  "logTail": [
+    "0.04.578.255 E gguf_init_from_reader: failed to read tensor info\r",
+    "0.04.584.208 E llama_model_load: error loading model: llama_model_loader: failed to load model from C:\\models\\Ternary-Bonsai-2-27B-Heretic-GGUF\\Ternary-Bonsai-2-27B-Uncensored-Heretic-PTQ1_0.gguf\r",
+    "0.04.584.218 E llama_model_load_from_file_impl: failed to load model\r",
+    "0.04.584.239 E cmn  common_init_: failed to load model 'C:\\models\\Ternary-Bonsai-2-27B-Heretic-GGUF\\Ternary-Bonsai-2-27B-Uncensored-Heretic-PTQ1_0.gguf'\r",
+    "0.04.584.244 E srv    load_model: failed to load model, 'C:\\models\\Ternary-Bonsai-2-27B-Heretic-GGUF\\Ternary-Bonsai-2-27B-Uncensored-Heretic-PTQ1_0.gguf'\r",
+    "0.04.585.753 E srv  server_run_i: exiting due to model loading error\r"
+  ]
+}

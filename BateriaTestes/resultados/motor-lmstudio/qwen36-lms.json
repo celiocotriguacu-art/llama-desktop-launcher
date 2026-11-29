@@ -1,0 +1,73 @@
+[
+  {
+    "label": "fit",
+    "args": "-fit on",
+    "load": 74,
+    "mem": {
+      "dedicated": 6747,
+      "shared": 14750
+    },
+    "pp": 23.9,
+    "ppTokens": 2262,
+    "tg": 3.6,
+    "memAfter": {
+      "dedicated": 6802,
+      "shared": 14789
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n36mtpub512",
+    "args": "--n-cpu-moe 36 -ub 512 --spec-type draft-mtp",
+    "load": 15,
+    "mem": {
+      "dedicated": 4895,
+      "shared": 955
+    },
+    "pp": 66.7,
+    "ppTokens": 2262,
+    "tg": 14.8,
+    "accept": 0.5,
+    "memAfter": {
+      "dedicated": 4947,
+      "shared": 1001
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n34mtpub512",
+    "args": "--n-cpu-moe 34 -ub 512 --spec-type draft-mtp",
+    "load": 9,
+    "mem": {
+      "dedicated": 5827,
+      "shared": 957
+    },
+    "pp": 70.1,
+    "ppTokens": 2262,
+    "tg": 14.9,
+    "accept": 0.49,
+    "memAfter": {
+      "dedicated": 5879,
+      "shared": 1003
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n32mtpub512",
+    "args": "--n-cpu-moe 32 -ub 512 --spec-type draft-mtp",
+    "load": 9,
+    "mem": {
+      "dedicated": 6759,
+      "shared": 958
+    },
+    "pp": 74.3,
+    "ppTokens": 2262,
+    "tg": 15.5,
+    "accept": 0.5,
+    "memAfter": {
+      "dedicated": 6811,
+      "shared": 1006
+    },
+    "deviceLost": false
+  }
+]

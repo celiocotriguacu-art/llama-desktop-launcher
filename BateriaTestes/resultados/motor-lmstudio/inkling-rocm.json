@@ -1,0 +1,19 @@
+[
+  {
+    "label": "n19",
+    "args": "--n-cpu-moe 19 --reasoning-effort low",
+    "load": 20,
+    "mem": {
+      "dedicated": 6458,
+      "shared": 120
+    },
+    "pp": 75.9,
+    "ppTokens": 2317,
+    "tg": 8.6,
+    "memAfter": {
+      "dedicated": 6469,
+      "shared": 125
+    },
+    "deviceLost": false
+  }
+]

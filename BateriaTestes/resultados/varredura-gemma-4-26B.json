@@ -1,0 +1,223 @@
+[
+  {
+    "label": "fit",
+    "args": "-fit on",
+    "load": 73,
+    "mem": {
+      "dedicated": 6042,
+      "shared": 8748
+    },
+    "pp": 134.9,
+    "ppTokens": 2209,
+    "tg": 5.3,
+    "memAfter": {
+      "dedicated": 6171,
+      "shared": 8766
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n12",
+    "args": "--n-cpu-moe 12",
+    "load": 14,
+    "mem": {
+      "dedicated": 5987,
+      "shared": 4182
+    },
+    "pp": 109,
+    "ppTokens": 2209,
+    "tg": 9,
+    "memAfter": {
+      "dedicated": 6116,
+      "shared": 4201
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n14",
+    "args": "--n-cpu-moe 14",
+    "load": 17,
+    "mem": {
+      "dedicated": 6191,
+      "shared": 3158
+    },
+    "pp": 106.3,
+    "ppTokens": 2209,
+    "tg": 10.6,
+    "memAfter": {
+      "dedicated": 6320,
+      "shared": 3177
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n16",
+    "args": "--n-cpu-moe 16",
+    "load": 10,
+    "mem": {
+      "dedicated": 6139,
+      "shared": 2390
+    },
+    "pp": 108.2,
+    "ppTokens": 2209,
+    "tg": 12.1,
+    "memAfter": {
+      "dedicated": 6268,
+      "shared": 2409
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n18",
+    "args": "--n-cpu-moe 18",
+    "load": 9,
+    "mem": {
+      "dedicated": 6087,
+      "shared": 1622
+    },
+    "pp": 104.4,
+    "ppTokens": 2209,
+    "tg": 14.4,
+    "memAfter": {
+      "dedicated": 6216,
+      "shared": 1641
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n21",
+    "args": "--n-cpu-moe 21",
+    "load": 13,
+    "mem": {
+      "dedicated": 5909,
+      "shared": 570
+    },
+    "pp": 90.7,
+    "ppTokens": 2209,
+    "tg": 17.9,
+    "memAfter": {
+      "dedicated": 6039,
+      "shared": 589
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n23",
+    "args": "--n-cpu-moe 23",
+    "load": 8,
+    "mem": {
+      "dedicated": 5544,
+      "shared": 115
+    },
+    "pp": 207.5,
+    "ppTokens": 2209,
+    "tg": 17.9,
+    "memAfter": {
+      "dedicated": 5674,
+      "shared": 134
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n25",
+    "args": "--n-cpu-moe 25",
+    "load": 7,
+    "mem": {
+      "dedicated": 4724,
+      "shared": 115
+    },
+    "pp": 197.2,
+    "ppTokens": 2209,
+    "tg": 17,
+    "memAfter": {
+      "dedicated": 4854,
+      "shared": 134
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n27",
+    "args": "--n-cpu-moe 27",
+    "load": 7,
+    "mem": {
+      "dedicated": 3905,
+      "shared": 115
+    },
+    "pp": 184.2,
+    "ppTokens": 2209,
+    "tg": 16.3,
+    "memAfter": {
+      "dedicated": 4034,
+      "shared": 134
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n30",
+    "args": "--n-cpu-moe 30",
+    "load": 11,
+    "mem": {
+      "dedicated": 2675,
+      "shared": 115
+    },
+    "pp": 172.7,
+    "ppTokens": 2209,
+    "tg": 15.1,
+    "memAfter": {
+      "dedicated": 2804,
+      "shared": 134
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n22",
+    "args": "--n-cpu-moe 22",
+    "load": 8,
+    "mem": {
+      "dedicated": 5954,
+      "shared": 115
+    },
+    "pp": 219.6,
+    "ppTokens": 2209,
+    "tg": 18.8,
+    "memAfter": {
+      "dedicated": 6084,
+      "shared": 134
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n23ub512",
+    "args": "--n-cpu-moe 23 -ub 512",
+    "load": 8,
+    "mem": {
+      "dedicated": 5544,
+      "shared": 115
+    },
+    "pp": 215,
+    "ppTokens": 2209,
+    "tg": 18.8,
+    "memAfter": {
+      "dedicated": 5674,
+      "shared": 134
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n23ub512c16k",
+    "args": "--n-cpu-moe 23 -ub 512 -c 16384",
+    "load": 16,
+    "mem": {
+      "dedicated": 5629,
+      "shared": 119
+    },
+    "pp": 185.7,
+    "ppTokens": 2209,
+    "tg": 16.8,
+    "memAfter": {
+      "dedicated": 5758,
+      "shared": 138
+    },
+    "deviceLost": false
+  }
+]

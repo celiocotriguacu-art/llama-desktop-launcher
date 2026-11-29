@@ -1,0 +1,19 @@
+[
+  {
+    "label": "perfil",
+    "args": "--n-cpu-moe 12 -ctk q8_0 -ctv q8_0 -fa on -t 6 -b 1024 -ub 512",
+    "load": 11,
+    "mem": {
+      "dedicated": 6505,
+      "shared": 631
+    },
+    "pp": 275.6,
+    "ppTokens": 2152,
+    "tg": 24.8,
+    "memAfter": {
+      "dedicated": 6520,
+      "shared": 776
+    },
+    "deviceLost": false
+  }
+]

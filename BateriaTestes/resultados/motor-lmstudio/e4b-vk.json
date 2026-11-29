@@ -1,0 +1,19 @@
+[
+  {
+    "label": "perfil",
+    "args": "-ub 128 -fa off",
+    "load": 6,
+    "mem": {
+      "dedicated": 3204,
+      "shared": 553
+    },
+    "pp": 1204.6,
+    "ppTokens": 2209,
+    "tg": 44.6,
+    "memAfter": {
+      "dedicated": 3219,
+      "shared": 566
+    },
+    "deviceLost": false
+  }
+]

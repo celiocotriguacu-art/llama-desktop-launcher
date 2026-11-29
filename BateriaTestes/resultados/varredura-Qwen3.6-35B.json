@@ -1,0 +1,176 @@
+[
+  {
+    "label": "n30",
+    "args": "--n-cpu-moe 30",
+    "load": 21,
+    "mem": {
+      "dedicated": 6153,
+      "shared": 1503
+    },
+    "pp": 52.2,
+    "ppTokens": 2262,
+    "tg": 11.9,
+    "memAfter": {
+      "dedicated": 6241,
+      "shared": 1523
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n32",
+    "args": "--n-cpu-moe 32",
+    "load": 15,
+    "mem": {
+      "dedicated": 6229,
+      "shared": 495
+    },
+    "pp": 55.3,
+    "ppTokens": 2262,
+    "tg": 12.9,
+    "memAfter": {
+      "dedicated": 6317,
+      "shared": 515
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n34",
+    "args": "--n-cpu-moe 34",
+    "load": 13,
+    "mem": {
+      "dedicated": 5685,
+      "shared": 107
+    },
+    "pp": 70.8,
+    "ppTokens": 2262,
+    "tg": 16.8,
+    "memAfter": {
+      "dedicated": 5774,
+      "shared": 127
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n36",
+    "args": "--n-cpu-moe 36",
+    "load": 9,
+    "mem": {
+      "dedicated": 4754,
+      "shared": 107
+    },
+    "pp": 98.9,
+    "ppTokens": 2262,
+    "tg": 16.4,
+    "memAfter": {
+      "dedicated": 4842,
+      "shared": 127
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n38",
+    "args": "--n-cpu-moe 38",
+    "load": 12,
+    "mem": {
+      "dedicated": 3822,
+      "shared": 107
+    },
+    "pp": 107.3,
+    "ppTokens": 2262,
+    "tg": 16,
+    "memAfter": {
+      "dedicated": 3910,
+      "shared": 127
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n36mtp",
+    "args": "--n-cpu-moe 36 --spec-type draft-mtp",
+    "load": 10,
+    "mem": {
+      "dedicated": 5594,
+      "shared": 141
+    },
+    "pp": 109.3,
+    "ppTokens": 2262,
+    "tg": 22.2,
+    "accept": 0.51,
+    "memAfter": {
+      "dedicated": 5773,
+      "shared": 190
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n36ub512",
+    "args": "--n-cpu-moe 36 -ub 512",
+    "load": 8,
+    "mem": {
+      "dedicated": 4754,
+      "shared": 107
+    },
+    "pp": 108.7,
+    "ppTokens": 2262,
+    "tg": 16.4,
+    "memAfter": {
+      "dedicated": 4842,
+      "shared": 127
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n36mtpub512",
+    "args": "--n-cpu-moe 36 -ub 512 --spec-type draft-mtp",
+    "load": 14,
+    "mem": {
+      "dedicated": 5594,
+      "shared": 141
+    },
+    "pp": 111,
+    "ppTokens": 2262,
+    "tg": 22.2,
+    "accept": 0.51,
+    "memAfter": {
+      "dedicated": 5773,
+      "shared": 190
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n34mtp",
+    "args": "--n-cpu-moe 34 --spec-type draft-mtp",
+    "load": 11,
+    "mem": {
+      "dedicated": 6138,
+      "shared": 529
+    },
+    "pp": 52.9,
+    "ppTokens": 2262,
+    "tg": 19.8,
+    "accept": 0.58,
+    "memAfter": {
+      "dedicated": 6317,
+      "shared": 578
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n36mtpub512c16k",
+    "args": "--n-cpu-moe 36 -ub 512 --spec-type draft-mtp -c 16384",
+    "load": 27,
+    "mem": {
+      "dedicated": 5683,
+      "shared": 149
+    },
+    "pp": 75.1,
+    "ppTokens": 2262,
+    "tg": 20.6,
+    "accept": 0.51,
+    "memAfter": {
+      "dedicated": 5852,
+      "shared": 202
+    },
+    "deviceLost": false
+  }
+]

@@ -1,0 +1,199 @@
+{
+  "model": "C:\\models\\Kev-4B-GGUF\\Kev-4B-Q8_0.gguf",
+  "ctx": 12288,
+  "results": [
+    {
+      "id": "mat-percent",
+      "area": "Matemática",
+      "verdict": false,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "mat-problema",
+      "area": "Matemática",
+      "verdict": false,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "mat-juros",
+      "area": "Matemática",
+      "verdict": false,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "logica-ordem",
+      "area": "Lógica",
+      "verdict": false,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "logica-letras",
+      "area": "Lógica",
+      "verdict": false,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "logica-pegadinha",
+      "area": "Lógica",
+      "verdict": false,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "conhecimento-br",
+      "area": "Conhecimento",
+      "verdict": false,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "conhecimento-ciencia",
+      "area": "Conhecimento",
+      "verdict": false,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "formato-json",
+      "area": "Seguir instruções",
+      "verdict": false,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "formato-lista",
+      "area": "Seguir instruções",
+      "verdict": false,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "extracao",
+      "area": "Extração",
+      "verdict": false,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "ferramenta",
+      "area": "Uso de ferramentas",
+      "verdict": false,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "codigo-cpf",
+      "area": "Programação",
+      "verdict": false,
+      "detail": "    assert is_valid_cpf(\"529.982.247-25\")\r |            ^^^^^^^^^^^^\r | NameError: name 'is_valid_cpf' is not defined",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "codigo-bug",
+      "area": "Programação",
+      "verdict": false,
+      "detail": "    assert merge([[1,3],[2,6],[8,10],[15,18]])==[[1,6],[8,10],[15,18]]\r |            ^^^^^\r | NameError: name 'merge' is not defined",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "codigo-sql",
+      "area": "Programação",
+      "verdict": false,
+      "detail": "    assert [tuple(r)[:2] for r in rows]==[('Bruno',300.0),('Caio',120.0)], rows\r |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r | AssertionError: []",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "contexto-longo",
+      "area": "Contexto longo",
+      "verdict": false,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "escrita-email",
+      "area": "Escrita (avaliação manual)",
+      "verdict": null,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "traducao",
+      "area": "Tradução (avaliação manual)",
+      "verdict": null,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    },
+    {
+      "id": "resumo",
+      "area": "Resumo (avaliação manual)",
+      "verdict": null,
+      "detail": "",
+      "secs": 0,
+      "reasoningChars": 0,
+      "answer": "",
+      "error": "{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}"
+    }
+  ],
+  "engine": "vulkan",
+  "loadSecs": 8,
+  "args": "-fit on -c 12288 --alias modelo-local --host 127.0.0.1 --port 8097 --parallel 1"
+}
