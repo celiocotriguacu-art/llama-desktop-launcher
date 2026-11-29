@@ -1,0 +1,36 @@
+[
+  {
+    "label": "fit",
+    "args": "-fit on",
+    "load": 9,
+    "mem": {
+      "dedicated": 2927,
+      "shared": 917
+    },
+    "pp": 51.4,
+    "ppTokens": 2209,
+    "tg": 39.7,
+    "memAfter": {
+      "dedicated": 3060,
+      "shared": 952
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "perfil",
+    "args": "-ub 128 -fa off",
+    "load": 6,
+    "mem": {
+      "dedicated": 2932,
+      "shared": 814
+    },
+    "pp": 102.9,
+    "ppTokens": 2209,
+    "tg": 39.1,
+    "memAfter": {
+      "dedicated": 2936,
+      "shared": 849
+    },
+    "deviceLost": false
+  }
+]

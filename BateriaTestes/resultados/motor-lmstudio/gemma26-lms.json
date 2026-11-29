@@ -1,0 +1,64 @@
+[
+  {
+    "label": "fit",
+    "args": "-fit on",
+    "load": 63,
+    "mem": {
+      "dedicated": 6967,
+      "shared": 8168
+    },
+    "error": "HTTP 500 {\"error\":{\"code\":500,\"message\":\"decode() failed: vk::Queue::submit: ErrorDeviceLost\",\"type\":\"server_error\"}}",
+    "deviceLost": true
+  },
+  {
+    "label": "n23ub512",
+    "args": "--n-cpu-moe 23 -ub 512",
+    "load": 9,
+    "mem": {
+      "dedicated": 5184,
+      "shared": 868
+    },
+    "pp": 98.3,
+    "ppTokens": 2209,
+    "tg": 16.4,
+    "memAfter": {
+      "dedicated": 5266,
+      "shared": 916
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n21ub512",
+    "args": "--n-cpu-moe 21 -ub 512",
+    "load": 8,
+    "mem": {
+      "dedicated": 6004,
+      "shared": 870
+    },
+    "pp": 110.9,
+    "ppTokens": 2209,
+    "tg": 17.7,
+    "memAfter": {
+      "dedicated": 6086,
+      "shared": 919
+    },
+    "deviceLost": false
+  },
+  {
+    "label": "n19ub512",
+    "args": "--n-cpu-moe 19 -ub 512",
+    "load": 8,
+    "mem": {
+      "dedicated": 6696,
+      "shared": 998
+    },
+    "pp": 103.9,
+    "ppTokens": 2209,
+    "tg": 18.5,
+    "memAfter": {
+      "dedicated": 6778,
+      "shared": 1047
+    },
+    "deviceLost": false
+  }
+]
