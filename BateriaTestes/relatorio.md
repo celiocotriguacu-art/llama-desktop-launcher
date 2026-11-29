@@ -28,6 +28,24 @@ Data: 26/11/2026 · Máquina: RX 6600 8 GB + Ryzen 5 PRO 4650G, 32 GB DDR4.
 | 8 | Qwen3-Coder-30B-A3B (Q4_K_M) | 12/16 | 3/3 | 16,4 tok/s | 11,4 min | Código 3/3, mas erra contas e lógica simples |
 | 9 | Qwen3.5-9B (Q4_K_M) | 12/16 | 1/3 | 31,8 tok/s | 15,8 min | Raciocínio sem fim: 5 respostas cortadas no limite |
 
+### Ajustes usados
+
+Todos subiram com `-fit on -c 12288 --parallel 1` e, além disso, com os ajustes do perfil salvo no launcher. A linha completa de cada rodada está no campo `args` do JSON em `resultados/`.
+
+| Modelo | Motor | Ajustes do perfil |
+|---|---|---|
+| Inkling 2 Mini | ROCm b12675 | `-ncmoe 19`, 16K de contexto (rodou pelo servidor do launcher) |
+| gpt-oss-20b | Vulkan b12359 | `-dev Vulkan0 -ncmoe 12 -t 6 -b 1024 -ub 512 -ctk q8_0 -ctv q8_0 -fa on` |
+| Gemma 4 E4B | Vulkan b12359 | `-dev Vulkan0 -ub 128 -fa off` |
+| Gemma 4 E4B heretic | Vulkan b12359 | `-dev Vulkan0 -ub 128` |
+| Gemma 4 12B QAT | Vulkan b12359 | `-fitt 2048 -dev Vulkan0 -ub 128` |
+| Qwen3-30B-A3B | Vulkan b12359 | `-fitt 2048 -dev Vulkan0 -ub 512` |
+| Qwen3.8-27B | Vulkan b12359 | `-fitt 2048 -dev Vulkan0 -t 6 -b 512 -ub 128 -ctk q4_0 -ctv q4_0 -fa on` |
+| Qwen3-Coder-30B-A3B | Vulkan b12359 | `-dev Vulkan0 -ncmoe 32 -b 512 -ub 512 -ctk q4_0 -ctv q4_0` |
+| Qwen3.5-9B | Vulkan b12359 | `-fitt 2048 -dev Vulkan0 -t 6 -b 512 -ub 128 -ctk q4_0 -ctv q4_0 -fa on` (a rodada sem raciocínio acrescenta `--reasoning off`) |
+
+Os ajustes das seções de atualização (MoE otimizados, esforço do Inkling e Bonsai 2.5) estão em cada seção.
+
 ### Fora da classificação
 
 - **Kev-4B, Julia-1, Laya**: modelos de decisão. O servidor recusa gerar texto ("decision model without text generation, use /v1/systemone"); servem para classificar (como o MCP `decisoes`), não para conversar.
