@@ -1,0 +1,663 @@
+{
+  "motor": "vulkan-b13002",
+  "modelo": "Qwen4-35B-A3B-IQ4_XS.gguf",
+  "contexto": 12288,
+  "resultados": [
+    {
+      "rodada": "sweep",
+      "raciocinio": "off",
+      "label": "n30",
+      "args": "-dev Vulkan0 --n-cpu-moe 30",
+      "load": 37,
+      "mem": {
+        "dedicated": 5305,
+        "shared": 2382
+      },
+      "pp": 32.2,
+      "ppTokens": 2262,
+      "tg": 8.1,
+      "memAfter": {
+        "dedicated": 5365,
+        "shared": 2416
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep",
+      "raciocinio": "off",
+      "label": "n26",
+      "args": "-dev Vulkan0 --n-cpu-moe 26",
+      "load": 18,
+      "mem": {
+        "dedicated": 5375,
+        "shared": 3951
+      },
+      "pp": 32.1,
+      "ppTokens": 2262,
+      "tg": 6.3,
+      "memAfter": {
+        "dedicated": 5436,
+        "shared": 3992
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep",
+      "raciocinio": "off",
+      "label": "n28",
+      "args": "-dev Vulkan0 --n-cpu-moe 28",
+      "load": 22,
+      "mem": {
+        "dedicated": 5419,
+        "shared": 3087
+      },
+      "pp": 14.5,
+      "ppTokens": 2262,
+      "tg": 8.1,
+      "memAfter": {
+        "dedicated": 5433,
+        "shared": 3170
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep",
+      "raciocinio": "off",
+      "label": "n32",
+      "args": "-dev Vulkan0 --n-cpu-moe 32",
+      "load": 13,
+      "mem": {
+        "dedicated": 5476,
+        "shared": 1390
+      },
+      "pp": 31,
+      "ppTokens": 2262,
+      "tg": 8.8,
+      "memAfter": {
+        "dedicated": 5536,
+        "shared": 1424
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep",
+      "raciocinio": "off",
+      "label": "n34",
+      "args": "-dev Vulkan0 --n-cpu-moe 34",
+      "load": 13,
+      "mem": {
+        "dedicated": 5276,
+        "shared": 771
+      },
+      "pp": 29,
+      "ppTokens": 2262,
+      "tg": 9.9,
+      "memAfter": {
+        "dedicated": 5336,
+        "shared": 802
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep2",
+      "raciocinio": "off",
+      "label": "n34-lmnone",
+      "args": "-dev Vulkan0 --n-cpu-moe 34 -lm none",
+      "load": 27,
+      "mem": {
+        "dedicated": 5331,
+        "shared": 14643
+      },
+      "pp": 55.4,
+      "ppTokens": 2262,
+      "tg": 10.5,
+      "memAfter": {
+        "dedicated": 5390,
+        "shared": 14781
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep2",
+      "raciocinio": "off",
+      "label": "n34-lzon",
+      "args": "-dev Vulkan0 --n-cpu-moe 34 -lzm on",
+      "load": 16,
+      "mem": {
+        "dedicated": 5276,
+        "shared": 771
+      },
+      "pp": 43,
+      "ppTokens": 2262,
+      "tg": 10.7,
+      "memAfter": {
+        "dedicated": 5336,
+        "shared": 802
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep2",
+      "raciocinio": "off",
+      "label": "n36",
+      "args": "-dev Vulkan0 --n-cpu-moe 36",
+      "load": 11,
+      "mem": {
+        "dedicated": 4680,
+        "shared": 548
+      },
+      "pp": 96.5,
+      "ppTokens": 2262,
+      "tg": 14.6,
+      "memAfter": {
+        "dedicated": 4750,
+        "shared": 565
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep2",
+      "raciocinio": "off",
+      "label": "n38",
+      "args": "-dev Vulkan0 --n-cpu-moe 38",
+      "load": 12,
+      "mem": {
+        "dedicated": 3861,
+        "shared": 548
+      },
+      "pp": 93.2,
+      "ppTokens": 2262,
+      "tg": 14.3,
+      "memAfter": {
+        "dedicated": 3931,
+        "shared": 562
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep2",
+      "raciocinio": "off",
+      "label": "n34-mtp",
+      "args": "-dev Vulkan0 --n-cpu-moe 34 --spec-type draft-mtp",
+      "load": 14,
+      "mem": {
+        "dedicated": 5353,
+        "shared": 1374
+      },
+      "pp": 37.1,
+      "ppTokens": 2262,
+      "tg": 10.5,
+      "accept": 0.35,
+      "memAfter": {
+        "dedicated": 5426,
+        "shared": 1470
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep3",
+      "raciocinio": "off",
+      "label": "n40",
+      "args": "-dev Vulkan0 --n-cpu-moe 40",
+      "load": 9,
+      "mem": {
+        "dedicated": 3042,
+        "shared": 548
+      },
+      "pp": 90,
+      "ppTokens": 2262,
+      "tg": 14.6,
+      "memAfter": {
+        "dedicated": 3111,
+        "shared": 560
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep3",
+      "raciocinio": "off",
+      "label": "n35",
+      "args": "-dev Vulkan0 --n-cpu-moe 35",
+      "load": 8,
+      "mem": {
+        "dedicated": 5090,
+        "shared": 548
+      },
+      "pp": 142.5,
+      "ppTokens": 2262,
+      "tg": 15.1,
+      "memAfter": {
+        "dedicated": 5161,
+        "shared": 565
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep3",
+      "raciocinio": "off",
+      "label": "n37",
+      "args": "-dev Vulkan0 --n-cpu-moe 37",
+      "load": 7,
+      "mem": {
+        "dedicated": 4271,
+        "shared": 548
+      },
+      "pp": 140.2,
+      "ppTokens": 2262,
+      "tg": 14.8,
+      "memAfter": {
+        "dedicated": 4341,
+        "shared": 563
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep3",
+      "raciocinio": "off",
+      "label": "n36-lzon",
+      "args": "-dev Vulkan0 --n-cpu-moe 36 -lzm on",
+      "load": 8,
+      "mem": {
+        "dedicated": 4680,
+        "shared": 548
+      },
+      "pp": 144.4,
+      "ppTokens": 2262,
+      "tg": 15.3,
+      "memAfter": {
+        "dedicated": 4750,
+        "shared": 565
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep3",
+      "raciocinio": "off",
+      "label": "n36-mtp",
+      "args": "-dev Vulkan0 --n-cpu-moe 36 --spec-type draft-mtp",
+      "load": 8,
+      "mem": {
+        "dedicated": 5329,
+        "shared": 579
+      },
+      "pp": 140.1,
+      "ppTokens": 2262,
+      "tg": 15.9,
+      "accept": 0.35,
+      "memAfter": {
+        "dedicated": 5410,
+        "shared": 664
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep4",
+      "raciocinio": "off",
+      "label": "n36-base",
+      "args": "-dev Vulkan0 --n-cpu-moe 36",
+      "load": 25,
+      "mem": {
+        "dedicated": 4680,
+        "shared": 548
+      },
+      "pp": 95,
+      "ppTokens": 2262,
+      "tg": 14.5,
+      "memAfter": {
+        "dedicated": 4750,
+        "shared": 565
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep4",
+      "raciocinio": "off",
+      "label": "n36-t5",
+      "args": "-dev Vulkan0 --n-cpu-moe 36 -t 5",
+      "load": 12,
+      "mem": {
+        "dedicated": 4680,
+        "shared": 548
+      },
+      "pp": 69.1,
+      "ppTokens": 2262,
+      "tg": 14.9,
+      "memAfter": {
+        "dedicated": 4750,
+        "shared": 565
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep4",
+      "raciocinio": "off",
+      "label": "n36-t8",
+      "args": "-dev Vulkan0 --n-cpu-moe 36 -t 8",
+      "load": 13,
+      "mem": {
+        "dedicated": 4680,
+        "shared": 548
+      },
+      "pp": 67.4,
+      "ppTokens": 2262,
+      "tg": 14.8,
+      "memAfter": {
+        "dedicated": 4750,
+        "shared": 565
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep4",
+      "raciocinio": "off",
+      "label": "n36-ub1024",
+      "args": "-dev Vulkan0 --n-cpu-moe 36 -b 2048 -ub 1024",
+      "load": 13,
+      "mem": {
+        "dedicated": 4767,
+        "shared": 571
+      },
+      "pp": 79.3,
+      "ppTokens": 2262,
+      "tg": 13.4,
+      "memAfter": {
+        "dedicated": 4857,
+        "shared": 588
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep4",
+      "raciocinio": "off",
+      "label": "n36-ub2048",
+      "args": "-dev Vulkan0 --n-cpu-moe 36 -b 2048 -ub 2048",
+      "load": 13,
+      "mem": {
+        "dedicated": 5062,
+        "shared": 617
+      },
+      "pp": 88.2,
+      "ppTokens": 2262,
+      "tg": 14.3,
+      "memAfter": {
+        "dedicated": 5145,
+        "shared": 632
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep4",
+      "raciocinio": "off",
+      "label": "n36-fa",
+      "args": "-dev Vulkan0 --n-cpu-moe 36 -fa on",
+      "load": 13,
+      "mem": {
+        "dedicated": 4680,
+        "shared": 548
+      },
+      "pp": 79.1,
+      "ppTokens": 2262,
+      "tg": 15.1,
+      "memAfter": {
+        "dedicated": 4750,
+        "shared": 565
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep4",
+      "raciocinio": "off",
+      "label": "n34-fa-q8",
+      "args": "-dev Vulkan0 --n-cpu-moe 34 -fa on -ctk q8_0 -ctv q8_0",
+      "load": 13,
+      "mem": {
+        "dedicated": 5236,
+        "shared": 676
+      },
+      "pp": 93,
+      "ppTokens": 2262,
+      "tg": 11.5,
+      "memAfter": {
+        "dedicated": 5306,
+        "shared": 693
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep4",
+      "raciocinio": "off",
+      "label": "n33-fa-q8",
+      "args": "-dev Vulkan0 --n-cpu-moe 33 -fa on -ctk q8_0 -ctv q8_0",
+      "load": 12,
+      "mem": {
+        "dedicated": 5423,
+        "shared": 898
+      },
+      "pp": 39.1,
+      "ppTokens": 2262,
+      "tg": 9.8,
+      "memAfter": {
+        "dedicated": 5482,
+        "shared": 930
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep4-reason",
+      "raciocinio": "on",
+      "label": "n36-reason",
+      "args": "-dev Vulkan0 --n-cpu-moe 36",
+      "load": 12,
+      "mem": {
+        "dedicated": 4680,
+        "shared": 548
+      },
+      "pp": 86.6,
+      "ppTokens": 2262,
+      "tg": 13.4,
+      "memAfter": {
+        "dedicated": 4750,
+        "shared": 565
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep4-reason",
+      "raciocinio": "on",
+      "label": "n36-reason-mtp",
+      "args": "-dev Vulkan0 --n-cpu-moe 36 --spec-type draft-mtp",
+      "load": 12,
+      "mem": {
+        "dedicated": 5329,
+        "shared": 579
+      },
+      "pp": 101.8,
+      "ppTokens": 2262,
+      "tg": 14.8,
+      "accept": 0.39,
+      "memAfter": {
+        "dedicated": 5410,
+        "shared": 664
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep5-reason",
+      "raciocinio": "on",
+      "label": "r-base",
+      "args": "-dev Vulkan0 --n-cpu-moe 36",
+      "load": 8,
+      "mem": {
+        "dedicated": 4680,
+        "shared": 548
+      },
+      "pp": 132.5,
+      "ppTokens": 2262,
+      "tg": 15,
+      "memAfter": {
+        "dedicated": 4750,
+        "shared": 565
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep5-reason",
+      "raciocinio": "on",
+      "label": "r-mtp3",
+      "args": "-dev Vulkan0 --n-cpu-moe 36 --spec-type draft-mtp",
+      "load": 8,
+      "mem": {
+        "dedicated": 5329,
+        "shared": 579
+      },
+      "pp": 134.4,
+      "ppTokens": 2262,
+      "tg": 16.1,
+      "accept": 0.39,
+      "memAfter": {
+        "dedicated": 5322,
+        "shared": 752
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep5-reason",
+      "raciocinio": "on",
+      "label": "r-mtp2",
+      "args": "-dev Vulkan0 --n-cpu-moe 36 --spec-type draft-mtp --spec-draft-n-max 2",
+      "load": 10,
+      "mem": {
+        "dedicated": 5327,
+        "shared": 579
+      },
+      "pp": 119.6,
+      "ppTokens": 2262,
+      "tg": 18.2,
+      "accept": 0.55,
+      "memAfter": {
+        "dedicated": 5320,
+        "shared": 751
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep5-reason",
+      "raciocinio": "on",
+      "label": "r-mtp4",
+      "args": "-dev Vulkan0 --n-cpu-moe 36 --spec-type draft-mtp --spec-draft-n-max 4",
+      "load": 8,
+      "mem": {
+        "dedicated": 5330,
+        "shared": 579
+      },
+      "pp": 135.9,
+      "ppTokens": 2262,
+      "tg": 14.3,
+      "accept": 0.31,
+      "memAfter": {
+        "dedicated": 5323,
+        "shared": 753
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep5-reason",
+      "raciocinio": "on",
+      "label": "r-mtp3-fa",
+      "args": "-dev Vulkan0 --n-cpu-moe 36 --spec-type draft-mtp -fa on",
+      "load": 8,
+      "mem": {
+        "dedicated": 5329,
+        "shared": 579
+      },
+      "pp": 134.6,
+      "ppTokens": 2262,
+      "tg": 16.3,
+      "accept": 0.39,
+      "memAfter": {
+        "dedicated": 5322,
+        "shared": 752
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep5-reason",
+      "raciocinio": "on",
+      "label": "r-base-2",
+      "args": "-dev Vulkan0 --n-cpu-moe 36",
+      "load": 7,
+      "mem": {
+        "dedicated": 4680,
+        "shared": 548
+      },
+      "pp": 143.2,
+      "ppTokens": 2262,
+      "tg": 15.3,
+      "memAfter": {
+        "dedicated": 4750,
+        "shared": 565
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep6-reason",
+      "raciocinio": "on",
+      "label": "r-mtp1",
+      "args": "-dev Vulkan0 --n-cpu-moe 36 --spec-type draft-mtp --spec-draft-n-max 1",
+      "load": 8,
+      "mem": {
+        "dedicated": 5325,
+        "shared": 579
+      },
+      "pp": 136.8,
+      "ppTokens": 2262,
+      "tg": 18.7,
+      "accept": 0.73,
+      "memAfter": {
+        "dedicated": 5318,
+        "shared": 750
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep6-reason",
+      "raciocinio": "on",
+      "label": "r-mtp2-b",
+      "args": "-dev Vulkan0 --n-cpu-moe 36 --spec-type draft-mtp --spec-draft-n-max 2",
+      "load": 8,
+      "mem": {
+        "dedicated": 5327,
+        "shared": 579
+      },
+      "pp": 133.4,
+      "ppTokens": 2262,
+      "tg": 18,
+      "accept": 0.55,
+      "memAfter": {
+        "dedicated": 5320,
+        "shared": 751
+      },
+      "deviceLost": false
+    },
+    {
+      "rodada": "sweep7-ctx16k",
+      "raciocinio": "on",
+      "label": "r-mtp2-16k",
+      "args": "-dev Vulkan0 --n-cpu-moe 36 --spec-type draft-mtp --spec-draft-n-max 2 -c 16384",
+      "load": 8,
+      "mem": {
+        "dedicated": 5438,
+        "shared": 581
+      },
+      "pp": 135.1,
+      "ppTokens": 2262,
+      "tg": 18.8,
+      "accept": 0.55,
+      "memAfter": {
+        "dedicated": 5430,
+        "shared": 753
+      },
+      "deviceLost": false
+    }
+  ]
+}

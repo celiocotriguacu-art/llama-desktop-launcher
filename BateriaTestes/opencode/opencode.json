@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "bateria": {
+      "mode": "primary",
+      "description": "Responde perguntas da bateria de testes sem ferramentas do sistema",
+      "prompt": "Você é um assistente. Responda à pergunta do usuário diretamente.",
+      "tools": {
+        "*": false
+      }
+    }
+  }
+}

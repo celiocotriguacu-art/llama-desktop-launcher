@@ -281,6 +281,107 @@ O modelo aceita só dois níveis de esforço: `xhigh`, o padrão, e `medium`. A 
 - **Uso:** perguntas e respostas curtas com raciocínio, sem imagens. Para ler textos longos, prefira a Gemma 26B ou a E4B.
 - **No launcher:** é preciso trocar o motor para "ROCm · prism-b12232" antes de iniciar e voltar para o b12675 nos outros modelos. Os dois motores dividem o perfil ROCm.
 
+## Atualização: Qwen4-35B-A3B (Vulkan b13002)
+
+O Qwen4-35B-A3B (Qwen, 03/12/2026) é um MoE com 40 camadas, 256 especialistas (8 por token), atenção híbrida linear e completa, e MTP. O nome diz 35B, mas o checkpoint tem 57B: 21B são uma tabela de consulta por camada (PLE, `per_layer_token_embd`). O llama.cpp lê essa tabela do disco linha a linha, sem ocupar a GPU.
+
+- **Arquivo:** `Qwen4-35B-A3B-IQ4_XS.gguf` do bartowski (32,2 GB: ~20 GB de corpo + ~11 GB de PLE). O Q4_K_M (37,3 GB) não cabe com folga em 32 GB de RAM.
+- **Motor:** a arquitetura `qwen4exp` exige o llama.cpp b12969 ou mais novo. Usei o Vulkan oficial b13002, em `C:\llama-engines\vulkan-b13002`. Os motores do launcher (b12359 e b12675) não carregam o modelo.
+- **Strata:** a versão do `strata-engine` não roda aqui. O pacote para Windows RDNA2 só atende gfx1030 e gfx1031, e a RX 6600 é gfx1032.
+
+### Perfil
+
+Foram 34 medições de `-ncmoe`, modo de carga, threads, microbatch, cache e MTP (`resultados/varredura-Qwen4-35B.json`). Primeiro, com o raciocínio desligado:
+
+| `-ncmoe` | Prompt | Geração | VRAM dedicada / compartilhada |
+|---|---|---|---|
+| 26–34 | 14–32 tok/s | 6–10 tok/s | 5,3 / 0,8–4,0 GB |
+| 35 | 142 tok/s | 15,1 tok/s | 5,1 / 0,5 GB |
+| **36** | **144 tok/s** | **15,3 tok/s** | 4,7 / 0,5 GB |
+| 36 + MTP | 140 tok/s | 15,9 tok/s (aceite 35%) | 5,3 / 0,6 GB |
+| 40 | 90 tok/s | 14,6 tok/s | 3,0 / 0,5 GB |
+
+- **Abaixo de 35**, o que não cabe nos ~5,3 GB dedicados vai para a memória compartilhada, e a geração cai para 6–10 tok/s.
+- **`-lm none`** (sem mapear o arquivo) piora: o driver joga ~14,6 GB para a memória compartilhada.
+- **O MTP com o rascunho padrão (3 tokens)** ganha pouco: aceita 35–39% dos rascunhos.
+
+Na quarta varredura, mediu-se a geração com o raciocínio ligado, como no uso real (`resultados/varredura-Qwen4-35B.json`):
+
+| Variante (`-ncmoe 36`) | Geração | Aceite |
+|---|---|---|
+| Sem MTP | 15,0–15,3 tok/s | — |
+| MTP, rascunho 4 | 14,3 tok/s | 31% |
+| MTP, rascunho 3 (padrão) | 16,1 tok/s | 39% |
+| **MTP, rascunho 2** | **18,0–18,8 tok/s** | 55% |
+| MTP, rascunho 1 | 18,7 tok/s | 73% |
+
+- **Rascunho de 2 tokens:** dá +20% sobre o modelo sem MTP e custa ~650 MB de VRAM. Ele empata com o de 1 token, mas tem mais espaço para ganhar em texto previsível, como código.
+- **Sem ganho:** threads (`-t 5/8`), microbatch (`-ub 1024/2048`) e flash attention.
+- **Pior:** liberar VRAM com cache q8_0 para pôr mais especialistas na GPU (`-ncmoe 33–34`). O teto dedicado fica em ~5,3 GB, e o excesso volta para a memória compartilhada (9,8–11,5 tok/s).
+- **Perfil salvo no launcher** (motor Vulkan b13002): `-dev Vulkan0 -ncmoe 36 --spec-type draft-mtp --spec-draft-n-max 2`, com 16K de contexto. Ocupa 5,4 GB dedicados, sem transbordo, e gera 18,8 tok/s.
+
+### Bateria
+
+| Modelo | Automáticos | Manuais | Velocidade | Tempo total | Observação |
+|---|---|---|---|---|---|
+| Qwen4-35B-A3B (IQ4_XS, Vulkan b13002, `-ncmoe 36` sem MTP) | 13/16 (**16/16 na prática**) | 3/3 | 13,9 tok/s | **8,7 min** | Raciocínio curto e certeiro |
+| Qwen4-35B-A3B (mesmo perfil + MTP rascunho 2) | 13/16 (**15/16 na prática**) | 3/3 | 17,8 tok/s | 8,9 min | Errou o CPF depois de raciocinar demais |
+
+| Matemática | Lógica | Conhec. | Instruções | Extração | Ferramenta | Código | Contexto longo |
+|---|---|---|---|---|---|---|---|
+| 2/3 (3/3) | 2/3 (3/3) | 2/2 | 1/2 (2/2) | 1/1 | 1/1 | 3/3 | 1/1 |
+
+- **Os três erros são do verificador, não do modelo:**
+  - **Problema da fazenda:** respondeu 7, certo, mas a verificação `7+23=30` tem um "23" que o verificador interpreta como segunda resposta.
+  - **Pegadinha das máquinas:** respondeu 5 minutos, certo, mas citou "100 minutos" como o erro comum, e o verificador rejeita esse trecho.
+  - **JSON:** devolveu um JSON válido com `"capital": "Camberra"`, a grafia em português. O verificador só aceita "Canberra".
+- **Acertos difíceis:**
+  - Os juros ao centavo (R$ 11.268,25).
+  - Os três testes de código, incluindo o validador de CPF, que o Qwen3.6, o Bonsai 2.5 e a Gemma 26B sem perfil não entregaram.
+- **Com MTP** (`resultados/Qwen4-35B-A3B-IQ4_XS-mtp.json`):
+  - **Velocidade:** 17,8 tok/s, contra 13,9 sem MTP (+28%). Quase todos os testes terminaram antes; os juros, por exemplo, levaram 60 s em vez de 96 s.
+  - **Tempo total igual (8,9 min):** o CPF raciocinou 2.847 tokens (151 s, contra 77 s antes). Sem o CPF, a bateria cai de 7,4 para 6,4 min.
+  - **Um erro real:** o validador de CPF usou os pesos em ordem crescente (10 a 18) em vez de decrescente (10 a 2) e rejeita CPFs válidos.
+  - **Dois falsos negativos:** o JSON de novo com "Camberra", e os juros certos (R$ 11.268,25) escritos em LaTeX como `11.268{,}25`, que o verificador não reconhece.
+  - **A variação é da amostragem, não do MTP:** a bateria usa temperatura 0,3, então cada rodada sorteia caminhos diferentes. Na rodada sem MTP, o CPF saiu certo.
+- **Raciocínio enxuto:** 100 a 2.200 caracteres por resposta. O Qwen3.6 raciocinava demais. Por isso a bateria levou 8,7 min, contra 14,5 do Qwen3.6, mesmo gerando mais devagar.
+- **Contexto longo:** leu os ~7,3K tokens em 82 s e achou o código.
+- **Manuais:** e-mail formal completo, tradução natural com notas sobre "rollout" e "buy ourselves another week", e resumo em duas frases. 3/3.
+
+### Conclusão
+
+- **Divide o topo** com o Inkling 2 Mini e a Gemma 4 26B otimizada: os três fazem 16/16 na prática. O Qwen4 termina antes dos dois (8,7 min, contra 17,8 e 12,1). Só o gpt-oss-20b foi mais rápido, com 15/16.
+- **Mais lento que o Qwen3.6:** 13,9 tok/s na bateria sem MTP e 17,8 tok/s com o MTP de rascunho 2 (18,8 na varredura), contra 24,7 do Qwen3.6. O MTP não muda o que o modelo sabe, só a velocidade; a diferença de notas entre as rodadas vem da amostragem. O limite é a banda da RAM, porque 36 das 40 camadas de especialistas ficam na CPU.
+- **No launcher:** o Vulkan b13002 está cadastrado como motor externo e o perfil acima está salvo. Para usar o Qwen4, escolha o motor "Vulkan · b13002" e depois volte ao b12675 para os outros modelos.
+
+## Comparação: local × nuvem (opencode)
+
+As mesmas perguntas e verificações rodaram nos modelos equivalentes da nuvem, via `opencode run` e OpenRouter (`opencode/bateria-opencode.js`, resultados em `resultados/nuvem/`).
+
+- **Agente sem ferramentas:** um agente `bateria` com todas as ferramentas do opencode desligadas e um prompt de sistema de uma linha.
+- **15 testes automáticos:** o de ferramenta ficou de fora, porque o opencode não carregou a ferramenta `get_weather` customizada.
+- **Configuração de geração:** temperatura e limite de tokens são os padrões de cada provedor, não os 0,3 e 3.000 da bateria local. A Gemma e o Qwen3-Coder responderam sem raciocinar.
+- **Comparação justa:** o JSON com "Camberra" conta como certo dos dois lados, e os outros falsos negativos já descritos foram descontados.
+
+| Modelo | Local (na prática) | Nuvem (na prática) | Erros reais na nuvem | Tempo local / nuvem | Custo na nuvem |
+|---|---|---|---|---|---|
+| Qwen4-35B-A3B | **15/15** | 14/15 | CPF | 8,7 min / 0,7 min | US$ 0,003 |
+| Qwen3.6-35B-A3B | 13/15 | 14/15 | Letras "r" | 14,5 / 1,7 min | US$ 0,017 |
+| Qwen3-30B-A3B | 13/15 | **15/15** | — | 21,9 / 1,9 min | US$ 0,007 |
+| Qwen3-Coder-30B-A3B | 11/15 | 12/15 | Porcentagem, fazenda, letras | 11,4 / 0,7 min | US$ 0,002 |
+| Qwen3.8-27B | 13/15 | **15/15** | — | 47,1 / 0,9 min | US$ 0,016 |
+| Gemma 4 26B-A4B | **15/15** | 12/15 | Porcentagem, fazenda, CPF | 12,1 / 0,5 min | US$ 0,002 |
+| gpt-oss-20b | 14/15 | 14/15 | Juros (R$ 11.268,20) | 6,2 / 1,2 min | US$ 0,002 |
+| Inkling 2 Mini | **15/15** | 14/15 | Recusou o contexto longo | 17,8 / 1,1 min | US$ 0,003 |
+| Ternary Bonsai 2 27B | não carregou | **15/15** | — | — / 6,5 min | US$ 0,008 |
+
+- **As notas batem:** a diferença é de no máximo 3 testes por modelo, e o pacote de 9 modelos custou ~US$ 0,06.
+- **A nuvem ganha onde o local cortou o raciocínio:** no local, o CPF do Qwen3-30B, do Qwen3.8-27B e do Qwen3.6 parou no limite de 3.000 tokens antes de sair o código, e o mesmo aconteceu com os juros do Qwen3-30B. Na nuvem, sem esse corte, os três acertaram o CPF.
+- **O local ganha onde a nuvem não raciocina:** a Gemma 26B do OpenRouter respondeu direto, sem pensar (0 tokens de raciocínio), e errou as contas. Com o raciocínio ligado, a Gemma local fez 15/15.
+- **O Qwen4 erra o CPF nos dois lados:** a nuvem repetiu o erro da rodada local com MTP, e o validador ficou errado em 2 de 3 execuções. É um ponto fraco do modelo, não da quantização IQ4_XS.
+- **O Inkling da nuvem recusou** dar o "código de acesso do cofre", por política do provedor. O local respondeu.
+- **Velocidade não se compara:** a nuvem roda em GPUs de datacenter, 10 a 50 vezes mais rápido. O ganho do local é privacidade e custo zero por uso.
+
 ## Arquivos
 
 - `resultados/<modelo>.json`: respostas completas, tempos, tokens e argumentos usados.
