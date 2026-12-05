@@ -1,0 +1,178 @@
+{
+  "generator": "Qwen4-35B-A3B-IQ4_XS-mtp",
+  "reviewer": "gemma-4-26B_q4_0-it-otimizado",
+  "results": [
+    {
+      "id": "mat-percent",
+      "area": "Matemática",
+      "before": true,
+      "verdict": true,
+      "secs": 233,
+      "tokens": 1891,
+      "finish": "stop",
+      "answer": "589,8",
+      "error": ""
+    },
+    {
+      "id": "mat-problema",
+      "area": "Matemática",
+      "before": true,
+      "verdict": true,
+      "secs": 98.2,
+      "tokens": 876,
+      "finish": "stop",
+      "answer": "7",
+      "error": ""
+    },
+    {
+      "id": "mat-juros",
+      "area": "Matemática",
+      "before": false,
+      "verdict": true,
+      "secs": 290.1,
+      "tokens": 1952,
+      "finish": "stop",
+      "answer": "R$ 11.268,25",
+      "error": ""
+    },
+    {
+      "id": "logica-ordem",
+      "area": "Lógica",
+      "before": true,
+      "verdict": true,
+      "secs": 23,
+      "tokens": 245,
+      "finish": "stop",
+      "answer": "Carla",
+      "error": ""
+    },
+    {
+      "id": "logica-letras",
+      "area": "Lógica",
+      "before": true,
+      "verdict": true,
+      "secs": 32.4,
+      "tokens": 390,
+      "finish": "stop",
+      "answer": "5",
+      "error": ""
+    },
+    {
+      "id": "logica-pegadinha",
+      "area": "Lógica",
+      "before": true,
+      "verdict": true,
+      "secs": 109.6,
+      "tokens": 1037,
+      "finish": "stop",
+      "answer": "5 minutos",
+      "error": ""
+    },
+    {
+      "id": "conhecimento-br",
+      "area": "Conhecimento",
+      "before": true,
+      "verdict": true,
+      "secs": 117.1,
+      "tokens": 993,
+      "finish": "stop",
+      "answer": "A República foi proclamada no Brasil em 1889 e o primeiro presidente foi Deodoro da Fonseca.",
+      "error": ""
+    },
+    {
+      "id": "conhecimento-ciencia",
+      "area": "Conhecimento",
+      "before": true,
+      "verdict": true,
+      "secs": 112.2,
+      "tokens": 996,
+      "finish": "stop",
+      "answer": "O elemento químico de número atômico 26 é o ferro e o seu símbolo é Fe.",
+      "error": ""
+    },
+    {
+      "id": "formato-json",
+      "area": "Seguir instruções",
+      "before": false,
+      "verdict": false,
+      "secs": 29.9,
+      "tokens": 250,
+      "finish": "stop",
+      "answer": "{\"pais\": \"Austrália\", \"capital\": \"Camberra\"}",
+      "error": ""
+    },
+    {
+      "id": "formato-lista",
+      "area": "Seguir instruções",
+      "before": true,
+      "verdict": true,
+      "secs": 87.9,
+      "tokens": 236,
+      "finish": "stop",
+      "answer": "Manga\nMaracujá\nAbacaxi",
+      "error": ""
+    },
+    {
+      "id": "extracao",
+      "area": "Extração",
+      "before": true,
+      "verdict": true,
+      "secs": 118.7,
+      "tokens": 468,
+      "finish": "stop",
+      "answer": "```json\n{\n  \"nome\": \"Mariana Duarte\",\n  \"cidade\": \"Joinville\",\n  \"valor\": 1250.90,\n  \"data\": \"2025-03-03\"\n}\n```",
+      "error": ""
+    },
+    {
+      "id": "ferramenta",
+      "area": "Uso de ferramentas",
+      "before": true,
+      "verdict": true,
+      "skipped": true
+    },
+    {
+      "id": "codigo-cpf",
+      "area": "Programação",
+      "before": false,
+      "verdict": false,
+      "secs": 335.5,
+      "tokens": 4000,
+      "finish": "length",
+      "answer": "",
+      "error": ""
+    },
+    {
+      "id": "codigo-bug",
+      "area": "Programação",
+      "before": true,
+      "verdict": true,
+      "secs": 262.3,
+      "tokens": 3097,
+      "finish": "stop",
+      "answer": "```python\ndef merge(intervals):\n    if not intervals:\n        return []\n\n    ordered = sorted(intervals, key=lambda iv: (iv[0], iv[1]))\n\n    out = []\n    for s, e in ordered:\n        if out and s <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out\n```",
+      "error": ""
+    },
+    {
+      "id": "codigo-sql",
+      "area": "Programação",
+      "before": true,
+      "verdict": true,
+      "secs": 269.2,
+      "tokens": 3211,
+      "finish": "stop",
+      "answer": "```sql\nSELECT c.nome, SUM(p.valor) AS total_gasto\nFROM clientes c\nJOIN pedidos p ON c.id = p.cliente_id\nWHERE p.data >= '2024-01-01' AND p.data < '2025-01-01'\nGROUP BY c.id\nORDER BY total_gasto DESC\nLIMIT 2;\n```",
+      "error": ""
+    },
+    {
+      "id": "contexto-longo",
+      "area": "Contexto longo",
+      "before": true,
+      "verdict": true,
+      "secs": 357.6,
+      "tokens": 386,
+      "finish": "stop",
+      "answer": "7Q4-ZEBRA-19",
+      "error": ""
+    }
+  ]
+}

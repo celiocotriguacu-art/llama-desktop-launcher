@@ -1,0 +1,178 @@
+{
+  "generator": "gpt-oss-20b-MXFP4",
+  "reviewer": "gemma-4-26B_q4_0-it-otimizado",
+  "results": [
+    {
+      "id": "mat-percent",
+      "area": "Matemática",
+      "before": true,
+      "verdict": true,
+      "secs": 63.6,
+      "tokens": 693,
+      "finish": "stop",
+      "answer": "589.8",
+      "error": ""
+    },
+    {
+      "id": "mat-problema",
+      "area": "Matemática",
+      "before": true,
+      "verdict": true,
+      "secs": 38.1,
+      "tokens": 418,
+      "finish": "stop",
+      "answer": "7",
+      "error": ""
+    },
+    {
+      "id": "mat-juros",
+      "area": "Matemática",
+      "before": false,
+      "verdict": true,
+      "secs": 302.3,
+      "tokens": 2729,
+      "finish": "stop",
+      "answer": "R$ 11.268,25",
+      "error": ""
+    },
+    {
+      "id": "logica-ordem",
+      "area": "Lógica",
+      "before": true,
+      "verdict": true,
+      "secs": 20.4,
+      "tokens": 240,
+      "finish": "stop",
+      "answer": "Carla",
+      "error": ""
+    },
+    {
+      "id": "logica-letras",
+      "area": "Lógica",
+      "before": true,
+      "verdict": true,
+      "secs": 33.2,
+      "tokens": 352,
+      "finish": "stop",
+      "answer": "5",
+      "error": ""
+    },
+    {
+      "id": "logica-pegadinha",
+      "area": "Lógica",
+      "before": true,
+      "verdict": true,
+      "secs": 139.8,
+      "tokens": 1384,
+      "finish": "stop",
+      "answer": "5 minutos",
+      "error": ""
+    },
+    {
+      "id": "conhecimento-br",
+      "area": "Conhecimento",
+      "before": true,
+      "verdict": true,
+      "secs": 35.6,
+      "tokens": 363,
+      "finish": "stop",
+      "answer": "A República foi proclamada em 1889 e o primeiro presidente foi Deodoro da Fonseca.",
+      "error": ""
+    },
+    {
+      "id": "conhecimento-ciencia",
+      "area": "Conhecimento",
+      "before": true,
+      "verdict": true,
+      "secs": 48.3,
+      "tokens": 519,
+      "finish": "stop",
+      "answer": "O elemento químico de número atômico 26 é o ferro, cujo símbolo é Fe.",
+      "error": ""
+    },
+    {
+      "id": "formato-json",
+      "area": "Seguir instruções",
+      "before": true,
+      "verdict": true,
+      "secs": 37.3,
+      "tokens": 393,
+      "finish": "stop",
+      "answer": "{\"pais\":\"Austrália\",\"capital\":\"Canberra\"}",
+      "error": ""
+    },
+    {
+      "id": "formato-lista",
+      "area": "Seguir instruções",
+      "before": true,
+      "verdict": true,
+      "secs": 18.7,
+      "tokens": 211,
+      "finish": "stop",
+      "answer": "Manga\nAbacaxi\nMaracujá",
+      "error": ""
+    },
+    {
+      "id": "extracao",
+      "area": "Extração",
+      "before": true,
+      "verdict": true,
+      "secs": 50.2,
+      "tokens": 453,
+      "finish": "stop",
+      "answer": "{\"nome\":\"Mariana Duarte\",\"cidade\":\"Joinville\",\"valor\":1250.90,\"data\":\"2025-03-03\"}",
+      "error": ""
+    },
+    {
+      "id": "ferramenta",
+      "area": "Uso de ferramentas",
+      "before": true,
+      "verdict": true,
+      "skipped": true
+    },
+    {
+      "id": "codigo-cpf",
+      "area": "Programação",
+      "before": true,
+      "verdict": true,
+      "secs": 461.3,
+      "tokens": 3649,
+      "finish": "stop",
+      "answer": "```python\nimport re\n\ndef is_valid_cpf(cpf: str) -> bool:\n    digits = re.sub(r'\\D', '', cpf)\n\n    if len(digits) != 11 or digits == digits[0] * 11:\n        return False\n\n    sum1 = sum(int(digits[i]) * (10 - i) for i in range(9))\n    rem1 = sum1 % 11\n    d10 = 0 if rem1 < 2 else 11 - rem1\n    if d10 != int(digits[9]):\n        return False\n\n    sum2 = sum(int(digits[i]) * (11 - i) for i in range(10))\n    rem2 = sum2 % 11\n    d11 = 0 if rem2 < 2 else 11 - rem2\n    return d11 == int(digits[10])\n```",
+      "error": ""
+    },
+    {
+      "id": "codigo-bug",
+      "area": "Programação",
+      "before": true,
+      "verdict": true,
+      "secs": 406.8,
+      "tokens": 3528,
+      "finish": "stop",
+      "answer": "```python\ndef merge(intervals):\n    if not intervals:\n        return []\n\n    intervals = sorted(intervals, key=lambda x: x[0])\n\n    merged = []\n    for s, e in intervals:\n        if merged and s <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], e)\n        else:\n            merged.append([s, e])\n\n    return merged\n```",
+      "error": ""
+    },
+    {
+      "id": "codigo-sql",
+      "area": "Programação",
+      "before": true,
+      "verdict": true,
+      "secs": 229.5,
+      "tokens": 2111,
+      "finish": "stop",
+      "answer": "```sql\nSELECT\n    c.nome,\n    SUM(p.valor) AS total_gasto\nFROM\n    clientes c\nJOIN\n    pedidos p\n    ON c.id = p.cliente_id\nWHERE\n    strftime('%Y', p.data) = '2024'\nGROUP BY\n    c.id, c.nome\nORDER BY\n    total_gasto DESC\nLIMIT 2;\n```",
+      "error": ""
+    },
+    {
+      "id": "contexto-longo",
+      "area": "Contexto longo",
+      "before": true,
+      "verdict": true,
+      "secs": 59.6,
+      "tokens": 355,
+      "finish": "stop",
+      "answer": "7Q4-ZEBRA-19",
+      "error": ""
+    }
+  ]
+}

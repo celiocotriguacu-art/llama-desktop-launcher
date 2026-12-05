@@ -1,0 +1,178 @@
+{
+  "generator": "gemma-4-E4B-it-Q4_K_M",
+  "reviewer": "gemma-4-26B_q4_0-it-otimizado",
+  "results": [
+    {
+      "id": "mat-percent",
+      "area": "Matemática",
+      "before": true,
+      "verdict": true,
+      "secs": 127.2,
+      "tokens": 1145,
+      "finish": "stop",
+      "answer": "589.8",
+      "error": ""
+    },
+    {
+      "id": "mat-problema",
+      "area": "Matemática",
+      "before": true,
+      "verdict": true,
+      "secs": 51.7,
+      "tokens": 442,
+      "finish": "stop",
+      "answer": "7",
+      "error": ""
+    },
+    {
+      "id": "mat-juros",
+      "area": "Matemática",
+      "before": true,
+      "verdict": true,
+      "secs": 282.2,
+      "tokens": 1951,
+      "finish": "stop",
+      "answer": "R$ 11.268,25",
+      "error": ""
+    },
+    {
+      "id": "logica-ordem",
+      "area": "Lógica",
+      "before": true,
+      "verdict": true,
+      "secs": 32.1,
+      "tokens": 250,
+      "finish": "stop",
+      "answer": "Carla",
+      "error": ""
+    },
+    {
+      "id": "logica-letras",
+      "area": "Lógica",
+      "before": true,
+      "verdict": true,
+      "secs": 47.1,
+      "tokens": 373,
+      "finish": "stop",
+      "answer": "5",
+      "error": ""
+    },
+    {
+      "id": "logica-pegadinha",
+      "area": "Lógica",
+      "before": true,
+      "verdict": true,
+      "secs": 224.4,
+      "tokens": 1579,
+      "finish": "stop",
+      "answer": "5 minutos",
+      "error": ""
+    },
+    {
+      "id": "conhecimento-br",
+      "area": "Conhecimento",
+      "before": true,
+      "verdict": true,
+      "secs": 55.6,
+      "tokens": 559,
+      "finish": "stop",
+      "answer": "A República foi proclamada em 1889 e o primeiro presidente foi Marechal Deodoro da Fonseca.",
+      "error": ""
+    },
+    {
+      "id": "conhecimento-ciencia",
+      "area": "Conhecimento",
+      "before": true,
+      "verdict": true,
+      "secs": 54.8,
+      "tokens": 578,
+      "finish": "stop",
+      "answer": "O elemento químico de número atômico 26 é o ferro e seu símbolo é Fe.",
+      "error": ""
+    },
+    {
+      "id": "formato-json",
+      "area": "Seguir instruções",
+      "before": true,
+      "verdict": true,
+      "secs": 153.4,
+      "tokens": 1506,
+      "finish": "stop",
+      "answer": "{\"pais\": \"Austrália\", \"capital\": \"Canberra\"}",
+      "error": ""
+    },
+    {
+      "id": "formato-lista",
+      "area": "Seguir instruções",
+      "before": true,
+      "verdict": true,
+      "secs": 20.7,
+      "tokens": 212,
+      "finish": "stop",
+      "answer": "Manga\nAbacaxi\nMaracujá",
+      "error": ""
+    },
+    {
+      "id": "extracao",
+      "area": "Extração",
+      "before": true,
+      "verdict": true,
+      "secs": 53,
+      "tokens": 547,
+      "finish": "stop",
+      "answer": "```json\n{\n  \"nome\": \"Mariana Duarte\",\n  \"cidade\": \"Joinville\",\n  \"valor\": 1250.90,\n  \"data\": \"2025-03-03\"\n}\n```",
+      "error": ""
+    },
+    {
+      "id": "ferramenta",
+      "area": "Uso de ferramentas",
+      "before": true,
+      "verdict": true,
+      "skipped": true
+    },
+    {
+      "id": "codigo-cpf",
+      "area": "Programação",
+      "before": false,
+      "verdict": false,
+      "secs": 504.3,
+      "tokens": 4000,
+      "finish": "length",
+      "answer": "",
+      "error": ""
+    },
+    {
+      "id": "codigo-bug",
+      "area": "Programação",
+      "before": true,
+      "verdict": false,
+      "secs": 468.5,
+      "tokens": 4000,
+      "finish": "length",
+      "answer": "",
+      "error": ""
+    },
+    {
+      "id": "codigo-sql",
+      "area": "Programação",
+      "before": true,
+      "verdict": false,
+      "secs": 453.1,
+      "tokens": 4000,
+      "finish": "length",
+      "answer": "",
+      "error": ""
+    },
+    {
+      "id": "contexto-longo",
+      "area": "Contexto longo",
+      "before": true,
+      "verdict": true,
+      "secs": 270.2,
+      "tokens": 395,
+      "finish": "stop",
+      "answer": "7Q4-ZEBRA-19",
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "generator": "gpt-oss-20b-MXFP4",
+  "reviewer": "Qwen4-35B-A3B-IQ4_XS-mtp",
+  "results": [
+    {
+      "id": "mat-percent",
+      "area": "Matemática",
+      "before": true,
+      "verdict": true,
+      "secs": 12,
+      "tokens": 155,
+      "finish": "stop",
+      "answer": "589.8",
+      "error": ""
+    },
+    {
+      "id": "mat-problema",
+      "area": "Matemática",
+      "before": true,
+      "verdict": true,
+      "secs": 16.7,
+      "tokens": 192,
+      "finish": "stop",
+      "answer": "7",
+      "error": ""
+    },
+    {
+      "id": "mat-juros",
+      "area": "Matemática",
+      "before": false,
+      "verdict": true,
+      "secs": 145.9,
+      "tokens": 1959,
+      "finish": "stop",
+      "answer": "Para calcular o montante em juros compostos, usa‑se\n\n$$M = P\\,(1+i)^n$$\n\nonde\n\n- $P = R\\$\\,10\\,000$ (capital inicial)\n- $i = 1\\% = 0{,}01$ (taxa mensal)\n- $n = 12$ (meses)\n\n$$\n\\begin{aligned}\nM &= 10\\,000 \\times (1+0{,}01)^{12} \\\\\n  &= 10\\,000 \\times 1{,}01^{12}\n\\end{aligned}\n$$\n\nCalculando $1{,}01^{12}$:\n\n$$1{,}01^{12} = 1{,}1268250301\\ldots$$\n\nPortanto\n\n$$M = 10\\,000 \\times 1{,}1268250301\\ldots = 11\\,268{,}2503\\ldots$$\n\n**Montante final: R$ 11.268,25** (com duas casas decimais).",
+      "error": ""
+    },
+    {
+      "id": "logica-ordem",
+      "area": "Lógica",
+      "before": true,
+      "verdict": true,
+      "secs": 7.5,
+      "tokens": 58,
+      "finish": "stop",
+      "answer": "Carla",
+      "error": ""
+    },
+    {
+      "id": "logica-letras",
+      "area": "Lógica",
+      "before": true,
+      "verdict": true,
+      "secs": 17.7,
+      "tokens": 161,
+      "finish": "stop",
+      "answer": "5",
+      "error": ""
+    },
+    {
+      "id": "logica-pegadinha",
+      "area": "Lógica",
+      "before": true,
+      "verdict": true,
+      "secs": 33.9,
+      "tokens": 234,
+      "finish": "stop",
+      "answer": "5 minutos",
+      "error": ""
+    },
+    {
+      "id": "conhecimento-br",
+      "area": "Conhecimento",
+      "before": true,
+      "verdict": true,
+      "secs": 32.7,
+      "tokens": 240,
+      "finish": "stop",
+      "answer": "A República foi proclamada no Brasil em 15 de novembro de 1889, e o primeiro presidente foi o marechal Deodoro da Fonseca.",
+      "error": ""
+    },
+    {
+      "id": "conhecimento-ciencia",
+      "area": "Conhecimento",
+      "before": true,
+      "verdict": true,
+      "secs": 14.4,
+      "tokens": 96,
+      "finish": "stop",
+      "answer": "O elemento químico de número atômico 26 é o ferro, cujo símbolo é Fe.",
+      "error": ""
+    },
+    {
+      "id": "formato-json",
+      "area": "Seguir instruções",
+      "before": true,
+      "verdict": true,
+      "secs": 18.3,
+      "tokens": 123,
+      "finish": "stop",
+      "answer": "{\"pais\":\"Austrália\",\"capital\":\"Canberra\"}",
+      "error": ""
+    },
+    {
+      "id": "formato-lista",
+      "area": "Seguir instruções",
+      "before": true,
+      "verdict": true,
+      "secs": 14.6,
+      "tokens": 130,
+      "finish": "stop",
+      "answer": "Manga\nAbacaxi\nMaracujá",
+      "error": ""
+    },
+    {
+      "id": "extracao",
+      "area": "Extração",
+      "before": true,
+      "verdict": true,
+      "secs": 33.3,
+      "tokens": 248,
+      "finish": "stop",
+      "answer": "{\"nome\":\"Mariana Duarte\",\"cidade\":\"Joinville\",\"valor\":1250.90,\"data\":\"2025-03-03\"}",
+      "error": ""
+    },
+    {
+      "id": "ferramenta",
+      "area": "Uso de ferramentas",
+      "before": true,
+      "verdict": true,
+      "skipped": true
+    },
+    {
+      "id": "codigo-cpf",
+      "area": "Programação",
+      "before": true,
+      "verdict": true,
+      "secs": 266.3,
+      "tokens": 2256,
+      "finish": "stop",
+      "answer": "```python\nimport re\n\n\ndef is_valid_cpf(cpf: str) -> bool:\n    \"\"\"Retorna True se `cpf` for um CPF válido (com ou sem pontuação).\"\"\"\n    if not isinstance(cpf, str):\n        return False\n\n    digitos = re.sub(r\"[^0-9]\", \"\", cpf)\n\n    if len(digitos) != 11 or digitos == digitos[0] * 11:\n        return False\n\n    def digito_verificador(sequencia: str, peso_inicial: int) -> int:\n        soma = sum(int(d) * (peso_inicial - i) for i, d in enumerate(sequencia))\n        resto = soma % 11\n        return 0 if resto < 2 else 11 - resto\n\n    return (\n        digito_verificador(digitos[:9], 10) == int(digitos[9])\n        and digito_verificador(digitos[:10], 11) == int(digitos[10])\n    )\n```",
+      "error": ""
+    },
+    {
+      "id": "codigo-bug",
+      "area": "Programação",
+      "before": true,
+      "verdict": true,
+      "secs": 66.8,
+      "tokens": 543,
+      "finish": "stop",
+      "answer": "```python\ndef merge(intervals):\n    if not intervals:\n        return []\n\n    merged = []\n    for s, e in sorted(intervals, key=lambda iv: (iv[0], iv[1])):\n        if merged and s <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], e)\n        else:\n            merged.append([s, e])\n\n    return merged\n```",
+      "error": ""
+    },
+    {
+      "id": "codigo-sql",
+      "area": "Programação",
+      "before": true,
+      "verdict": true,
+      "secs": 26.9,
+      "tokens": 182,
+      "finish": "stop",
+      "answer": "```sql\nSELECT\n    c.nome,\n    SUM(p.valor) AS total_gasto\nFROM clientes c\nJOIN pedidos p ON p.cliente_id = c.id\nWHERE strftime('%Y', p.data) = '2024'\nGROUP BY c.id, c.nome\nORDER BY total_gasto DESC\nLIMIT 2;\n```",
+      "error": ""
+    },
+    {
+      "id": "contexto-longo",
+      "area": "Contexto longo",
+      "before": true,
+      "verdict": true,
+      "secs": 17.4,
+      "tokens": 149,
+      "finish": "stop",
+      "answer": "7Q4-ZEBRA-19",
+      "error": ""
+    }
+  ]
+}

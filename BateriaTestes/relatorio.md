@@ -382,6 +382,35 @@ As mesmas perguntas e verificações rodaram nos modelos equivalentes da nuvem, 
 - **O Inkling da nuvem recusou** dar o "código de acesso do cofre", por política do provedor. O local respondeu.
 - **Velocidade não se compara:** a nuvem roda em GPUs de datacenter, 10 a 50 vezes mais rápido. O ganho do local é privacidade e custo zero por uso.
 
+### Qwen4 com contexto maior (Vulkan b13002, MTP 2)
+
+| Contexto | -ncmoe | VRAM dedicada / compartilhada | Prompt (tok/s) | Geração (tok/s) |
+|---|---|---|---|---|
+| 16K | 36 | 5,4 / 0,6 GB | 129 | 18,8 |
+| 32K | 36 | 5,4 / 1,1 GB | 40 | 12,8 |
+| 32K | 37 | 5,5 / 0,6 GB | 21 | 18,1 |
+| 64K | 36 | 5,5 / 2,0 GB | 16 | 9,6 |
+| 64K | 38 | 5,4 / 1,3 GB | 38 | 12,2 |
+
+Com 32K, `-ncmoe 37` mantém a geração (~18 tok/s), mas o prompt fica bem mais lento. Com 64K, a memória transborda para a compartilhada e a geração cai para ~12 tok/s.
+
+## Combinações (gerar + revisar)
+
+Um modelo gera, outro revisa e reescreve a resposta final (`combinacoes.js`). Contagem sobre 15 testes, sem o de ferramenta.
+
+| Gerador | Revisor | Antes → depois | Revisão | Corrigiu | Piorou |
+|---|---|---|---|---|---|
+| Gemma 26B | Qwen4 (MTP) | 15 → 15 | 9 min | — | — |
+| Gemma E4B | Qwen4 (MTP) | 14 → 15 | 9 min | CPF | — |
+| gpt-oss-20b | Qwen4 (MTP) | 14 → 15 | 12 min | juros | — |
+| Qwen4 (MTP) | Gemma 26B (ROCm) | 12 → 13 | 41 min | juros | — |
+| gpt-oss-20b | Gemma 26B (ROCm) | 14 → 15 | 32 min | juros | — |
+| Gemma E4B | Gemma 26B (ROCm) | 14 → 12 | 47 min | — | bug, SQL |
+
+- O Qwen4 é o melhor revisor: nunca piorou uma resposta e revisa em ~10 min.
+- A Gemma 26B como revisora é 3 a 5 vezes mais lenta no ROCm e chegou a estragar duas respostas certas do E4B.
+- Combinação recomendada: **gpt-oss-20b ou Gemma E4B gerando rápido + Qwen4 revisando**.
+
 ## Arquivos
 
 - `resultados/<modelo>.json`: respostas completas, tempos, tokens e argumentos usados.

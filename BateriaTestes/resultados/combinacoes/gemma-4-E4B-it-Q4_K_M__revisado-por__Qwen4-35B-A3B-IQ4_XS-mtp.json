@@ -1,0 +1,178 @@
+{
+  "generator": "gemma-4-E4B-it-Q4_K_M",
+  "reviewer": "Qwen4-35B-A3B-IQ4_XS-mtp",
+  "results": [
+    {
+      "id": "mat-percent",
+      "area": "Matemática",
+      "before": true,
+      "verdict": true,
+      "secs": 14.8,
+      "tokens": 177,
+      "finish": "stop",
+      "answer": "589.8",
+      "error": ""
+    },
+    {
+      "id": "mat-problema",
+      "area": "Matemática",
+      "before": true,
+      "verdict": true,
+      "secs": 10.7,
+      "tokens": 161,
+      "finish": "stop",
+      "answer": "7",
+      "error": ""
+    },
+    {
+      "id": "mat-juros",
+      "area": "Matemática",
+      "before": true,
+      "verdict": true,
+      "secs": 141.6,
+      "tokens": 1911,
+      "finish": "stop",
+      "answer": "**Cálculo**\n\n$$M = C\\,(1+i)^n = 10.000 \\times (1{,}01)^{12}$$\n\n$(1{,}01)^{12} = 1{,}1268250301...$\n\n$$M = 10.000 \\times 1{,}1268250301 = 11.268{,}2503...$$\n\n**Resposta**\n\n**R$ 11.268,25**",
+      "error": ""
+    },
+    {
+      "id": "logica-ordem",
+      "area": "Lógica",
+      "before": true,
+      "verdict": true,
+      "secs": 6.2,
+      "tokens": 82,
+      "finish": "stop",
+      "answer": "Carla",
+      "error": ""
+    },
+    {
+      "id": "logica-letras",
+      "area": "Lógica",
+      "before": true,
+      "verdict": true,
+      "secs": 8.1,
+      "tokens": 114,
+      "finish": "stop",
+      "answer": "5",
+      "error": ""
+    },
+    {
+      "id": "logica-pegadinha",
+      "area": "Lógica",
+      "before": true,
+      "verdict": true,
+      "secs": 21.1,
+      "tokens": 232,
+      "finish": "stop",
+      "answer": "**5 minutos**\n\n**Por quê:**\n\n- 5 máquinas fazem 5 peças em 5 minutos → cada máquina faz **1 peça em 5 minutos**.\n- Com 100 máquinas trabalhando em paralelo, cada uma faz sua própria peça no mesmo ritmo: 100 peças em **5 minutos**.\n\nComo o número de máquinas e o número de peças crescem na mesma proporção (20 vezes mais em ambos os casos), o tempo não muda.",
+      "error": ""
+    },
+    {
+      "id": "conhecimento-br",
+      "area": "Conhecimento",
+      "before": true,
+      "verdict": true,
+      "secs": 20.6,
+      "tokens": 227,
+      "finish": "stop",
+      "answer": "A República foi proclamada no Brasil em 15 de novembro de 1889, e seu primeiro presidente foi o marechal Deodoro da Fonseca.",
+      "error": ""
+    },
+    {
+      "id": "conhecimento-ciencia",
+      "area": "Conhecimento",
+      "before": true,
+      "verdict": true,
+      "secs": 10.4,
+      "tokens": 97,
+      "finish": "stop",
+      "answer": "O elemento químico de número atômico 26 é o ferro, cujo símbolo é Fe.",
+      "error": ""
+    },
+    {
+      "id": "formato-json",
+      "area": "Seguir instruções",
+      "before": true,
+      "verdict": true,
+      "secs": 15.3,
+      "tokens": 161,
+      "finish": "stop",
+      "answer": "{\n  \"pais\": \"Austrália\",\n  \"capital\": \"Canberra\"\n}",
+      "error": ""
+    },
+    {
+      "id": "formato-lista",
+      "area": "Seguir instruções",
+      "before": true,
+      "verdict": true,
+      "secs": 11.4,
+      "tokens": 128,
+      "finish": "stop",
+      "answer": "Manga\nAbacaxi\nMaracujá",
+      "error": ""
+    },
+    {
+      "id": "extracao",
+      "area": "Extração",
+      "before": true,
+      "verdict": true,
+      "secs": 21.8,
+      "tokens": 314,
+      "finish": "stop",
+      "answer": "{\n  \"nome\": \"Mariana Duarte\",\n  \"cidade\": \"Joinville\",\n  \"valor\": 1250.90,\n  \"data\": \"2025-03-03\"\n}",
+      "error": ""
+    },
+    {
+      "id": "ferramenta",
+      "area": "Uso de ferramentas",
+      "before": true,
+      "verdict": true,
+      "skipped": true
+    },
+    {
+      "id": "codigo-cpf",
+      "area": "Programação",
+      "before": false,
+      "verdict": true,
+      "secs": 169.8,
+      "tokens": 2252,
+      "finish": "stop",
+      "answer": "```python\nimport re\n\n\ndef is_valid_cpf(cpf: str) -> bool:\n    \"\"\"Valida um CPF brasileiro, com ou sem pontuação.\"\"\"\n    if not isinstance(cpf, str):\n        return False\n\n    digitos = re.sub(r\"\\D\", \"\", cpf)\n\n    if len(digitos) != 11:\n        return False\n\n    if digitos[0] * 11 == digitos:\n        return False\n\n    def digito_verificador(base: str, peso_inicial: int) -> int:\n        soma = sum(int(d) * p for d, p in zip(base, range(peso_inicial, 1, -1)))\n        resto = soma % 11\n        return 0 if resto < 2 else 11 - resto\n\n    return (\n        digito_verificador(digitos[:9], 10) == int(digitos[9])\n        and digito_verificador(digitos[:10], 11) == int(digitos[10])\n    )\n```",
+      "error": ""
+    },
+    {
+      "id": "codigo-bug",
+      "area": "Programação",
+      "before": true,
+      "verdict": true,
+      "secs": 37.6,
+      "tokens": 407,
+      "finish": "stop",
+      "answer": "```python\ndef merge(intervals):\n    out = []\n    for s, e in sorted(intervals):\n        if out and s <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out\n```",
+      "error": ""
+    },
+    {
+      "id": "codigo-sql",
+      "area": "Programação",
+      "before": true,
+      "verdict": true,
+      "secs": 39.6,
+      "tokens": 457,
+      "finish": "stop",
+      "answer": "```sql\nSELECT\n    c.nome,\n    SUM(p.valor) AS total_gasto\nFROM clientes AS c\nJOIN pedidos AS p ON p.cliente_id = c.id\nWHERE p.data >= '2024-01-01' AND p.data < '2025-01-01'\nGROUP BY c.id, c.nome\nORDER BY total_gasto DESC\nLIMIT 2;\n```",
+      "error": ""
+    },
+    {
+      "id": "contexto-longo",
+      "area": "Contexto longo",
+      "before": true,
+      "verdict": true,
+      "secs": 9.5,
+      "tokens": 117,
+      "finish": "stop",
+      "answer": "7Q4-ZEBRA-19",
+      "error": ""
+    }
+  ]
+}
