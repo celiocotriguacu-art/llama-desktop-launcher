@@ -6,12 +6,14 @@ let snapshot,activePath='',currentView=null,guidance=null,updateState=null;
 
 function showView(view){
   currentView=view;
-  for(const name of ['llama','models','settings'])$(`${name}-view`).hidden=name!==view;
+  for(const name of ['llama','models','monitor','settings'])$(`${name}-view`).hidden=name!==view;
   $('nav-llama').classList.toggle('active',view==='llama');
   $('nav-models').classList.toggle('active',view==='models');
   $('nav-settings').classList.toggle('active',view==='settings');
+  $('nav-monitor').classList.toggle('active',view==='monitor');
+  monitorTick();
 }
-function message(text,error=false){const box=currentView==='settings'?$('settings-message'):$('message');box.textContent=text;box.classList.toggle('error',error);}
+function message(text,error=false){const box=currentView==='settings'?$('settings-message'):currentView==='monitor'?$('monitor-message'):$('message');box.textContent=text;box.classList.toggle('error',error);}
 async function action(fn){try{await fn();}catch(e){message(e.message||String(e),true);}}
 // Painel de parâmetros montado a partir do esquema do motor do modelo (params.ts no processo principal).
 // Valor '' = automático. Campos que não se aplicam ficam recolhidos, com o motivo, e vão vazios ao salvar.
@@ -223,7 +225,7 @@ async function refresh(preferred?: string){snapshot=await window.llama.state();c
   await loadGuidance();
 }
 
-$('nav-llama').onclick=()=>showView('llama');$('nav-models').onclick=()=>showView('models');$('nav-settings').onclick=()=>showView('settings');$('open-settings').onclick=()=>showView('settings');$('open-models').onclick=()=>showView('models');
+$('nav-llama').onclick=()=>showView('llama');$('nav-monitor').onclick=()=>showView('monitor');$('nav-models').onclick=()=>showView('models');$('nav-settings').onclick=()=>showView('settings');$('open-settings').onclick=()=>showView('settings');$('open-models').onclick=()=>showView('models');
 $('finish-setup').onclick=()=>action(async()=>{await window.llama.completeSetup();await refresh();showView('llama');});
 $('model').addEventListener('change',()=>{if(!discardEdits()){restorePicks();return;}const path=$('model').value;$('settings-model').value=path;updateModelDetail();if(path)action(()=>window.llama.selectModel(path));});$('settings-model').addEventListener('change',()=>{if(!discardEdits()){restorePicks();return;}const path=$('settings-model').value;$('model').value=path;$('settings-engine').value='';updateModelDetail();if(path)action(()=>window.llama.selectModel(path));});
 $('settings-engine').addEventListener('change',()=>{if(!discardEdits()){restorePicks();return;}updateModelDetail();});
@@ -567,4 +569,53 @@ theme=applyTheme(theme);
 $('theme-toggle').onclick=()=>{theme=applyTheme(THEMES[(THEMES.findIndex(([id])=>id===theme)+1)%THEMES.length][0]);};
 setupDescriptions();
 refresh().catch(e=>message(e.message,true));
+
+// Tela Monitor: lê o processo principal a cada 3 s só enquanto está aberta.
+let monitorTimer: any=null,monitorBusy=false;
+const mb=(v)=>v==null?'—':v>=1024?`${(v/1024).toFixed(1).replace('.',',')} GB`:`${Math.round(v)} MB`;
+const when=(iso)=>{if(!iso)return '—';const d=new Date(iso);const s=Math.max(0,Math.round((Date.now()-d.getTime())/1000));const ago=s<60?`${s} s`:s<3600?`${Math.floor(s/60)} min`:`${Math.floor(s/3600)} h ${Math.floor(s%3600/60)} min`;return `${d.toLocaleTimeString()} (há ${ago})`;};
+function cell(row,text){const td=document.createElement('td');td.textContent=text;row.appendChild(td);return td;}
+function button(td,label,cls,fn){const b=document.createElement('button');b.className=`${cls} small`;b.textContent=label;b.onclick=()=>action(fn);td.appendChild(b);}
+function tile(title,value,detail,ratio){const box=document.createElement('div');const t=document.createElement('small');t.textContent=title;const v=document.createElement('b');v.textContent=value;box.append(t,v);if(detail){const d=document.createElement('small');d.textContent=detail;box.appendChild(d);}if(ratio!=null){const m=document.createElement('div');m.className='meter';const i=document.createElement('i');i.style.width=`${Math.min(100,Math.max(0,ratio*100)).toFixed(0)}%`;m.appendChild(i);box.appendChild(m);}return box;}
+function emptyRow(body,cols,text){const r=document.createElement('tr');const td=cell(r,text);td.colSpan=cols;td.style.textAlign='left';body.appendChild(r);}
+function renderMonitor(m){renderCloud({cloud:{...(snapshotCloud||{}),running:!!m.cloud,endpoint:m.cloud?.endpoint||null}});
+  $('monitor-time').textContent=`Lido às ${new Date(m.at).toLocaleTimeString()}`;$('monitor-note').textContent=m.note||'';
+  const res=$('monitor-resources');res.replaceChildren();
+  if(m.ram)res.appendChild(tile('RAM',`${mb(m.ram.used)} de ${mb(m.ram.total)}`,null,m.ram.used/m.ram.total));
+  if(m.cpu!=null)res.appendChild(tile('CPU',`${Math.round(m.cpu)}%`,null,m.cpu/100));
+  for(const a of m.adapters){res.appendChild(tile(a.name,`${mb(a.dedicated)} dedicada`,`de ${mb(a.total)} · compartilhada em uso ${mb(a.shared)}`,a.total>0?a.dedicated/a.total:null));}
+  const pb=$('monitor-processes');pb.replaceChildren();
+  for(const p of m.processes){const r=document.createElement('tr');cell(r,String(p.pid));cell(r,p.label);cell(r,mb(p.workingSet));cell(r,mb(p.gpu));cell(r,mb(p.gpuShared));cell(r,when(p.started));const td=cell(r,'');if(p.role)button(td,'Encerrar processo','danger',async()=>{if(await window.llama.monitorKill(p.pid)){message(`PID ${p.pid} encerrado.`);monitorTick(true);}});else td.textContent='não gerenciado';pb.appendChild(r);}
+  if(!m.processes.length)emptyRow(pb,7,m.platform==='win32'?'Nenhum llama-server em execução.':'Lista de processos disponível no Windows.');
+  const sb=$('monitor-slots');sb.replaceChildren();
+  const label=(role)=>m.servers.find(s=>s.role===role)?.label||role;
+  for(const s of m.slots){const r=document.createElement('tr');cell(r,label(s.role));cell(r,String(s.id));cell(r,s.busy?'Ocupado':'Livre');cell(r,s.task==null?'—':String(s.task));cell(r,s.busy?String(s.decoded):'—');cell(r,s.speed==null?'—':String(s.speed).replace('.',','));cell(r,s.context?String(s.context):'—');const td=cell(r,'');button(td,'Limpar slot','ghost',async()=>{const x=await window.llama.monitorEraseSlot(s.role,s.id);message(x.ok?`Slot ${s.id} limpo.`:`O llama-server respondeu ${x.status}: ${x.text}`,!x.ok);});sb.appendChild(r);}
+  for(const e of m.slotErrors)emptyRow(sb,8,`${label(e.role)}: ${e.error}`);
+  if(!m.slots.length&&!m.slotErrors.length)emptyRow(sb,8,'Nenhum servidor do launcher com /slots em execução.');
+  const cb=$('monitor-connections');cb.replaceChildren();
+  const kinds={control:'API de controle',proxy:'Proxy de rede',share:'Acesso compartilhado',cloud:'Ponte de nuvem'};
+  for(const c of m.proxied){const r=document.createElement('tr');cell(r,`${kinds[c.kind]||c.kind} · porta ${c.localPort}`);cell(r,`${c.remoteAddress}:${c.remotePort}`);cell(r,when(c.since));const td=cell(r,'');button(td,'Derrubar conexão','danger',async()=>{if(!confirm(`Derrubar a conexão de ${c.remoteAddress}:${c.remotePort}? O pedido em andamento será interrompido.`))return;await window.llama.monitorDropConnection(c.id);message('Conexão derrubada.');monitorTick(true);});cb.appendChild(r);}
+  for(const c of m.connections){const r=document.createElement('tr');cell(r,`${c.label} · porta ${c.localPort}`);cell(r,`${c.remoteAddress}:${c.remotePort}`);cell(r,when(c.since));cell(r,'direta');cb.appendChild(r);}
+  if(!m.proxied.length&&!m.connections.length)emptyRow(cb,4,'Nenhuma conexão ativa.');
+  const qb=$('monitor-cloud');qb.replaceChildren();$('monitor-cloud-info').textContent=m.cloud?`${m.cloud.endpoint} · até ${m.cloud.limit} ao mesmo tempo`:'Ponte desligada';
+  for(const j of m.cloud?.jobs||[]){const r=document.createElement('tr');cell(r,String(j.id));cell(r,j.model);cell(r,j.client);cell(r,j.state==='running'?'Em andamento':'Na fila');cell(r,j.pid?String(j.pid):'—');cell(r,when(j.since));const td=cell(r,'');button(td,'Cancelar pedido','danger',async()=>{if(!confirm(`Cancelar o pedido ${j.id} (${j.model}) de ${j.client}?`))return;await window.llama.monitorCancelCloud(j.id);message('Pedido cancelado.');monitorTick(true);});qb.appendChild(r);}
+  if(!(m.cloud?.jobs||[]).length)emptyRow(qb,7,m.cloud?'Nenhum pedido em andamento.':'Ligue a ponte na tela Llama.');
+}
+async function monitorTick(force=false){
+  clearTimeout(monitorTimer);monitorTimer=null;
+  if(currentView!=='monitor')return;
+  if(!monitorBusy){monitorBusy=true;try{renderMonitor(await window.llama.monitorSnapshot());}catch(e){message(e.message||String(e),true);}finally{monitorBusy=false;}}
+  if(currentView==='monitor'&&$('monitor-auto').checked)monitorTimer=setTimeout(()=>monitorTick(),3000);
+}
+$('monitor-refresh').onclick=()=>monitorTick(true);$('monitor-auto').onchange=()=>monitorTick(true);
+// Cartão da ponte de nuvem (opencode).
+let snapshotCloud=null;
+function cloudMessage(text,error=false){const box=$('cloud-message');box.textContent=text;box.classList.toggle('error',error);}
+function renderCloud(st){const c=st?.cloud;if(!c)return;if('models' in c)snapshotCloud=c;$('cloud-badge').textContent=c.running?'Ligada':'Desligada';$('cloud-start').hidden=c.running;$('cloud-stop').hidden=!c.running;$('cloud-copy-endpoint').hidden=!c.running;$('cloud-endpoint').hidden=!c.running;$('cloud-endpoint').textContent=c.endpoint?`API: ${c.endpoint}`:'';$('cloud-models').disabled=c.running;if(document.activeElement!==$('cloud-models')&&!$('cloud-models').value)$('cloud-models').value=c.models||'';if(c.opencode===false&&!c.running)cloudMessage('opencode não encontrado no PATH.',true);}
+const cloudAction=fn=>async()=>{try{await fn();}catch(e){cloudMessage(e.message||String(e),true);}};
+$('cloud-start').onclick=cloudAction(async()=>{renderCloud(await window.llama.cloudStart($('cloud-models').value));cloudMessage('Ponte ligada. No cliente, use o link da API e a chave do launcher.');});
+$('cloud-stop').onclick=cloudAction(async()=>{renderCloud(await window.llama.cloudStop());cloudMessage('Ponte desligada; pedidos em andamento foram cancelados.');});
+$('cloud-copy-endpoint').onclick=cloudAction(async()=>{await window.llama.cloudCopyEndpoint();cloudMessage('Link da API copiado.');});
+$('cloud-copy-key').onclick=cloudAction(async()=>{await window.llama.copyKey();cloudMessage('Chave copiada.');});
+window.llama.state().then(renderCloud).catch(()=>{});
 })();
