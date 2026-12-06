@@ -352,7 +352,7 @@
       "file_type": "code",
       "norm_label": "audiomodel",
       "source_file": "src/audio.ts",
-      "source_location": "L13"
+      "source_location": "L16"
     },
     {
       "id": "src_control_api_controlerror",
@@ -1989,7 +1989,7 @@
       "file_type": "code",
       "norm_label": "makecollapsible()",
       "source_file": "src/renderer.ts",
-      "source_location": "L640"
+      "source_location": "L641"
     },
     {
       "id": "src_renderer_message",
@@ -2736,30 +2736,6 @@
       "source_location": "L93"
     },
     {
-      "id": "src_engines_enginecatalog",
-      "label": "engineCatalog()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 100,
-      "community_name": "engines.ts",
-      "file_type": "code",
-      "norm_label": "enginecatalog()",
-      "source_file": "src/engines.ts",
-      "source_location": "L26"
-    },
-    {
-      "id": "src_engines_engineinfo",
-      "label": "engineInfo()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 100,
-      "community_name": "engines.ts",
-      "file_type": "code",
-      "norm_label": "engineinfo()",
-      "source_file": "src/engines.ts",
-      "source_location": "L36"
-    },
-    {
       "id": "src_engines_installvllm",
       "label": "installVllm()",
       "_callable": true,
@@ -2844,6 +2820,18 @@
       "source_location": "L168"
     },
     {
+      "id": "src_engines_stopcommand",
+      "label": "stopCommand()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 100,
+      "community_name": "engines.ts",
+      "file_type": "code",
+      "norm_label": "stopcommand()",
+      "source_file": "src/engines.ts",
+      "source_location": "L212"
+    },
+    {
       "id": "src_engines_stratapython",
       "label": "strataPython()",
       "_callable": true,
@@ -2892,18 +2880,6 @@
       "source_location": "L45"
     },
     {
-      "id": "src_engines_vllmmode",
-      "label": "vllmMode()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 100,
-      "community_name": "engines.ts",
-      "file_type": "code",
-      "norm_label": "vllmmode()",
-      "source_file": "src/engines.ts",
-      "source_location": "L25"
-    },
-    {
       "id": "src_engines_vllmvenvready",
       "label": "vllmVenvReady()",
       "_callable": true,
@@ -2916,40 +2892,52 @@
       "source_location": "L44"
     },
     {
-      "id": "src_main_engineready",
-      "label": "engineReady()",
+      "id": "src_core_argsformodel",
+      "label": "argsForModel()",
       "_callable": true,
       "_origin": "ast",
-      "community": 100,
-      "community_name": "engines.ts",
+      "community": 101,
+      "community_name": "profile_import.ts",
       "file_type": "code",
-      "norm_label": "engineready()",
-      "source_file": "src/main.ts",
-      "source_location": "L108"
+      "norm_label": "argsformodel()",
+      "source_file": "src/core.ts",
+      "source_location": "L15"
     },
     {
-      "id": "src_main_enginestatus",
-      "label": "engineStatus()",
+      "id": "src_core_validatesettings",
+      "label": "validateSettings()",
       "_callable": true,
       "_origin": "ast",
-      "community": 100,
-      "community_name": "engines.ts",
+      "community": 101,
+      "community_name": "profile_import.ts",
       "file_type": "code",
-      "norm_label": "enginestatus()",
-      "source_file": "src/main.ts",
-      "source_location": "L114"
+      "norm_label": "validatesettings()",
+      "source_file": "src/core.ts",
+      "source_location": "L11"
     },
     {
-      "id": "src_main_refreshdocker",
-      "label": "refreshDocker()",
+      "id": "src_profile_import_decodeprofilepath",
+      "label": "decodeProfilePath()",
       "_callable": true,
       "_origin": "ast",
-      "community": 100,
-      "community_name": "engines.ts",
+      "community": 101,
+      "community_name": "profile_import.ts",
       "file_type": "code",
-      "norm_label": "refreshdocker()",
-      "source_file": "src/main.ts",
-      "source_location": "L134"
+      "norm_label": "decodeprofilepath()",
+      "source_file": "src/profile_import.ts",
+      "source_location": "L22"
+    },
+    {
+      "id": "src_profile_import_parselegacyprofiles",
+      "label": "parseLegacyProfiles()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 101,
+      "community_name": "profile_import.ts",
+      "file_type": "code",
+      "norm_label": "parselegacyprofiles()",
+      "source_file": "src/profile_import.ts",
+      "source_location": "L48"
     },
     {
       "id": "scripts_smoke_server_buttons_main",
@@ -2988,16 +2976,16 @@
       "source_location": "L35"
     },
     {
-      "id": "src_engine_build_describebuild",
-      "label": "describeBuild()",
+      "id": "src_engine_build_exe",
+      "label": "exe()",
       "_callable": true,
       "_origin": "ast",
       "community": 105,
       "community_name": "engine_build.ts",
       "file_type": "code",
-      "norm_label": "describebuild()",
+      "norm_label": "exe()",
       "source_file": "src/engine_build.ts",
-      "source_location": "L57"
+      "source_location": "L46"
     },
     {
       "id": "src_engine_build_findmtphead",
@@ -3034,6 +3022,18 @@
       "norm_label": "parseversion()",
       "source_file": "src/engine_build.ts",
       "source_location": "L21"
+    },
+    {
+      "id": "src_engine_build_probebuild",
+      "label": "probeBuild()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 105,
+      "community_name": "engine_build.ts",
+      "file_type": "code",
+      "norm_label": "probebuild()",
+      "source_file": "src/engine_build.ts",
+      "source_location": "L47"
     },
     {
       "id": "src_engine_build_recipefor",
@@ -3202,6 +3202,18 @@
       "norm_label": "downloadupdate()",
       "source_file": "src/updater.ts",
       "source_location": "L74"
+    },
+    {
+      "id": "src_updater_installhint",
+      "label": "installHint()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "engine.ts",
+      "file_type": "code",
+      "norm_label": "installhint()",
+      "source_file": "src/updater.ts",
+      "source_location": "L88"
     },
     {
       "id": "src_updater_isnewer",
@@ -3480,30 +3492,6 @@
       "source_location": "L55"
     },
     {
-      "id": "src_profile_import_decodeprofilepath",
-      "label": "decodeProfilePath()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "firewall.ts",
-      "file_type": "code",
-      "norm_label": "decodeprofilepath()",
-      "source_file": "src/profile_import.ts",
-      "source_location": "L22"
-    },
-    {
-      "id": "src_profile_import_parselegacyprofiles",
-      "label": "parseLegacyProfiles()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "firewall.ts",
-      "file_type": "code",
-      "norm_label": "parselegacyprofiles()",
-      "source_file": "src/profile_import.ts",
-      "source_location": "L48"
-    },
-    {
       "id": "tests_updater_test_release",
       "label": "release()",
       "_callable": true,
@@ -3672,6 +3660,18 @@
       "source_location": "L189"
     },
     {
+      "id": "src_main_llamadevices",
+      "label": "llamaDevices()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "role_engines.ts",
+      "file_type": "code",
+      "norm_label": "llamadevices()",
+      "source_file": "src/main.ts",
+      "source_location": "L183"
+    },
+    {
       "id": "src_main_load",
       "label": "load()",
       "_callable": true,
@@ -3682,18 +3682,6 @@
       "norm_label": "load()",
       "source_file": "src/main.ts",
       "source_location": "L70"
-    },
-    {
-      "id": "src_main_log",
-      "label": "log()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "role_engines.ts",
-      "file_type": "code",
-      "norm_label": "log()",
-      "source_file": "src/main.ts",
-      "source_location": "L106"
     },
     {
       "id": "src_main_mainkey",
@@ -3753,7 +3741,7 @@
       "file_type": "code",
       "norm_label": "replacesametype()",
       "source_file": "src/main.ts",
-      "source_location": "L304"
+      "source_location": "L307"
     },
     {
       "id": "src_main_roleenginestate",
@@ -3789,19 +3777,7 @@
       "file_type": "code",
       "norm_label": "usemainengine()",
       "source_file": "src/main.ts",
-      "source_location": "L318"
-    },
-    {
-      "id": "src_params_migrateprofile",
-      "label": "migrateProfile()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "role_engines.ts",
-      "file_type": "code",
-      "norm_label": "migrateprofile()",
-      "source_file": "src/params.ts",
-      "source_location": "L135"
+      "source_location": "L321"
     },
     {
       "id": "src_role_engines_describe",
@@ -3984,6 +3960,66 @@
       "source_location": "L28"
     },
     {
+      "id": "src_params_effortargs",
+      "label": "effortArgs()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 151,
+      "community_name": "admission.ts",
+      "file_type": "code",
+      "norm_label": "effortargs()",
+      "source_file": "src/params.ts",
+      "source_location": "L192"
+    },
+    {
+      "id": "src_reviewer_memoryargs",
+      "label": "memoryArgs()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 151,
+      "community_name": "admission.ts",
+      "file_type": "code",
+      "norm_label": "memoryargs()",
+      "source_file": "src/reviewer.ts",
+      "source_location": "L29"
+    },
+    {
+      "id": "src_reviewer_requiremodel",
+      "label": "requireModel()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 151,
+      "community_name": "admission.ts",
+      "file_type": "code",
+      "norm_label": "requiremodel()",
+      "source_file": "src/reviewer.ts",
+      "source_location": "L25"
+    },
+    {
+      "id": "src_reviewer_serverargs",
+      "label": "serverArgs()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 151,
+      "community_name": "admission.ts",
+      "file_type": "code",
+      "norm_label": "serverargs()",
+      "source_file": "src/reviewer.ts",
+      "source_location": "L41"
+    },
+    {
+      "id": "src_reviewer_validateoptions",
+      "label": "validateOptions()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 151,
+      "community_name": "admission.ts",
+      "file_type": "code",
+      "norm_label": "validateoptions()",
+      "source_file": "src/reviewer.ts",
+      "source_location": "L18"
+    },
+    {
       "id": "src_benchmark_benchargs",
       "label": "benchArgs()",
       "_callable": true,
@@ -3994,6 +4030,42 @@
       "norm_label": "benchargs()",
       "source_file": "src/benchmark.ts",
       "source_location": "L52"
+    },
+    {
+      "id": "src_benchmark_createsearch",
+      "label": "createSearch()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 154,
+      "community_name": "benchmark.ts",
+      "file_type": "code",
+      "norm_label": "createsearch()",
+      "source_file": "src/benchmark.ts",
+      "source_location": "L177"
+    },
+    {
+      "id": "src_benchmark_createsearch_measure",
+      "label": "measure()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 154,
+      "community_name": "benchmark.ts",
+      "file_type": "code",
+      "norm_label": "measure()",
+      "source_file": "src/benchmark.ts",
+      "source_location": "L180"
+    },
+    {
+      "id": "src_benchmark_createsearch_stage",
+      "label": "stage()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 154,
+      "community_name": "benchmark.ts",
+      "file_type": "code",
+      "norm_label": "stage()",
+      "source_file": "src/benchmark.ts",
+      "source_location": "L199"
     },
     {
       "id": "src_benchmark_exe",
@@ -4092,6 +4164,18 @@
       "source_location": "L71"
     },
     {
+      "id": "src_benchmark_pickmoecache",
+      "label": "pickMoeCache()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 154,
+      "community_name": "benchmark.ts",
+      "file_type": "code",
+      "norm_label": "pickmoecache()",
+      "source_file": "src/benchmark.ts",
+      "source_location": "L160"
+    },
+    {
       "id": "src_benchmark_probellamaserver",
       "label": "probeLlamaServer()",
       "_callable": true,
@@ -4140,6 +4224,54 @@
       "source_location": "L77"
     },
     {
+      "id": "src_benchmark_scoreof",
+      "label": "scoreOf()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 154,
+      "community_name": "benchmark.ts",
+      "file_type": "code",
+      "norm_label": "scoreof()",
+      "source_file": "src/benchmark.ts",
+      "source_location": "L168"
+    },
+    {
+      "id": "src_benchmark_tune",
+      "label": "tune()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 154,
+      "community_name": "benchmark.ts",
+      "file_type": "code",
+      "norm_label": "tune()",
+      "source_file": "src/benchmark.ts",
+      "source_location": "L218"
+    },
+    {
+      "id": "src_benchmark_tunevllm",
+      "label": "tuneVllm()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 154,
+      "community_name": "benchmark.ts",
+      "file_type": "code",
+      "norm_label": "tunevllm()",
+      "source_file": "src/benchmark.ts",
+      "source_location": "L345"
+    },
+    {
+      "id": "src_benchmark_uniq",
+      "label": "uniq()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 154,
+      "community_name": "benchmark.ts",
+      "file_type": "code",
+      "norm_label": "uniq()",
+      "source_file": "src/benchmark.ts",
+      "source_location": "L215"
+    },
+    {
       "id": "src_benchmark_waitexit",
       "label": "waitExit()",
       "_callable": true,
@@ -4162,18 +4294,6 @@
       "norm_label": "waithealth()",
       "source_file": "src/benchmark.ts",
       "source_location": "L95"
-    },
-    {
-      "id": "src_main_llamadevices",
-      "label": "llamaDevices()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 154,
-      "community_name": "benchmark.ts",
-      "file_type": "code",
-      "norm_label": "llamadevices()",
-      "source_file": "src/main.ts",
-      "source_location": "L183"
     },
     {
       "id": "src_params_parsedevices",
@@ -4560,42 +4680,6 @@
       "source_location": "L8"
     },
     {
-      "id": "src_main_nvidiagpus",
-      "label": "nvidiaGpus()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 19,
-      "community_name": "hardware.ts",
-      "file_type": "code",
-      "norm_label": "nvidiagpus()",
-      "source_file": "src/main.ts",
-      "source_location": "L201"
-    },
-    {
-      "id": "src_cli_createsession_stop",
-      "label": "stop()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "stop()",
-      "source_file": "src/cli.ts",
-      "source_location": "L70"
-    },
-    {
-      "id": "src_engines_stopcommand",
-      "label": "stopCommand()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "stopcommand()",
-      "source_file": "src/engines.ts",
-      "source_location": "L212"
-    },
-    {
       "id": "src_main_addressinrange",
       "label": "addressInRange()",
       "_callable": true,
@@ -4617,7 +4701,7 @@
       "file_type": "code",
       "norm_label": "controlapistate()",
       "source_file": "src/main.ts",
-      "source_location": "L759"
+      "source_location": "L762"
     },
     {
       "id": "src_main_controlservers",
@@ -4629,7 +4713,7 @@
       "file_type": "code",
       "norm_label": "controlservers()",
       "source_file": "src/main.ts",
-      "source_location": "L776"
+      "source_location": "L779"
     },
     {
       "id": "src_main_controlstop",
@@ -4641,7 +4725,7 @@
       "file_type": "code",
       "norm_label": "controlstop()",
       "source_file": "src/main.ts",
-      "source_location": "L813"
+      "source_location": "L816"
     },
     {
       "id": "src_main_controltokenpath",
@@ -4653,7 +4737,7 @@
       "file_type": "code",
       "norm_label": "controltokenpath()",
       "source_file": "src/main.ts",
-      "source_location": "L758"
+      "source_location": "L761"
     },
     {
       "id": "src_main_refreshcontrolapi",
@@ -4665,7 +4749,7 @@
       "file_type": "code",
       "norm_label": "refreshcontrolapi()",
       "source_file": "src/main.ts",
-      "source_location": "L763"
+      "source_location": "L766"
     },
     {
       "id": "src_main_requirellama",
@@ -4689,7 +4773,7 @@
       "file_type": "code",
       "norm_label": "stopcontainer()",
       "source_file": "src/main.ts",
-      "source_location": "L523"
+      "source_location": "L526"
     },
     {
       "id": "src_main_stopdecider",
@@ -4701,7 +4785,7 @@
       "file_type": "code",
       "norm_label": "stopdecider()",
       "source_file": "src/main.ts",
-      "source_location": "L580"
+      "source_location": "L583"
     },
     {
       "id": "src_main_stopreviewer",
@@ -4713,7 +4797,7 @@
       "file_type": "code",
       "norm_label": "stopreviewer()",
       "source_file": "src/main.ts",
-      "source_location": "L634"
+      "source_location": "L637"
     },
     {
       "id": "src_main_stopserver",
@@ -4725,7 +4809,7 @@
       "file_type": "code",
       "norm_label": "stopserver()",
       "source_file": "src/main.ts",
-      "source_location": "L527"
+      "source_location": "L530"
     },
     {
       "id": "src_main_validatesender",
@@ -4869,7 +4953,7 @@
       "file_type": "code",
       "norm_label": "cloudstate()",
       "source_file": "src/main.ts",
-      "source_location": "L868"
+      "source_location": "L871"
     },
     {
       "id": "src_main_controlconflict",
@@ -4881,7 +4965,7 @@
       "file_type": "code",
       "norm_label": "controlconflict()",
       "source_file": "src/main.ts",
-      "source_location": "L783"
+      "source_location": "L786"
     },
     {
       "id": "src_main_controlstart",
@@ -4893,7 +4977,7 @@
       "file_type": "code",
       "norm_label": "controlstart()",
       "source_file": "src/main.ts",
-      "source_location": "L786"
+      "source_location": "L789"
     },
     {
       "id": "src_main_deciderbusy",
@@ -4953,7 +5037,7 @@
       "file_type": "code",
       "norm_label": "requirellamaready()",
       "source_file": "src/main.ts",
-      "source_location": "L599"
+      "source_location": "L602"
     },
     {
       "id": "src_main_reviewerbusy",
@@ -5013,7 +5097,7 @@
       "file_type": "code",
       "norm_label": "startdecider()",
       "source_file": "src/main.ts",
-      "source_location": "L543"
+      "source_location": "L546"
     },
     {
       "id": "src_main_startreviewer",
@@ -5025,7 +5109,7 @@
       "file_type": "code",
       "norm_label": "startreviewer()",
       "source_file": "src/main.ts",
-      "source_location": "L600"
+      "source_location": "L603"
     },
     {
       "id": "src_main_startserver",
@@ -5037,7 +5121,7 @@
       "file_type": "code",
       "norm_label": "startserver()",
       "source_file": "src/main.ts",
-      "source_location": "L449"
+      "source_location": "L452"
     },
     {
       "id": "src_main_state",
@@ -5062,18 +5146,6 @@
       "norm_label": "stateconfig()",
       "source_file": "src/main.ts",
       "source_location": "L147"
-    },
-    {
-      "id": "src_network_accessoptions",
-      "label": "accessOptions()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 233,
-      "community_name": "state",
-      "file_type": "code",
-      "norm_label": "accessoptions()",
-      "source_file": "src/network.ts",
-      "source_location": "L16"
     },
     {
       "id": "src_cli_argsforconversation",
@@ -5110,6 +5182,18 @@
       "norm_label": "send()",
       "source_file": "src/cli.ts",
       "source_location": "L56"
+    },
+    {
+      "id": "src_cli_createsession_stop",
+      "label": "stop()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 234,
+      "community_name": "terminal_cli.ts",
+      "file_type": "code",
+      "norm_label": "stop()",
+      "source_file": "src/cli.ts",
+      "source_location": "L70"
     },
     {
       "id": "src_cli_executablename",
@@ -5261,7 +5345,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "run()",
       "source_file": "scripts/smoke-macos-dmg.js",
@@ -5736,18 +5820,6 @@
       "source_location": "L8"
     },
     {
-      "id": "bateriatestes_rodar_todos_pick",
-      "label": "pick()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "pick()",
-      "source_file": "BateriaTestes/rodar-todos.js",
-      "source_location": "L20"
-    },
-    {
       "id": "bateriatestes_rodar_todos_sleep",
       "label": "sleep()",
       "_callable": true,
@@ -5782,42 +5854,6 @@
       "norm_label": "testone()",
       "source_file": "BateriaTestes/rodar-todos.js",
       "source_location": "L31"
-    },
-    {
-      "id": "tests_effort_test_context",
-      "label": "context()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "context()",
-      "source_file": "tests/effort.test.js",
-      "source_location": "L18"
-    },
-    {
-      "id": "tests_effort_test_field",
-      "label": "field()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "field()",
-      "source_file": "tests/effort.test.js",
-      "source_location": "L19"
-    },
-    {
-      "id": "tests_effort_test_info",
-      "label": "info()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "info()",
-      "source_file": "tests/effort.test.js",
-      "source_location": "L17"
     },
     {
       "id": "src_monitor_basicsample",
@@ -5976,18 +6012,6 @@
       "source_location": "L23"
     },
     {
-      "id": "tests_hardware_test_runnerfor",
-      "label": "runnerFor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 283,
-      "community_name": "ref_node_assert",
-      "file_type": "code",
-      "norm_label": "runnerfor()",
-      "source_file": "tests/hardware.test.js",
-      "source_location": "L7"
-    },
-    {
       "id": "tests_profile_import_test_row",
       "label": "row()",
       "_callable": true,
@@ -5997,6 +6021,30 @@
       "file_type": "code",
       "norm_label": "row()",
       "source_file": "tests/profile_import.test.js",
+      "source_location": "L7"
+    },
+    {
+      "id": "tests_starts_test_gate",
+      "label": "gate()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 283,
+      "community_name": "ref_node_assert",
+      "file_type": "code",
+      "norm_label": "gate()",
+      "source_file": "tests/starts.test.js",
+      "source_location": "L8"
+    },
+    {
+      "id": "tests_starts_test_tick",
+      "label": "tick()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 283,
+      "community_name": "ref_node_assert",
+      "file_type": "code",
+      "norm_label": "tick()",
+      "source_file": "tests/starts.test.js",
       "source_location": "L7"
     },
     {
@@ -6096,30 +6144,6 @@
       "source_location": "L43"
     },
     {
-      "id": "src_audio_ggufaudio",
-      "label": "ggufAudio()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 287,
-      "community_name": "allModels",
-      "file_type": "code",
-      "norm_label": "ggufaudio()",
-      "source_file": "src/audio.ts",
-      "source_location": "L34"
-    },
-    {
-      "id": "src_audio_isaudioarchitecture",
-      "label": "isAudioArchitecture()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 287,
-      "community_name": "allModels",
-      "file_type": "code",
-      "norm_label": "isaudioarchitecture()",
-      "source_file": "src/audio.ts",
-      "source_location": "L15"
-    },
-    {
       "id": "src_core_detecthardware",
       "label": "detectHardware()",
       "_callable": true,
@@ -6132,28 +6156,52 @@
       "source_location": "L62"
     },
     {
-      "id": "src_engine_build_exe",
-      "label": "exe()",
+      "id": "src_engine_build_describebuild",
+      "label": "describeBuild()",
       "_callable": true,
       "_origin": "ast",
       "community": 287,
       "community_name": "allModels",
       "file_type": "code",
-      "norm_label": "exe()",
+      "norm_label": "describebuild()",
       "source_file": "src/engine_build.ts",
-      "source_location": "L46"
+      "source_location": "L57"
     },
     {
-      "id": "src_engine_build_probebuild",
-      "label": "probeBuild()",
+      "id": "src_engines_enginecatalog",
+      "label": "engineCatalog()",
       "_callable": true,
       "_origin": "ast",
       "community": 287,
       "community_name": "allModels",
       "file_type": "code",
-      "norm_label": "probebuild()",
-      "source_file": "src/engine_build.ts",
-      "source_location": "L47"
+      "norm_label": "enginecatalog()",
+      "source_file": "src/engines.ts",
+      "source_location": "L26"
+    },
+    {
+      "id": "src_engines_engineinfo",
+      "label": "engineInfo()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 287,
+      "community_name": "allModels",
+      "file_type": "code",
+      "norm_label": "engineinfo()",
+      "source_file": "src/engines.ts",
+      "source_location": "L36"
+    },
+    {
+      "id": "src_engines_vllmmode",
+      "label": "vllmMode()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 287,
+      "community_name": "allModels",
+      "file_type": "code",
+      "norm_label": "vllmmode()",
+      "source_file": "src/engines.ts",
+      "source_location": "L25"
     },
     {
       "id": "src_main_allmodels",
@@ -6192,6 +6240,18 @@
       "source_location": "L213"
     },
     {
+      "id": "src_main_checksettings",
+      "label": "checkSettings()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 287,
+      "community_name": "allModels",
+      "file_type": "code",
+      "norm_label": "checksettings()",
+      "source_file": "src/main.ts",
+      "source_location": "L228"
+    },
+    {
       "id": "src_main_currentbuild",
       "label": "currentBuild()",
       "_callable": true,
@@ -6213,7 +6273,7 @@
       "file_type": "code",
       "norm_label": "diagnosticdata()",
       "source_file": "src/main.ts",
-      "source_location": "L728"
+      "source_location": "L731"
     },
     {
       "id": "src_main_draftmodelsfor",
@@ -6226,6 +6286,30 @@
       "norm_label": "draftmodelsfor()",
       "source_file": "src/main.ts",
       "source_location": "L218"
+    },
+    {
+      "id": "src_main_engineready",
+      "label": "engineReady()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 287,
+      "community_name": "allModels",
+      "file_type": "code",
+      "norm_label": "engineready()",
+      "source_file": "src/main.ts",
+      "source_location": "L108"
+    },
+    {
+      "id": "src_main_enginestatus",
+      "label": "engineStatus()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 287,
+      "community_name": "allModels",
+      "file_type": "code",
+      "norm_label": "enginestatus()",
+      "source_file": "src/main.ts",
+      "source_location": "L114"
     },
     {
       "id": "src_main_gpudetails",
@@ -6252,6 +6336,18 @@
       "source_location": "L235"
     },
     {
+      "id": "src_main_nvidiagpus",
+      "label": "nvidiaGpus()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 287,
+      "community_name": "allModels",
+      "file_type": "code",
+      "norm_label": "nvidiagpus()",
+      "source_file": "src/main.ts",
+      "source_location": "L201"
+    },
+    {
       "id": "src_main_paramcontext",
       "label": "paramContext()",
       "_callable": true,
@@ -6276,27 +6372,51 @@
       "source_location": "L205"
     },
     {
-      "id": "tests_starts_test_gate",
-      "label": "gate()",
+      "id": "src_main_refreshdocker",
+      "label": "refreshDocker()",
       "_callable": true,
       "_origin": "ast",
-      "community": 288,
-      "community_name": "starts.test.js",
+      "community": 287,
+      "community_name": "allModels",
       "file_type": "code",
-      "norm_label": "gate()",
-      "source_file": "tests/starts.test.js",
+      "norm_label": "refreshdocker()",
+      "source_file": "src/main.ts",
+      "source_location": "L134"
+    },
+    {
+      "id": "src_network_accessoptions",
+      "label": "accessOptions()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 287,
+      "community_name": "allModels",
+      "file_type": "code",
+      "norm_label": "accessoptions()",
+      "source_file": "src/network.ts",
+      "source_location": "L16"
+    },
+    {
+      "id": "src_network_scopeof",
+      "label": "scopeOf()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 287,
+      "community_name": "allModels",
+      "file_type": "code",
+      "norm_label": "scopeof()",
+      "source_file": "src/network.ts",
       "source_location": "L8"
     },
     {
-      "id": "tests_starts_test_tick",
-      "label": "tick()",
+      "id": "tests_hardware_test_runnerfor",
+      "label": "runnerFor()",
       "_callable": true,
       "_origin": "ast",
       "community": 288,
-      "community_name": "starts.test.js",
+      "community_name": "hardware.test.js",
       "file_type": "code",
-      "norm_label": "tick()",
-      "source_file": "tests/starts.test.js",
+      "norm_label": "runnerfor()",
+      "source_file": "tests/hardware.test.js",
       "source_location": "L7"
     },
     {
@@ -6305,47 +6425,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 289,
-      "community_name": "validateSettings",
+      "community_name": "fitParams",
       "file_type": "code",
       "norm_label": "fitparams()",
       "source_file": "src/benchmark.ts",
       "source_location": "L41"
-    },
-    {
-      "id": "src_core_argsformodel",
-      "label": "argsForModel()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 289,
-      "community_name": "validateSettings",
-      "file_type": "code",
-      "norm_label": "argsformodel()",
-      "source_file": "src/core.ts",
-      "source_location": "L15"
-    },
-    {
-      "id": "src_core_validatesettings",
-      "label": "validateSettings()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 289,
-      "community_name": "validateSettings",
-      "file_type": "code",
-      "norm_label": "validatesettings()",
-      "source_file": "src/core.ts",
-      "source_location": "L11"
-    },
-    {
-      "id": "src_main_checksettings",
-      "label": "checkSettings()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 289,
-      "community_name": "validateSettings",
-      "file_type": "code",
-      "norm_label": "checksettings()",
-      "source_file": "src/main.ts",
-      "source_location": "L228"
     },
     {
       "id": "src_params_llamaenv",
@@ -6353,7 +6437,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 289,
-      "community_name": "validateSettings",
+      "community_name": "fitParams",
       "file_type": "code",
       "norm_label": "llamaenv()",
       "source_file": "src/params.ts",
@@ -6365,7 +6449,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 289,
-      "community_name": "validateSettings",
+      "community_name": "fitParams",
       "file_type": "code",
       "norm_label": "parseextraenv()",
       "source_file": "src/params.ts",
@@ -6377,71 +6461,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 289,
-      "community_name": "validateSettings",
+      "community_name": "fitParams",
       "file_type": "code",
       "norm_label": "parsefitoutput()",
       "source_file": "src/params.ts",
       "source_location": "L363"
-    },
-    {
-      "id": "src_params_effortargs",
-      "label": "effortArgs()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 293,
-      "community_name": "reviewer.ts",
-      "file_type": "code",
-      "norm_label": "effortargs()",
-      "source_file": "src/params.ts",
-      "source_location": "L192"
-    },
-    {
-      "id": "src_reviewer_memoryargs",
-      "label": "memoryArgs()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 293,
-      "community_name": "reviewer.ts",
-      "file_type": "code",
-      "norm_label": "memoryargs()",
-      "source_file": "src/reviewer.ts",
-      "source_location": "L29"
-    },
-    {
-      "id": "src_reviewer_requiremodel",
-      "label": "requireModel()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 293,
-      "community_name": "reviewer.ts",
-      "file_type": "code",
-      "norm_label": "requiremodel()",
-      "source_file": "src/reviewer.ts",
-      "source_location": "L25"
-    },
-    {
-      "id": "src_reviewer_serverargs",
-      "label": "serverArgs()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 293,
-      "community_name": "reviewer.ts",
-      "file_type": "code",
-      "norm_label": "serverargs()",
-      "source_file": "src/reviewer.ts",
-      "source_location": "L41"
-    },
-    {
-      "id": "src_reviewer_validateoptions",
-      "label": "validateOptions()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 293,
-      "community_name": "reviewer.ts",
-      "file_type": "code",
-      "norm_label": "validateoptions()",
-      "source_file": "src/reviewer.ts",
-      "source_location": "L18"
     },
     {
       "id": "src_starts_createstarts",
@@ -6549,7 +6573,7 @@
       "file_type": "code",
       "norm_label": "checkupdates()",
       "source_file": "src/main.ts",
-      "source_location": "L245"
+      "source_location": "L247"
     },
     {
       "id": "src_main_createwindow",
@@ -6573,7 +6597,7 @@
       "file_type": "code",
       "norm_label": "deciderlogtext()",
       "source_file": "src/main.ts",
-      "source_location": "L529"
+      "source_location": "L532"
     },
     {
       "id": "src_main_freeport",
@@ -6609,7 +6633,7 @@
       "file_type": "code",
       "norm_label": "installupdate()",
       "source_file": "src/main.ts",
-      "source_location": "L252"
+      "source_location": "L254"
     },
     {
       "id": "src_main_launchdecider",
@@ -6621,7 +6645,19 @@
       "file_type": "code",
       "norm_label": "launchdecider()",
       "source_file": "src/main.ts",
-      "source_location": "L555"
+      "source_location": "L558"
+    },
+    {
+      "id": "src_main_launcherservers",
+      "label": "launcherServers()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "launchMain",
+      "file_type": "code",
+      "norm_label": "launcherservers()",
+      "source_file": "src/main.ts",
+      "source_location": "L829"
     },
     {
       "id": "src_main_launchmain",
@@ -6633,7 +6669,7 @@
       "file_type": "code",
       "norm_label": "launchmain()",
       "source_file": "src/main.ts",
-      "source_location": "L460"
+      "source_location": "L463"
     },
     {
       "id": "src_main_launchreviewer",
@@ -6645,7 +6681,19 @@
       "file_type": "code",
       "norm_label": "launchreviewer()",
       "source_file": "src/main.ts",
-      "source_location": "L609"
+      "source_location": "L612"
+    },
+    {
+      "id": "src_main_log",
+      "label": "log()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "launchMain",
+      "file_type": "code",
+      "norm_label": "log()",
+      "source_file": "src/main.ts",
+      "source_location": "L106"
     },
     {
       "id": "src_main_mainport",
@@ -6693,7 +6741,7 @@
       "file_type": "code",
       "norm_label": "openconversation()",
       "source_file": "src/main.ts",
-      "source_location": "L655"
+      "source_location": "L658"
     },
     {
       "id": "src_main_reviewerlogtext",
@@ -6705,7 +6753,7 @@
       "file_type": "code",
       "norm_label": "reviewerlogtext()",
       "source_file": "src/main.ts",
-      "source_location": "L598"
+      "source_location": "L601"
     },
     {
       "id": "src_main_roleenginedir",
@@ -6802,18 +6850,6 @@
       "norm_label": "resolve()",
       "source_file": "src/role_engines.ts",
       "source_location": "L93"
-    },
-    {
-      "id": "src_updater_installhint",
-      "label": "installHint()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "launchMain",
-      "file_type": "code",
-      "norm_label": "installhint()",
-      "source_file": "src/updater.ts",
-      "source_location": "L88"
     },
     {
       "id": "scripts_smoke_engine_check",
@@ -7029,7 +7065,19 @@
       "file_type": "code",
       "norm_label": "findvoz()",
       "source_file": "src/audio.ts",
-      "source_location": "L39"
+      "source_location": "L42"
+    },
+    {
+      "id": "src_audio_ggufaudio",
+      "label": "ggufAudio()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "audio.ts",
+      "file_type": "code",
+      "norm_label": "ggufaudio()",
+      "source_file": "src/audio.ts",
+      "source_location": "L37"
     },
     {
       "id": "src_audio_hfcachedir",
@@ -7041,7 +7089,19 @@
       "file_type": "code",
       "norm_label": "hfcachedir()",
       "source_file": "src/audio.ts",
-      "source_location": "L17"
+      "source_location": "L20"
+    },
+    {
+      "id": "src_audio_isaudioarchitecture",
+      "label": "isAudioArchitecture()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "audio.ts",
+      "file_type": "code",
+      "norm_label": "isaudioarchitecture()",
+      "source_file": "src/audio.ts",
+      "source_location": "L18"
     },
     {
       "id": "src_audio_scanhfaudio",
@@ -7053,7 +7113,7 @@
       "file_type": "code",
       "norm_label": "scanhfaudio()",
       "source_file": "src/audio.ts",
-      "source_location": "L23"
+      "source_location": "L26"
     },
     {
       "id": "src_audio_vozargs",
@@ -7065,7 +7125,7 @@
       "file_type": "code",
       "norm_label": "vozargs()",
       "source_file": "src/audio.ts",
-      "source_location": "L45"
+      "source_location": "L48"
     },
     {
       "id": "src_main_audiostate",
@@ -7080,100 +7140,52 @@
       "source_location": "L145"
     },
     {
-      "id": "src_benchmark_createsearch",
-      "label": "createSearch()",
+      "id": "bateriatestes_rodar_todos_pick",
+      "label": "pick()",
       "_callable": true,
       "_origin": "ast",
       "community": 36,
-      "community_name": "tune",
+      "community_name": "effort.test.js",
       "file_type": "code",
-      "norm_label": "createsearch()",
-      "source_file": "src/benchmark.ts",
-      "source_location": "L177"
+      "norm_label": "pick()",
+      "source_file": "BateriaTestes/rodar-todos.js",
+      "source_location": "L20"
     },
     {
-      "id": "src_benchmark_createsearch_measure",
-      "label": "measure()",
+      "id": "tests_effort_test_context",
+      "label": "context()",
       "_callable": true,
       "_origin": "ast",
       "community": 36,
-      "community_name": "tune",
+      "community_name": "effort.test.js",
       "file_type": "code",
-      "norm_label": "measure()",
-      "source_file": "src/benchmark.ts",
-      "source_location": "L180"
+      "norm_label": "context()",
+      "source_file": "tests/effort.test.js",
+      "source_location": "L18"
     },
     {
-      "id": "src_benchmark_createsearch_stage",
-      "label": "stage()",
+      "id": "tests_effort_test_field",
+      "label": "field()",
       "_callable": true,
       "_origin": "ast",
       "community": 36,
-      "community_name": "tune",
+      "community_name": "effort.test.js",
       "file_type": "code",
-      "norm_label": "stage()",
-      "source_file": "src/benchmark.ts",
-      "source_location": "L199"
+      "norm_label": "field()",
+      "source_file": "tests/effort.test.js",
+      "source_location": "L19"
     },
     {
-      "id": "src_benchmark_pickmoecache",
-      "label": "pickMoeCache()",
+      "id": "tests_effort_test_info",
+      "label": "info()",
       "_callable": true,
       "_origin": "ast",
       "community": 36,
-      "community_name": "tune",
+      "community_name": "effort.test.js",
       "file_type": "code",
-      "norm_label": "pickmoecache()",
-      "source_file": "src/benchmark.ts",
-      "source_location": "L160"
-    },
-    {
-      "id": "src_benchmark_scoreof",
-      "label": "scoreOf()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 36,
-      "community_name": "tune",
-      "file_type": "code",
-      "norm_label": "scoreof()",
-      "source_file": "src/benchmark.ts",
-      "source_location": "L168"
-    },
-    {
-      "id": "src_benchmark_tune",
-      "label": "tune()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 36,
-      "community_name": "tune",
-      "file_type": "code",
-      "norm_label": "tune()",
-      "source_file": "src/benchmark.ts",
-      "source_location": "L218"
-    },
-    {
-      "id": "src_benchmark_tunevllm",
-      "label": "tuneVllm()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 36,
-      "community_name": "tune",
-      "file_type": "code",
-      "norm_label": "tunevllm()",
-      "source_file": "src/benchmark.ts",
-      "source_location": "L345"
-    },
-    {
-      "id": "src_benchmark_uniq",
-      "label": "uniq()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 36,
-      "community_name": "tune",
-      "file_type": "code",
-      "norm_label": "uniq()",
-      "source_file": "src/benchmark.ts",
-      "source_location": "L215"
+      "norm_label": "info()",
+      "source_file": "tests/effort.test.js",
+      "source_location": "L17"
     },
     {
       "id": "tests_engine_install_test_workspace",
@@ -7193,7 +7205,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 41,
-      "community_name": "ref_node_test",
+      "community_name": "check-version.js",
       "file_type": "code",
       "norm_label": "checkreleaseref()",
       "source_file": "scripts/check-version.js",
@@ -7205,7 +7217,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 41,
-      "community_name": "ref_node_test",
+      "community_name": "check-version.js",
       "file_type": "code",
       "norm_label": "checkversions()",
       "source_file": "scripts/check-version.js",
@@ -7217,7 +7229,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 41,
-      "community_name": "ref_node_test",
+      "community_name": "check-version.js",
       "file_type": "code",
       "norm_label": "issemver()",
       "source_file": "scripts/check-version.js",
@@ -7464,18 +7476,6 @@
       "source_location": "L80"
     },
     {
-      "id": "src_main_launcherservers",
-      "label": "launcherServers()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "network.ts",
-      "file_type": "code",
-      "norm_label": "launcherservers()",
-      "source_file": "src/main.ts",
-      "source_location": "L826"
-    },
-    {
       "id": "src_network_allowlocalrequest",
       "label": "allowLocalRequest()",
       "_callable": true,
@@ -7522,18 +7522,6 @@
       "norm_label": "rotatekey()",
       "source_file": "src/network.ts",
       "source_location": "L31"
-    },
-    {
-      "id": "src_network_scopeof",
-      "label": "scopeOf()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "network.ts",
-      "file_type": "code",
-      "norm_label": "scopeof()",
-      "source_file": "src/network.ts",
-      "source_location": "L8"
     },
     {
       "id": "src_network_upstreamrequestdetails",
@@ -8304,6 +8292,18 @@
       "source_location": "L15"
     },
     {
+      "id": "src_params_migrateprofile",
+      "label": "migrateProfile()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 97,
+      "community_name": "profiles.ts",
+      "file_type": "code",
+      "norm_label": "migrateprofile()",
+      "source_file": "src/params.ts",
+      "source_location": "L135"
+    },
+    {
       "id": "src_profiles_defaultsfor",
       "label": "defaultsFor()",
       "_callable": true,
@@ -8697,6 +8697,61 @@
       "norm_label": "{spawn}",
       "source_file": "src/engines.ts",
       "source_location": "L7"
+    },
+    {
+      "id": "src_profile_import",
+      "label": "profile_import.ts",
+      "_origin": "ast",
+      "community": 101,
+      "community_name": "profile_import.ts",
+      "file_type": "code",
+      "norm_label": "profile_import.ts",
+      "source_file": "src/profile_import.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_profile_import_path",
+      "label": "path",
+      "_origin": "ast",
+      "community": 101,
+      "community_name": "profile_import.ts",
+      "file_type": "code",
+      "norm_label": "path",
+      "source_file": "src/profile_import.ts",
+      "source_location": "L3"
+    },
+    {
+      "id": "src_profile_import_settings_fields",
+      "label": "SETTINGS_FIELDS",
+      "_origin": "ast",
+      "community": 101,
+      "community_name": "profile_import.ts",
+      "file_type": "code",
+      "norm_label": "settings_fields",
+      "source_file": "src/profile_import.ts",
+      "source_location": "L7"
+    },
+    {
+      "id": "src_profile_import_textdecoder",
+      "label": "{ TextDecoder }",
+      "_origin": "ast",
+      "community": 101,
+      "community_name": "profile_import.ts",
+      "file_type": "code",
+      "norm_label": "{ textdecoder }",
+      "source_file": "src/profile_import.ts",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_profile_import_validatesettings",
+      "label": "{ validateSettings }",
+      "_origin": "ast",
+      "community": 101,
+      "community_name": "profile_import.ts",
+      "file_type": "code",
+      "norm_label": "{ validatesettings }",
+      "source_file": "src/profile_import.ts",
+      "source_location": "L5"
     },
     {
       "id": "scripts_smoke_server_buttons",
@@ -9302,61 +9357,6 @@
       "norm_label": "sharing_programs",
       "source_file": "src/firewall.ts",
       "source_location": "L13"
-    },
-    {
-      "id": "src_profile_import",
-      "label": "profile_import.ts",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "firewall.ts",
-      "file_type": "code",
-      "norm_label": "profile_import.ts",
-      "source_file": "src/profile_import.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_profile_import_path",
-      "label": "path",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "firewall.ts",
-      "file_type": "code",
-      "norm_label": "path",
-      "source_file": "src/profile_import.ts",
-      "source_location": "L3"
-    },
-    {
-      "id": "src_profile_import_settings_fields",
-      "label": "SETTINGS_FIELDS",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "firewall.ts",
-      "file_type": "code",
-      "norm_label": "settings_fields",
-      "source_file": "src/profile_import.ts",
-      "source_location": "L7"
-    },
-    {
-      "id": "src_profile_import_textdecoder",
-      "label": "{ TextDecoder }",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "firewall.ts",
-      "file_type": "code",
-      "norm_label": "{ textdecoder }",
-      "source_file": "src/profile_import.ts",
-      "source_location": "L4"
-    },
-    {
-      "id": "src_profile_import_validatesettings",
-      "label": "{ validateSettings }",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "firewall.ts",
-      "file_type": "code",
-      "norm_label": "{ validatesettings }",
-      "source_file": "src/profile_import.ts",
-      "source_location": "L5"
     },
     {
       "id": "tsconfig",
@@ -11178,6 +11178,61 @@
       "source_location": "L10"
     },
     {
+      "id": "src_reviewer",
+      "label": "reviewer.ts",
+      "_origin": "ast",
+      "community": 151,
+      "community_name": "admission.ts",
+      "file_type": "code",
+      "norm_label": "reviewer.ts",
+      "source_file": "src/reviewer.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_reviewer_defaults",
+      "label": "DEFAULTS",
+      "_origin": "ast",
+      "community": 151,
+      "community_name": "admission.ts",
+      "file_type": "code",
+      "norm_label": "defaults",
+      "source_file": "src/reviewer.ts",
+      "source_location": "L10"
+    },
+    {
+      "id": "src_reviewer_params",
+      "label": "params",
+      "_origin": "ast",
+      "community": 151,
+      "community_name": "admission.ts",
+      "file_type": "code",
+      "norm_label": "params",
+      "source_file": "src/reviewer.ts",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_reviewer_ports",
+      "label": "PORTS",
+      "_origin": "ast",
+      "community": 151,
+      "community_name": "admission.ts",
+      "file_type": "code",
+      "norm_label": "ports",
+      "source_file": "src/reviewer.ts",
+      "source_location": "L8"
+    },
+    {
+      "id": "src_reviewer_profile_flags",
+      "label": "PROFILE_FLAGS",
+      "_origin": "ast",
+      "community": 151,
+      "community_name": "admission.ts",
+      "file_type": "code",
+      "norm_label": "profile_flags",
+      "source_file": "src/reviewer.ts",
+      "source_location": "L16"
+    },
+    {
       "id": "readme_compilar_a_partir_do_c\u00f3digo_fonte",
       "label": "Compilar a partir do c\u00f3digo-fonte",
       "_origin": "ast",
@@ -11823,6 +11878,61 @@
       "norm_label": "{ upstreamrequestdetails, createproxy }",
       "source_file": "tests/network.test.js",
       "source_location": "L6"
+    },
+    {
+      "id": "tests_decider_test",
+      "label": "decider.test.js",
+      "_origin": "ast",
+      "community": 188,
+      "community_name": "decider.test.js",
+      "file_type": "code",
+      "norm_label": "decider.test.js",
+      "source_file": "tests/decider.test.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "tests_decider_test_assert",
+      "label": "assert",
+      "_origin": "ast",
+      "community": 188,
+      "community_name": "decider.test.js",
+      "file_type": "code",
+      "norm_label": "assert",
+      "source_file": "tests/decider.test.js",
+      "source_location": "L4"
+    },
+    {
+      "id": "tests_decider_test_decider",
+      "label": "decider",
+      "_origin": "ast",
+      "community": 188,
+      "community_name": "decider.test.js",
+      "file_type": "code",
+      "norm_label": "decider",
+      "source_file": "tests/decider.test.js",
+      "source_location": "L5"
+    },
+    {
+      "id": "tests_decider_test_ggufinfo",
+      "label": "{ ggufInfo }",
+      "_origin": "ast",
+      "community": 188,
+      "community_name": "decider.test.js",
+      "file_type": "code",
+      "norm_label": "{ ggufinfo }",
+      "source_file": "tests/decider.test.js",
+      "source_location": "L6"
+    },
+    {
+      "id": "tests_decider_test_test",
+      "label": "test",
+      "_origin": "ast",
+      "community": 188,
+      "community_name": "decider.test.js",
+      "file_type": "code",
+      "norm_label": "test",
+      "source_file": "tests/decider.test.js",
+      "source_location": "L3"
     },
     {
       "id": "src_guidance",
@@ -12471,7 +12581,7 @@
       "file_type": "code",
       "norm_label": "singleinstance",
       "source_file": "src/main.ts",
-      "source_location": "L278"
+      "source_location": "L280"
     },
     {
       "id": "src_main_slothistory",
@@ -12482,7 +12592,7 @@
       "file_type": "code",
       "norm_label": "slothistory",
       "source_file": "src/main.ts",
-      "source_location": "L824"
+      "source_location": "L827"
     },
     {
       "id": "src_main_sockets",
@@ -13797,7 +13907,7 @@
       "label": "build.js",
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "build.js",
       "source_file": "scripts/build.js",
@@ -13808,7 +13918,7 @@
       "label": "compiler",
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "compiler",
       "source_file": "scripts/build.js",
@@ -13819,7 +13929,7 @@
       "label": "fs",
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "fs",
       "source_file": "scripts/build.js",
@@ -13830,7 +13940,7 @@
       "label": "output",
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "output",
       "source_file": "scripts/build.js",
@@ -13841,7 +13951,7 @@
       "label": "path",
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "path",
       "source_file": "scripts/build.js",
@@ -13852,7 +13962,7 @@
       "label": "renderer",
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "renderer",
       "source_file": "scripts/build.js",
@@ -13863,7 +13973,7 @@
       "label": "result",
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "result",
       "source_file": "scripts/build.js",
@@ -13874,7 +13984,7 @@
       "label": "root",
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "root",
       "source_file": "scripts/build.js",
@@ -13885,7 +13995,7 @@
       "label": "{ spawnSync }",
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "{ spawnsync }",
       "source_file": "scripts/build.js",
@@ -13896,7 +14006,7 @@
       "label": "smoke-macos-dmg.js",
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "smoke-macos-dmg.js",
       "source_file": "scripts/smoke-macos-dmg.js",
@@ -13907,7 +14017,7 @@
       "label": "fs",
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "fs",
       "source_file": "scripts/smoke-macos-dmg.js",
@@ -13918,7 +14028,7 @@
       "label": "mountpoint",
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "mountpoint",
       "source_file": "scripts/smoke-macos-dmg.js",
@@ -13929,7 +14039,7 @@
       "label": "os",
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "os",
       "source_file": "scripts/smoke-macos-dmg.js",
@@ -13940,7 +14050,7 @@
       "label": "path",
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "path",
       "source_file": "scripts/smoke-macos-dmg.js",
@@ -13951,11 +14061,99 @@
       "label": "{ spawnSync }",
       "_origin": "ast",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "file_type": "code",
       "norm_label": "{ spawnsync }",
       "source_file": "scripts/smoke-macos-dmg.js",
       "source_location": "L8"
+    },
+    {
+      "id": "tests_safe_exec_test",
+      "label": "safe_exec.test.js",
+      "_origin": "ast",
+      "community": 237,
+      "community_name": "ref_node_path",
+      "file_type": "code",
+      "norm_label": "safe_exec.test.js",
+      "source_file": "tests/safe_exec.test.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "tests_safe_exec_test_assert",
+      "label": "assert",
+      "_origin": "ast",
+      "community": 237,
+      "community_name": "ref_node_path",
+      "file_type": "code",
+      "norm_label": "assert",
+      "source_file": "tests/safe_exec.test.js",
+      "source_location": "L4"
+    },
+    {
+      "id": "tests_safe_exec_test_fs",
+      "label": "fs",
+      "_origin": "ast",
+      "community": 237,
+      "community_name": "ref_node_path",
+      "file_type": "code",
+      "norm_label": "fs",
+      "source_file": "tests/safe_exec.test.js",
+      "source_location": "L6"
+    },
+    {
+      "id": "tests_safe_exec_test_os",
+      "label": "os",
+      "_origin": "ast",
+      "community": 237,
+      "community_name": "ref_node_path",
+      "file_type": "code",
+      "norm_label": "os",
+      "source_file": "tests/safe_exec.test.js",
+      "source_location": "L7"
+    },
+    {
+      "id": "tests_safe_exec_test_path",
+      "label": "path",
+      "_origin": "ast",
+      "community": 237,
+      "community_name": "ref_node_path",
+      "file_type": "code",
+      "norm_label": "path",
+      "source_file": "tests/safe_exec.test.js",
+      "source_location": "L8"
+    },
+    {
+      "id": "tests_safe_exec_test_root",
+      "label": "root",
+      "_origin": "ast",
+      "community": 237,
+      "community_name": "ref_node_path",
+      "file_type": "code",
+      "norm_label": "root",
+      "source_file": "tests/safe_exec.test.js",
+      "source_location": "L10"
+    },
+    {
+      "id": "tests_safe_exec_test_spawnsync",
+      "label": "{ spawnSync }",
+      "_origin": "ast",
+      "community": 237,
+      "community_name": "ref_node_path",
+      "file_type": "code",
+      "norm_label": "{ spawnsync }",
+      "source_file": "tests/safe_exec.test.js",
+      "source_location": "L5"
+    },
+    {
+      "id": "tests_safe_exec_test_test",
+      "label": "test",
+      "_origin": "ast",
+      "community": 237,
+      "community_name": "ref_node_path",
+      "file_type": "code",
+      "norm_label": "test",
+      "source_file": "tests/safe_exec.test.js",
+      "source_location": "L3"
     },
     {
       "id": "scripts_smoke_engines_ui",
@@ -14145,125 +14343,81 @@
       "source_location": "L8"
     },
     {
-      "id": "tests_engine_build_test",
-      "label": "engine_build.test.js",
+      "id": "tests_audio_test",
+      "label": "audio.test.js",
       "_origin": "ast",
       "community": 239,
       "community_name": "ref_node_fs",
       "file_type": "code",
-      "norm_label": "engine_build.test.js",
-      "source_file": "tests/engine_build.test.js",
+      "norm_label": "audio.test.js",
+      "source_file": "tests/audio.test.js",
       "source_location": "L1"
     },
     {
-      "id": "tests_engine_build_test_assert",
+      "id": "tests_audio_test_assert",
       "label": "assert",
       "_origin": "ast",
       "community": 239,
       "community_name": "ref_node_fs",
       "file_type": "code",
       "norm_label": "assert",
-      "source_file": "tests/engine_build.test.js",
-      "source_location": "L2"
+      "source_file": "tests/audio.test.js",
+      "source_location": "L4"
     },
     {
-      "id": "tests_engine_build_test_build",
-      "label": "build",
+      "id": "tests_audio_test_audio",
+      "label": "audio",
       "_origin": "ast",
       "community": 239,
       "community_name": "ref_node_fs",
       "file_type": "code",
-      "norm_label": "build",
-      "source_file": "tests/engine_build.test.js",
-      "source_location": "L4"
+      "norm_label": "audio",
+      "source_file": "tests/audio.test.js",
+      "source_location": "L8"
     },
     {
-      "id": "tests_engine_build_test_fs",
+      "id": "tests_audio_test_fs",
       "label": "fs",
       "_origin": "ast",
       "community": 239,
       "community_name": "ref_node_fs",
       "file_type": "code",
       "norm_label": "fs",
-      "source_file": "tests/engine_build.test.js",
-      "source_location": "L3"
+      "source_file": "tests/audio.test.js",
+      "source_location": "L5"
     },
     {
-      "id": "tests_engine_build_test_os",
+      "id": "tests_audio_test_os",
       "label": "os",
       "_origin": "ast",
       "community": 239,
       "community_name": "ref_node_fs",
       "file_type": "code",
       "norm_label": "os",
-      "source_file": "tests/engine_build.test.js",
-      "source_location": "L3"
+      "source_file": "tests/audio.test.js",
+      "source_location": "L6"
     },
     {
-      "id": "tests_engine_build_test_path",
+      "id": "tests_audio_test_path",
       "label": "path",
       "_origin": "ast",
       "community": 239,
       "community_name": "ref_node_fs",
       "file_type": "code",
       "norm_label": "path",
-      "source_file": "tests/engine_build.test.js",
-      "source_location": "L3"
+      "source_file": "tests/audio.test.js",
+      "source_location": "L7"
     },
     {
-      "id": "tests_engine_build_test_test",
+      "id": "tests_audio_test_test",
       "label": "test",
       "_origin": "ast",
       "community": 239,
       "community_name": "ref_node_fs",
       "file_type": "code",
       "norm_label": "test",
-      "source_file": "tests/engine_build.test.js",
-      "source_location": "L2"
-    },
-    {
-      "id": "tests_package_resources_test",
-      "label": "package-resources.test.js",
-      "_origin": "ast",
-      "community": 239,
-      "community_name": "ref_node_fs",
-      "file_type": "code",
-      "norm_label": "package-resources.test.js",
-      "source_file": "tests/package-resources.test.js",
-      "source_location": "L1"
-    },
-    {
-      "id": "tests_package_resources_test_assert",
-      "label": "assert",
-      "_origin": "ast",
-      "community": 239,
-      "community_name": "ref_node_fs",
-      "file_type": "code",
-      "norm_label": "assert",
-      "source_file": "tests/package-resources.test.js",
+      "source_file": "tests/audio.test.js",
       "source_location": "L3"
-    },
-    {
-      "id": "tests_package_resources_test_pkg",
-      "label": "pkg",
-      "_origin": "ast",
-      "community": 239,
-      "community_name": "ref_node_fs",
-      "file_type": "code",
-      "norm_label": "pkg",
-      "source_file": "tests/package-resources.test.js",
-      "source_location": "L4"
-    },
-    {
-      "id": "tests_package_resources_test_test",
-      "label": "test",
-      "_origin": "ast",
-      "community": 239,
-      "community_name": "ref_node_fs",
-      "file_type": "code",
-      "norm_label": "test",
-      "source_file": "tests/package-resources.test.js",
-      "source_location": "L2"
     },
     {
       "id": "agents_skills_ai_memory_durable_pages_skill",
@@ -15506,215 +15660,6 @@
       "source_location": "L7"
     },
     {
-      "id": "tests_decider_test",
-      "label": "decider.test.js",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "decider.test.js",
-      "source_file": "tests/decider.test.js",
-      "source_location": "L1"
-    },
-    {
-      "id": "tests_decider_test_assert",
-      "label": "assert",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "assert",
-      "source_file": "tests/decider.test.js",
-      "source_location": "L4"
-    },
-    {
-      "id": "tests_decider_test_decider",
-      "label": "decider",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "decider",
-      "source_file": "tests/decider.test.js",
-      "source_location": "L5"
-    },
-    {
-      "id": "tests_decider_test_ggufinfo",
-      "label": "{ ggufInfo }",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "{ ggufinfo }",
-      "source_file": "tests/decider.test.js",
-      "source_location": "L6"
-    },
-    {
-      "id": "tests_decider_test_test",
-      "label": "test",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "test",
-      "source_file": "tests/decider.test.js",
-      "source_location": "L3"
-    },
-    {
-      "id": "tests_effort_test",
-      "label": "effort.test.js",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "effort.test.js",
-      "source_file": "tests/effort.test.js",
-      "source_location": "L1"
-    },
-    {
-      "id": "tests_effort_test_assert",
-      "label": "assert",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "assert",
-      "source_file": "tests/effort.test.js",
-      "source_location": "L4"
-    },
-    {
-      "id": "tests_effort_test_core",
-      "label": "core",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "core",
-      "source_file": "tests/effort.test.js",
-      "source_location": "L7"
-    },
-    {
-      "id": "tests_effort_test_modelinfo",
-      "label": "modelInfo",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "modelinfo",
-      "source_file": "tests/effort.test.js",
-      "source_location": "L5"
-    },
-    {
-      "id": "tests_effort_test_params",
-      "label": "params",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "params",
-      "source_file": "tests/effort.test.js",
-      "source_location": "L6"
-    },
-    {
-      "id": "tests_effort_test_reviewer",
-      "label": "reviewer",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "reviewer",
-      "source_file": "tests/effort.test.js",
-      "source_location": "L8"
-    },
-    {
-      "id": "tests_effort_test_templates",
-      "label": "TEMPLATES",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "templates",
-      "source_file": "tests/effort.test.js",
-      "source_location": "L11"
-    },
-    {
-      "id": "tests_effort_test_test",
-      "label": "test",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "test",
-      "source_file": "tests/effort.test.js",
-      "source_location": "L3"
-    },
-    {
-      "id": "tests_reviewer_test",
-      "label": "reviewer.test.js",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "reviewer.test.js",
-      "source_file": "tests/reviewer.test.js",
-      "source_location": "L1"
-    },
-    {
-      "id": "tests_reviewer_test_assert",
-      "label": "assert",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "assert",
-      "source_file": "tests/reviewer.test.js",
-      "source_location": "L4"
-    },
-    {
-      "id": "tests_reviewer_test_decider",
-      "label": "decider",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "decider",
-      "source_file": "tests/reviewer.test.js",
-      "source_location": "L6"
-    },
-    {
-      "id": "tests_reviewer_test_model",
-      "label": "model",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "model",
-      "source_file": "tests/reviewer.test.js",
-      "source_location": "L8"
-    },
-    {
-      "id": "tests_reviewer_test_reviewer",
-      "label": "reviewer",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "reviewer",
-      "source_file": "tests/reviewer.test.js",
-      "source_location": "L5"
-    },
-    {
-      "id": "tests_reviewer_test_test",
-      "label": "test",
-      "_origin": "ast",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "file_type": "code",
-      "norm_label": "test",
-      "source_file": "tests/reviewer.test.js",
-      "source_location": "L3"
-    },
-    {
       "id": "src_monitor",
       "label": "monitor.ts",
       "_origin": "ast",
@@ -15902,48 +15847,48 @@
       "source_location": "L2"
     },
     {
-      "id": "tests_hardware_test",
-      "label": "hardware.test.js",
+      "id": "tests_package_resources_test",
+      "label": "package-resources.test.js",
       "_origin": "ast",
       "community": 283,
       "community_name": "ref_node_assert",
       "file_type": "code",
-      "norm_label": "hardware.test.js",
-      "source_file": "tests/hardware.test.js",
+      "norm_label": "package-resources.test.js",
+      "source_file": "tests/package-resources.test.js",
       "source_location": "L1"
     },
     {
-      "id": "tests_hardware_test_assert",
+      "id": "tests_package_resources_test_assert",
       "label": "assert",
       "_origin": "ast",
       "community": 283,
       "community_name": "ref_node_assert",
       "file_type": "code",
       "norm_label": "assert",
-      "source_file": "tests/hardware.test.js",
-      "source_location": "L4"
+      "source_file": "tests/package-resources.test.js",
+      "source_location": "L3"
     },
     {
-      "id": "tests_hardware_test_detectgpu",
-      "label": "{ detectGpu }",
+      "id": "tests_package_resources_test_pkg",
+      "label": "pkg",
       "_origin": "ast",
       "community": 283,
       "community_name": "ref_node_assert",
       "file_type": "code",
-      "norm_label": "{ detectgpu }",
-      "source_file": "tests/hardware.test.js",
-      "source_location": "L5"
+      "norm_label": "pkg",
+      "source_file": "tests/package-resources.test.js",
+      "source_location": "L4"
     },
     {
-      "id": "tests_hardware_test_test",
+      "id": "tests_package_resources_test_test",
       "label": "test",
       "_origin": "ast",
       "community": 283,
       "community_name": "ref_node_assert",
       "file_type": "code",
       "norm_label": "test",
-      "source_file": "tests/hardware.test.js",
-      "source_location": "L3"
+      "source_file": "tests/package-resources.test.js",
+      "source_location": "L2"
     },
     {
       "id": "tests_profile_import_test",
@@ -15987,6 +15932,50 @@
       "file_type": "code",
       "norm_label": "test",
       "source_file": "tests/profile_import.test.js",
+      "source_location": "L3"
+    },
+    {
+      "id": "tests_starts_test",
+      "label": "starts.test.js",
+      "_origin": "ast",
+      "community": 283,
+      "community_name": "ref_node_assert",
+      "file_type": "code",
+      "norm_label": "starts.test.js",
+      "source_file": "tests/starts.test.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "tests_starts_test_assert",
+      "label": "assert",
+      "_origin": "ast",
+      "community": 283,
+      "community_name": "ref_node_assert",
+      "file_type": "code",
+      "norm_label": "assert",
+      "source_file": "tests/starts.test.js",
+      "source_location": "L4"
+    },
+    {
+      "id": "tests_starts_test_createstarts",
+      "label": "{ createStarts }",
+      "_origin": "ast",
+      "community": 283,
+      "community_name": "ref_node_assert",
+      "file_type": "code",
+      "norm_label": "{ createstarts }",
+      "source_file": "tests/starts.test.js",
+      "source_location": "L5"
+    },
+    {
+      "id": "tests_starts_test_test",
+      "label": "test",
+      "_origin": "ast",
+      "community": 283,
+      "community_name": "ref_node_assert",
+      "file_type": "code",
+      "norm_label": "test",
+      "source_file": "tests/starts.test.js",
       "source_location": "L3"
     },
     {
@@ -16166,81 +16155,81 @@
       "source_location": "L9"
     },
     {
-      "id": "tests_audio_test",
-      "label": "audio.test.js",
+      "id": "tests_engine_build_test",
+      "label": "engine_build.test.js",
       "_origin": "ast",
       "community": 285,
       "community_name": "ref_node_os",
       "file_type": "code",
-      "norm_label": "audio.test.js",
-      "source_file": "tests/audio.test.js",
+      "norm_label": "engine_build.test.js",
+      "source_file": "tests/engine_build.test.js",
       "source_location": "L1"
     },
     {
-      "id": "tests_audio_test_assert",
+      "id": "tests_engine_build_test_assert",
       "label": "assert",
       "_origin": "ast",
       "community": 285,
       "community_name": "ref_node_os",
       "file_type": "code",
       "norm_label": "assert",
-      "source_file": "tests/audio.test.js",
-      "source_location": "L4"
+      "source_file": "tests/engine_build.test.js",
+      "source_location": "L2"
     },
     {
-      "id": "tests_audio_test_audio",
-      "label": "audio",
+      "id": "tests_engine_build_test_build",
+      "label": "build",
       "_origin": "ast",
       "community": 285,
       "community_name": "ref_node_os",
       "file_type": "code",
-      "norm_label": "audio",
-      "source_file": "tests/audio.test.js",
-      "source_location": "L8"
+      "norm_label": "build",
+      "source_file": "tests/engine_build.test.js",
+      "source_location": "L4"
     },
     {
-      "id": "tests_audio_test_fs",
+      "id": "tests_engine_build_test_fs",
       "label": "fs",
       "_origin": "ast",
       "community": 285,
       "community_name": "ref_node_os",
       "file_type": "code",
       "norm_label": "fs",
-      "source_file": "tests/audio.test.js",
-      "source_location": "L5"
+      "source_file": "tests/engine_build.test.js",
+      "source_location": "L3"
     },
     {
-      "id": "tests_audio_test_os",
+      "id": "tests_engine_build_test_os",
       "label": "os",
       "_origin": "ast",
       "community": 285,
       "community_name": "ref_node_os",
       "file_type": "code",
       "norm_label": "os",
-      "source_file": "tests/audio.test.js",
-      "source_location": "L6"
+      "source_file": "tests/engine_build.test.js",
+      "source_location": "L3"
     },
     {
-      "id": "tests_audio_test_path",
+      "id": "tests_engine_build_test_path",
       "label": "path",
       "_origin": "ast",
       "community": 285,
       "community_name": "ref_node_os",
       "file_type": "code",
       "norm_label": "path",
-      "source_file": "tests/audio.test.js",
-      "source_location": "L7"
+      "source_file": "tests/engine_build.test.js",
+      "source_location": "L3"
     },
     {
-      "id": "tests_audio_test_test",
+      "id": "tests_engine_build_test_test",
       "label": "test",
       "_origin": "ast",
       "community": 285,
       "community_name": "ref_node_os",
       "file_type": "code",
       "norm_label": "test",
-      "source_file": "tests/audio.test.js",
-      "source_location": "L3"
+      "source_file": "tests/engine_build.test.js",
+      "source_location": "L2"
     },
     {
       "id": "src_diagnostics",
@@ -16265,47 +16254,47 @@
       "source_location": "L31"
     },
     {
-      "id": "tests_starts_test",
-      "label": "starts.test.js",
+      "id": "tests_hardware_test",
+      "label": "hardware.test.js",
       "_origin": "ast",
       "community": 288,
-      "community_name": "starts.test.js",
+      "community_name": "hardware.test.js",
       "file_type": "code",
-      "norm_label": "starts.test.js",
-      "source_file": "tests/starts.test.js",
+      "norm_label": "hardware.test.js",
+      "source_file": "tests/hardware.test.js",
       "source_location": "L1"
     },
     {
-      "id": "tests_starts_test_assert",
+      "id": "tests_hardware_test_assert",
       "label": "assert",
       "_origin": "ast",
       "community": 288,
-      "community_name": "starts.test.js",
+      "community_name": "hardware.test.js",
       "file_type": "code",
       "norm_label": "assert",
-      "source_file": "tests/starts.test.js",
+      "source_file": "tests/hardware.test.js",
       "source_location": "L4"
     },
     {
-      "id": "tests_starts_test_createstarts",
-      "label": "{ createStarts }",
+      "id": "tests_hardware_test_detectgpu",
+      "label": "{ detectGpu }",
       "_origin": "ast",
       "community": 288,
-      "community_name": "starts.test.js",
+      "community_name": "hardware.test.js",
       "file_type": "code",
-      "norm_label": "{ createstarts }",
-      "source_file": "tests/starts.test.js",
+      "norm_label": "{ detectgpu }",
+      "source_file": "tests/hardware.test.js",
       "source_location": "L5"
     },
     {
-      "id": "tests_starts_test_test",
+      "id": "tests_hardware_test_test",
       "label": "test",
       "_origin": "ast",
       "community": 288,
-      "community_name": "starts.test.js",
+      "community_name": "hardware.test.js",
       "file_type": "code",
       "norm_label": "test",
-      "source_file": "tests/starts.test.js",
+      "source_file": "tests/hardware.test.js",
       "source_location": "L3"
     },
     {
@@ -16397,6 +16386,72 @@
       "source_location": "L3"
     },
     {
+      "id": "tests_reviewer_test",
+      "label": "reviewer.test.js",
+      "_origin": "ast",
+      "community": 291,
+      "community_name": "reviewer.test.js",
+      "file_type": "code",
+      "norm_label": "reviewer.test.js",
+      "source_file": "tests/reviewer.test.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "tests_reviewer_test_assert",
+      "label": "assert",
+      "_origin": "ast",
+      "community": 291,
+      "community_name": "reviewer.test.js",
+      "file_type": "code",
+      "norm_label": "assert",
+      "source_file": "tests/reviewer.test.js",
+      "source_location": "L4"
+    },
+    {
+      "id": "tests_reviewer_test_decider",
+      "label": "decider",
+      "_origin": "ast",
+      "community": 291,
+      "community_name": "reviewer.test.js",
+      "file_type": "code",
+      "norm_label": "decider",
+      "source_file": "tests/reviewer.test.js",
+      "source_location": "L6"
+    },
+    {
+      "id": "tests_reviewer_test_model",
+      "label": "model",
+      "_origin": "ast",
+      "community": 291,
+      "community_name": "reviewer.test.js",
+      "file_type": "code",
+      "norm_label": "model",
+      "source_file": "tests/reviewer.test.js",
+      "source_location": "L8"
+    },
+    {
+      "id": "tests_reviewer_test_reviewer",
+      "label": "reviewer",
+      "_origin": "ast",
+      "community": 291,
+      "community_name": "reviewer.test.js",
+      "file_type": "code",
+      "norm_label": "reviewer",
+      "source_file": "tests/reviewer.test.js",
+      "source_location": "L5"
+    },
+    {
+      "id": "tests_reviewer_test_test",
+      "label": "test",
+      "_origin": "ast",
+      "community": 291,
+      "community_name": "reviewer.test.js",
+      "file_type": "code",
+      "norm_label": "test",
+      "source_file": "tests/reviewer.test.js",
+      "source_location": "L3"
+    },
+    {
       "id": "docs_adr_engine_version_pin",
       "label": "engine-version-pin.md",
       "_origin": "ast",
@@ -16457,146 +16512,58 @@
       "source_location": "L17"
     },
     {
-      "id": "src_reviewer",
-      "label": "reviewer.ts",
+      "id": "src_share_proxy",
+      "label": "share_proxy.ts",
       "_origin": "ast",
       "community": 293,
-      "community_name": "reviewer.ts",
+      "community_name": "ref_node_crypto",
       "file_type": "code",
-      "norm_label": "reviewer.ts",
-      "source_file": "src/reviewer.ts",
+      "norm_label": "share_proxy.ts",
+      "source_file": "src/share_proxy.ts",
       "source_location": "L1"
     },
     {
-      "id": "src_reviewer_defaults",
-      "label": "DEFAULTS",
+      "id": "src_share_proxy_crypto",
+      "label": "crypto",
       "_origin": "ast",
       "community": 293,
-      "community_name": "reviewer.ts",
+      "community_name": "ref_node_crypto",
       "file_type": "code",
-      "norm_label": "defaults",
-      "source_file": "src/reviewer.ts",
-      "source_location": "L10"
+      "norm_label": "crypto",
+      "source_file": "src/share_proxy.ts",
+      "source_location": "L2"
     },
     {
-      "id": "src_reviewer_params",
-      "label": "params",
+      "id": "src_share_proxy_http",
+      "label": "http",
       "_origin": "ast",
       "community": 293,
-      "community_name": "reviewer.ts",
+      "community_name": "ref_node_crypto",
       "file_type": "code",
-      "norm_label": "params",
-      "source_file": "src/reviewer.ts",
-      "source_location": "L4"
+      "norm_label": "http",
+      "source_file": "src/share_proxy.ts",
+      "source_location": "L2"
     },
     {
-      "id": "src_reviewer_ports",
-      "label": "PORTS",
+      "id": "src_share_proxy_net",
+      "label": "net",
       "_origin": "ast",
       "community": 293,
-      "community_name": "reviewer.ts",
+      "community_name": "ref_node_crypto",
       "file_type": "code",
-      "norm_label": "ports",
-      "source_file": "src/reviewer.ts",
-      "source_location": "L8"
+      "norm_label": "net",
+      "source_file": "src/share_proxy.ts",
+      "source_location": "L2"
     },
     {
-      "id": "src_reviewer_profile_flags",
-      "label": "PROFILE_FLAGS",
+      "id": "src_share_proxy_network",
+      "label": "network",
       "_origin": "ast",
       "community": 293,
-      "community_name": "reviewer.ts",
+      "community_name": "ref_node_crypto",
       "file_type": "code",
-      "norm_label": "profile_flags",
-      "source_file": "src/reviewer.ts",
-      "source_location": "L16"
-    },
-    {
-      "id": "tests_safe_exec_test",
-      "label": "safe_exec.test.js",
-      "_origin": "ast",
-      "community": 294,
-      "community_name": "safe_exec.test.js",
-      "file_type": "code",
-      "norm_label": "safe_exec.test.js",
-      "source_file": "tests/safe_exec.test.js",
-      "source_location": "L1"
-    },
-    {
-      "id": "tests_safe_exec_test_assert",
-      "label": "assert",
-      "_origin": "ast",
-      "community": 294,
-      "community_name": "safe_exec.test.js",
-      "file_type": "code",
-      "norm_label": "assert",
-      "source_file": "tests/safe_exec.test.js",
-      "source_location": "L4"
-    },
-    {
-      "id": "tests_safe_exec_test_fs",
-      "label": "fs",
-      "_origin": "ast",
-      "community": 294,
-      "community_name": "safe_exec.test.js",
-      "file_type": "code",
-      "norm_label": "fs",
-      "source_file": "tests/safe_exec.test.js",
-      "source_location": "L6"
-    },
-    {
-      "id": "tests_safe_exec_test_os",
-      "label": "os",
-      "_origin": "ast",
-      "community": 294,
-      "community_name": "safe_exec.test.js",
-      "file_type": "code",
-      "norm_label": "os",
-      "source_file": "tests/safe_exec.test.js",
-      "source_location": "L7"
-    },
-    {
-      "id": "tests_safe_exec_test_path",
-      "label": "path",
-      "_origin": "ast",
-      "community": 294,
-      "community_name": "safe_exec.test.js",
-      "file_type": "code",
-      "norm_label": "path",
-      "source_file": "tests/safe_exec.test.js",
-      "source_location": "L8"
-    },
-    {
-      "id": "tests_safe_exec_test_root",
-      "label": "root",
-      "_origin": "ast",
-      "community": 294,
-      "community_name": "safe_exec.test.js",
-      "file_type": "code",
-      "norm_label": "root",
-      "source_file": "tests/safe_exec.test.js",
-      "source_location": "L10"
-    },
-    {
-      "id": "tests_safe_exec_test_spawnsync",
-      "label": "{ spawnSync }",
-      "_origin": "ast",
-      "community": 294,
-      "community_name": "safe_exec.test.js",
-      "file_type": "code",
-      "norm_label": "{ spawnsync }",
-      "source_file": "tests/safe_exec.test.js",
-      "source_location": "L5"
-    },
-    {
-      "id": "tests_safe_exec_test_test",
-      "label": "test",
-      "_origin": "ast",
-      "community": 294,
-      "community_name": "safe_exec.test.js",
-      "file_type": "code",
-      "norm_label": "test",
-      "source_file": "tests/safe_exec.test.js",
+      "norm_label": "network",
+      "source_file": "src/share_proxy.ts",
       "source_location": "L3"
     },
     {
@@ -16919,61 +16886,6 @@
       "norm_label": "{spawn}",
       "source_file": "scripts/smoke-engine.js",
       "source_location": "L7"
-    },
-    {
-      "id": "src_share_proxy",
-      "label": "share_proxy.ts",
-      "_origin": "ast",
-      "community": 301,
-      "community_name": "ref_node_http",
-      "file_type": "code",
-      "norm_label": "share_proxy.ts",
-      "source_file": "src/share_proxy.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_share_proxy_crypto",
-      "label": "crypto",
-      "_origin": "ast",
-      "community": 301,
-      "community_name": "ref_node_http",
-      "file_type": "code",
-      "norm_label": "crypto",
-      "source_file": "src/share_proxy.ts",
-      "source_location": "L2"
-    },
-    {
-      "id": "src_share_proxy_http",
-      "label": "http",
-      "_origin": "ast",
-      "community": 301,
-      "community_name": "ref_node_http",
-      "file_type": "code",
-      "norm_label": "http",
-      "source_file": "src/share_proxy.ts",
-      "source_location": "L2"
-    },
-    {
-      "id": "src_share_proxy_net",
-      "label": "net",
-      "_origin": "ast",
-      "community": 301,
-      "community_name": "ref_node_http",
-      "file_type": "code",
-      "norm_label": "net",
-      "source_file": "src/share_proxy.ts",
-      "source_location": "L2"
-    },
-    {
-      "id": "src_share_proxy_network",
-      "label": "network",
-      "_origin": "ast",
-      "community": 301,
-      "community_name": "ref_node_http",
-      "file_type": "code",
-      "norm_label": "network",
-      "source_file": "src/share_proxy.ts",
-      "source_location": "L3"
     },
     {
       "id": "tests_monitor_test",
@@ -17688,6 +17600,17 @@
       "source_location": "L1"
     },
     {
+      "id": "src_audio_app_links",
+      "label": "APP_LINKS",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "audio.ts",
+      "file_type": "code",
+      "norm_label": "app_links",
+      "source_file": "src/audio.ts",
+      "source_location": "L14"
+    },
+    {
       "id": "src_audio_engines",
       "label": "ENGINES",
       "_origin": "ast",
@@ -17970,6 +17893,94 @@
       "norm_label": "permachine",
       "source_file": "package.json",
       "source_location": "L82"
+    },
+    {
+      "id": "tests_effort_test",
+      "label": "effort.test.js",
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "effort.test.js",
+      "file_type": "code",
+      "norm_label": "effort.test.js",
+      "source_file": "tests/effort.test.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "tests_effort_test_assert",
+      "label": "assert",
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "effort.test.js",
+      "file_type": "code",
+      "norm_label": "assert",
+      "source_file": "tests/effort.test.js",
+      "source_location": "L4"
+    },
+    {
+      "id": "tests_effort_test_core",
+      "label": "core",
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "effort.test.js",
+      "file_type": "code",
+      "norm_label": "core",
+      "source_file": "tests/effort.test.js",
+      "source_location": "L7"
+    },
+    {
+      "id": "tests_effort_test_modelinfo",
+      "label": "modelInfo",
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "effort.test.js",
+      "file_type": "code",
+      "norm_label": "modelinfo",
+      "source_file": "tests/effort.test.js",
+      "source_location": "L5"
+    },
+    {
+      "id": "tests_effort_test_params",
+      "label": "params",
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "effort.test.js",
+      "file_type": "code",
+      "norm_label": "params",
+      "source_file": "tests/effort.test.js",
+      "source_location": "L6"
+    },
+    {
+      "id": "tests_effort_test_reviewer",
+      "label": "reviewer",
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "effort.test.js",
+      "file_type": "code",
+      "norm_label": "reviewer",
+      "source_file": "tests/effort.test.js",
+      "source_location": "L8"
+    },
+    {
+      "id": "tests_effort_test_templates",
+      "label": "TEMPLATES",
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "effort.test.js",
+      "file_type": "code",
+      "norm_label": "templates",
+      "source_file": "tests/effort.test.js",
+      "source_location": "L11"
+    },
+    {
+      "id": "tests_effort_test_test",
+      "label": "test",
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "effort.test.js",
+      "file_type": "code",
+      "norm_label": "test",
+      "source_file": "tests/effort.test.js",
+      "source_location": "L3"
     },
     {
       "id": "plano_ui_v2",
@@ -18654,7 +18665,7 @@
       "label": "check-version.js",
       "_origin": "ast",
       "community": 41,
-      "community_name": "ref_node_test",
+      "community_name": "check-version.js",
       "file_type": "code",
       "norm_label": "check-version.js",
       "source_file": "scripts/check-version.js",
@@ -18665,7 +18676,7 @@
       "label": "fs",
       "_origin": "ast",
       "community": 41,
-      "community_name": "ref_node_test",
+      "community_name": "check-version.js",
       "file_type": "code",
       "norm_label": "fs",
       "source_file": "scripts/check-version.js",
@@ -18676,7 +18687,7 @@
       "label": "lock",
       "_origin": "ast",
       "community": 41,
-      "community_name": "ref_node_test",
+      "community_name": "check-version.js",
       "file_type": "code",
       "norm_label": "lock",
       "source_file": "scripts/check-version.js",
@@ -18687,7 +18698,7 @@
       "label": "manifest",
       "_origin": "ast",
       "community": 41,
-      "community_name": "ref_node_test",
+      "community_name": "check-version.js",
       "file_type": "code",
       "norm_label": "manifest",
       "source_file": "scripts/check-version.js",
@@ -18698,7 +18709,7 @@
       "label": "path",
       "_origin": "ast",
       "community": 41,
-      "community_name": "ref_node_test",
+      "community_name": "check-version.js",
       "file_type": "code",
       "norm_label": "path",
       "source_file": "scripts/check-version.js",
@@ -18709,7 +18720,7 @@
       "label": "root",
       "_origin": "ast",
       "community": 41,
-      "community_name": "ref_node_test",
+      "community_name": "check-version.js",
       "file_type": "code",
       "norm_label": "root",
       "source_file": "scripts/check-version.js",
@@ -18720,7 +18731,7 @@
       "label": "semver.test.js",
       "_origin": "ast",
       "community": 41,
-      "community_name": "ref_node_test",
+      "community_name": "check-version.js",
       "file_type": "code",
       "norm_label": "semver.test.js",
       "source_file": "tests/semver.test.js",
@@ -18731,7 +18742,7 @@
       "label": "assert",
       "_origin": "ast",
       "community": 41,
-      "community_name": "ref_node_test",
+      "community_name": "check-version.js",
       "file_type": "code",
       "norm_label": "assert",
       "source_file": "tests/semver.test.js",
@@ -18742,7 +18753,7 @@
       "label": "{ isSemVer, checkVersions, checkReleaseRef }",
       "_origin": "ast",
       "community": 41,
-      "community_name": "ref_node_test",
+      "community_name": "check-version.js",
       "file_type": "code",
       "norm_label": "{ issemver, checkversions, checkreleaseref }",
       "source_file": "tests/semver.test.js",
@@ -18753,7 +18764,7 @@
       "label": "test",
       "_origin": "ast",
       "community": 41,
-      "community_name": "ref_node_test",
+      "community_name": "check-version.js",
       "file_type": "code",
       "norm_label": "test",
       "source_file": "tests/semver.test.js",
@@ -21186,6 +21197,18 @@
       "type": "external"
     },
     {
+      "id": "ref_node_util",
+      "label": "ref_node_util",
+      "_origin": "semantic",
+      "community": 101,
+      "community_name": "profile_import.ts",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "ref_node_util",
+      "source_file": "",
+      "type": "external"
+    },
+    {
       "id": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_engines_vllm_strata_539322_build_app_core_apimodelid",
       "label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_engines_vllm_strata_539322_build_app_core_apimodelid",
       "_origin": "semantic",
@@ -21374,18 +21397,6 @@
       "external": true,
       "file_type": "concept",
       "norm_label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_build_app_guidance",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "ref_node_util",
-      "label": "ref_node_util",
-      "_origin": "semantic",
-      "community": 12,
-      "community_name": "firewall.ts",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "ref_node_util",
       "source_file": "",
       "type": "external"
     },
@@ -22182,6 +22193,42 @@
       "type": "external"
     },
     {
+      "id": "build_app_decider",
+      "label": "build_app_decider",
+      "_origin": "semantic",
+      "community": 188,
+      "community_name": "decider.test.js",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "build_app_decider",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "build_app_model_info",
+      "label": "build_app_model_info",
+      "_origin": "semantic",
+      "community": 188,
+      "community_name": "decider.test.js",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "build_app_model_info",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_model_info_ggufinfo",
+      "label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_model_info_ggufinfo",
+      "_origin": "semantic",
+      "community": 188,
+      "community_name": "decider.test.js",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_model_info_ggufinfo",
+      "source_file": "",
+      "type": "external"
+    },
+    {
       "id": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_manuais_uso_integracao_diagnostico_b0a445_build_app_network_createproxy",
       "label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_manuais_uso_integracao_diagnostico_b0a445_build_app_network_createproxy",
       "_origin": "semantic",
@@ -22774,7 +22821,7 @@
       "label": "ref_node_child_process",
       "_origin": "semantic",
       "community": 237,
-      "community_name": "ref_node_child_process",
+      "community_name": "ref_node_path",
       "external": true,
       "file_type": "concept",
       "norm_label": "ref_node_child_process",
@@ -22782,14 +22829,26 @@
       "type": "external"
     },
     {
-      "id": "build_app_engine_build",
-      "label": "build_app_engine_build",
+      "id": "ref_node_path",
+      "label": "ref_node_path",
+      "_origin": "semantic",
+      "community": 237,
+      "community_name": "ref_node_path",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "ref_node_path",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "build_app_audio",
+      "label": "build_app_audio",
       "_origin": "semantic",
       "community": 239,
       "community_name": "ref_node_fs",
       "external": true,
       "file_type": "concept",
-      "norm_label": "build_app_engine_build",
+      "norm_label": "build_app_audio",
       "source_file": "",
       "type": "external"
     },
@@ -22802,18 +22861,6 @@
       "external": true,
       "file_type": "concept",
       "norm_label": "ref_node_fs",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "ref_node_path",
-      "label": "ref_node_path",
-      "_origin": "semantic",
-      "community": 239,
-      "community_name": "ref_node_fs",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "ref_node_path",
       "source_file": "",
       "type": "external"
     },
@@ -23370,54 +23417,6 @@
       "type": "external"
     },
     {
-      "id": "build_app_decider",
-      "label": "build_app_decider",
-      "_origin": "semantic",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "build_app_decider",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "build_app_model_info",
-      "label": "build_app_model_info",
-      "_origin": "semantic",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "build_app_model_info",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "build_app_reviewer",
-      "label": "build_app_reviewer",
-      "_origin": "semantic",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "build_app_reviewer",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_model_info_ggufinfo",
-      "label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_model_info_ggufinfo",
-      "_origin": "semantic",
-      "community": 280,
-      "community_name": "rodar-todos.js",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_model_info_ggufinfo",
-      "source_file": "",
-      "type": "external"
-    },
-    {
       "id": "build_app_cloud_bridge",
       "label": "build_app_cloud_bridge",
       "_origin": "semantic",
@@ -23426,18 +23425,6 @@
       "external": true,
       "file_type": "concept",
       "norm_label": "build_app_cloud_bridge",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "build_app_hardware",
-      "label": "build_app_hardware",
-      "_origin": "semantic",
-      "community": 283,
-      "community_name": "ref_node_assert",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "build_app_hardware",
       "source_file": "",
       "type": "external"
     },
@@ -23454,14 +23441,14 @@
       "type": "external"
     },
     {
-      "id": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_hardware_detectgpu",
-      "label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_hardware_detectgpu",
+      "id": "build_app_starts",
+      "label": "build_app_starts",
       "_origin": "semantic",
       "community": 283,
       "community_name": "ref_node_assert",
       "external": true,
       "file_type": "concept",
-      "norm_label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_hardware_detectgpu",
+      "norm_label": "build_app_starts",
       "source_file": "",
       "type": "external"
     },
@@ -23478,6 +23465,18 @@
       "type": "external"
     },
     {
+      "id": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_starts_createstarts",
+      "label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_starts_createstarts",
+      "_origin": "semantic",
+      "community": 283,
+      "community_name": "ref_node_assert",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_starts_createstarts",
+      "source_file": "",
+      "type": "external"
+    },
+    {
       "id": "ref_node_assert",
       "label": "ref_node_assert",
       "_origin": "semantic",
@@ -23486,6 +23485,30 @@
       "external": true,
       "file_type": "concept",
       "norm_label": "ref_node_assert",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "ref_node_test",
+      "label": "ref_node_test",
+      "_origin": "semantic",
+      "community": 283,
+      "community_name": "ref_node_assert",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "ref_node_test",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "build_app_engine_build",
+      "label": "build_app_engine_build",
+      "_origin": "semantic",
+      "community": 285,
+      "community_name": "ref_node_os",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "build_app_engine_build",
       "source_file": "",
       "type": "external"
     },
@@ -23502,26 +23525,26 @@
       "type": "external"
     },
     {
-      "id": "build_app_starts",
-      "label": "build_app_starts",
+      "id": "build_app_hardware",
+      "label": "build_app_hardware",
       "_origin": "semantic",
       "community": 288,
-      "community_name": "starts.test.js",
+      "community_name": "hardware.test.js",
       "external": true,
       "file_type": "concept",
-      "norm_label": "build_app_starts",
+      "norm_label": "build_app_hardware",
       "source_file": "",
       "type": "external"
     },
     {
-      "id": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_starts_createstarts",
-      "label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_starts_createstarts",
+      "id": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_hardware_detectgpu",
+      "label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_hardware_detectgpu",
       "_origin": "semantic",
       "community": 288,
-      "community_name": "starts.test.js",
+      "community_name": "hardware.test.js",
       "external": true,
       "file_type": "concept",
-      "norm_label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_starts_createstarts",
+      "norm_label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_hardware_detectgpu",
       "source_file": "",
       "type": "external"
     },
@@ -23558,6 +23581,42 @@
       "external": true,
       "file_type": "concept",
       "norm_label": "build_app_role_engines",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "build_app_reviewer",
+      "label": "build_app_reviewer",
+      "_origin": "semantic",
+      "community": 291,
+      "community_name": "reviewer.test.js",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "build_app_reviewer",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "ref_node_crypto",
+      "label": "ref_node_crypto",
+      "_origin": "semantic",
+      "community": 293,
+      "community_name": "ref_node_crypto",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "ref_node_crypto",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "ref_node_net",
+      "label": "ref_node_net",
+      "_origin": "semantic",
+      "community": 293,
+      "community_name": "ref_node_crypto",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "ref_node_net",
       "source_file": "",
       "type": "external"
     },
@@ -23658,18 +23717,6 @@
       "type": "external"
     },
     {
-      "id": "ref_node_crypto",
-      "label": "ref_node_crypto",
-      "_origin": "semantic",
-      "community": 301,
-      "community_name": "ref_node_http",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "ref_node_crypto",
-      "source_file": "",
-      "type": "external"
-    },
-    {
       "id": "ref_node_http",
       "label": "ref_node_http",
       "_origin": "semantic",
@@ -23678,18 +23725,6 @@
       "external": true,
       "file_type": "concept",
       "norm_label": "ref_node_http",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "ref_node_net",
-      "label": "ref_node_net",
-      "_origin": "semantic",
-      "community": 301,
-      "community_name": "ref_node_http",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "ref_node_net",
       "source_file": "",
       "type": "external"
     },
@@ -24282,18 +24317,6 @@
       "type": "external"
     },
     {
-      "id": "ref_node_test",
-      "label": "ref_node_test",
-      "_origin": "semantic",
-      "community": 41,
-      "community_name": "ref_node_test",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "ref_node_test",
-      "source_file": "",
-      "type": "external"
-    },
-    {
       "id": "app_build_app_network_upstreamrequestdetails",
       "label": "app_build_app_network_upstreamrequestdetails",
       "_origin": "semantic",
@@ -24880,17 +24903,6 @@
       "norm_label": "c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_build_app_core",
       "source_file": "",
       "type": "external"
-    },
-    {
-      "id": "build_app_audio",
-      "label": "build_app_audio",
-      "community": 285,
-      "community_name": "ref_node_os",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "build_app_audio",
-      "source_file": "",
-      "type": "external"
     }
   ],
   "links": [
@@ -25227,7 +25239,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/audio.ts",
-      "source_location": "L35",
+      "source_location": "L38",
       "weight": 1.0
     },
     {
@@ -27363,7 +27375,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L390",
+      "source_location": "L393",
       "weight": 1.0
     },
     {
@@ -27375,7 +27387,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L593",
+      "source_location": "L596",
       "weight": 1.0
     },
     {
@@ -27603,7 +27615,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L246",
+      "source_location": "L248",
       "weight": 1.0
     },
     {
@@ -27615,7 +27627,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L247",
+      "source_location": "L249",
       "weight": 1.0
     },
     {
@@ -27627,7 +27639,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L248",
+      "source_location": "L250",
       "weight": 1.0
     },
     {
@@ -27639,7 +27651,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L760",
+      "source_location": "L763",
       "weight": 1.0
     },
     {
@@ -27651,7 +27663,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L790",
+      "source_location": "L793",
       "weight": 1.0
     },
     {
@@ -27663,7 +27675,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L790",
+      "source_location": "L793",
       "weight": 1.0
     },
     {
@@ -27675,7 +27687,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L792",
+      "source_location": "L795",
       "weight": 1.0
     },
     {
@@ -27687,7 +27699,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L794",
+      "source_location": "L797",
       "weight": 1.0
     },
     {
@@ -27699,7 +27711,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L797",
+      "source_location": "L800",
       "weight": 1.0
     },
     {
@@ -27711,7 +27723,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L800",
+      "source_location": "L803",
       "weight": 1.0
     },
     {
@@ -27723,7 +27735,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L802",
+      "source_location": "L805",
       "weight": 1.0
     },
     {
@@ -27735,7 +27747,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L803",
+      "source_location": "L806",
       "weight": 1.0
     },
     {
@@ -27747,7 +27759,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L805",
+      "source_location": "L808",
       "weight": 1.0
     },
     {
@@ -27759,7 +27771,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L811",
+      "source_location": "L814",
       "weight": 1.0
     },
     {
@@ -27771,7 +27783,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L815",
+      "source_location": "L818",
       "weight": 1.0
     },
     {
@@ -27783,7 +27795,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L815",
+      "source_location": "L818",
       "weight": 1.0
     },
     {
@@ -27795,7 +27807,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L815",
+      "source_location": "L818",
       "weight": 1.0
     },
     {
@@ -27807,7 +27819,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L816",
+      "source_location": "L819",
       "weight": 1.0
     },
     {
@@ -27819,7 +27831,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L817",
+      "source_location": "L820",
       "weight": 1.0
     },
     {
@@ -27831,7 +27843,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L243",
+      "source_location": "L245",
       "weight": 1.0
     },
     {
@@ -27843,7 +27855,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L529",
+      "source_location": "L532",
       "weight": 1.0
     },
     {
@@ -27867,7 +27879,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L729",
+      "source_location": "L732",
       "weight": 1.0
     },
     {
@@ -27879,7 +27891,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L731",
+      "source_location": "L734",
       "weight": 1.0
     },
     {
@@ -27891,7 +27903,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L737",
+      "source_location": "L740",
       "weight": 1.0
     },
     {
@@ -27903,7 +27915,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L739",
+      "source_location": "L742",
       "weight": 1.0
     },
     {
@@ -27915,7 +27927,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L739",
+      "source_location": "L742",
       "weight": 1.0
     },
     {
@@ -27927,7 +27939,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L739",
+      "source_location": "L742",
       "weight": 1.0
     },
     {
@@ -27939,7 +27951,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L740",
+      "source_location": "L743",
       "weight": 1.0
     },
     {
@@ -27951,7 +27963,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L742",
+      "source_location": "L745",
       "weight": 1.0
     },
     {
@@ -27963,7 +27975,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L743",
+      "source_location": "L746",
       "weight": 1.0
     },
     {
@@ -28191,7 +28203,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L258",
+      "source_location": "L260",
       "weight": 1.0
     },
     {
@@ -28203,7 +28215,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L258",
+      "source_location": "L260",
       "weight": 1.0
     },
     {
@@ -28215,7 +28227,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L260",
+      "source_location": "L262",
       "weight": 1.0
     },
     {
@@ -28227,72 +28239,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L274",
+      "source_location": "L276",
       "weight": 1.0
     },
     {
       "source": "src_main_launchdecider",
       "target": "src_main_roleenginedir",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L557",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_launchdecider",
-      "target": "src_main_admit",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L558",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_launchdecider",
-      "target": "src_main_modelsloaded",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L558",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_launchdecider",
-      "target": "src_main_apikeypath",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L559",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_launchdecider",
-      "target": "src_network_ensurekey",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L559",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_launchdecider",
-      "target": "src_main_freeport",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -28304,7 +28256,31 @@
     },
     {
       "source": "src_main_launchdecider",
-      "target": "src_role_engines_hasserver",
+      "target": "src_main_admit",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L561",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_launchdecider",
+      "target": "src_main_modelsloaded",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L561",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_launchdecider",
+      "target": "src_main_apikeypath",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -28316,7 +28292,31 @@
     },
     {
       "source": "src_main_launchdecider",
-      "target": "src_main_save",
+      "target": "src_network_ensurekey",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L562",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_launchdecider",
+      "target": "src_main_freeport",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L563",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_launchdecider",
+      "target": "src_role_engines_hasserver",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -28328,43 +28328,19 @@
     },
     {
       "source": "src_main_launchdecider",
+      "target": "src_main_save",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L568",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_launchdecider",
       "target": "src_main_deciderlogtext",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L567",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_launchdecider",
-      "target": "src_main_memoryline",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L567",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_launchdecider",
-      "target": "src_main_roleenginenote",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L567",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_launchdecider",
-      "target": "src_main_send",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -28376,6 +28352,42 @@
     },
     {
       "source": "src_main_launchdecider",
+      "target": "src_main_memoryline",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L570",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_launchdecider",
+      "target": "src_main_roleenginenote",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L570",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_launchdecider",
+      "target": "src_main_send",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L573",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_launchdecider",
       "target": "src_main_waitready",
       "relation": "calls",
       "_origin": "ast",
@@ -28383,7 +28395,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L574",
+      "source_location": "L577",
       "weight": 1.0
     },
     {
@@ -28395,7 +28407,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L578",
+      "source_location": "L581",
       "weight": 1.0
     },
     {
@@ -28407,7 +28419,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L828",
+      "source_location": "L831",
       "weight": 1.0
     },
     {
@@ -28419,60 +28431,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L828",
+      "source_location": "L831",
       "weight": 1.0
     },
     {
       "source": "src_main_launchmain",
       "target": "src_main_savedprofile",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L461",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_launchmain",
-      "target": "src_main_checksettings",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L462",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_launchmain",
-      "target": "src_main_profilekey",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L463",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_launchmain",
-      "target": "src_role_engines_familylabel",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L463",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_launchmain",
-      "target": "src_engines_engineinfo",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -28484,7 +28448,19 @@
     },
     {
       "source": "src_main_launchmain",
-      "target": "src_network_accessoptions",
+      "target": "src_main_checksettings",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L465",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_launchmain",
+      "target": "src_main_profilekey",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -28496,19 +28472,31 @@
     },
     {
       "source": "src_main_launchmain",
-      "target": "src_network_validateparallel",
+      "target": "src_role_engines_familylabel",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L468",
+      "source_location": "L466",
       "weight": 1.0
     },
     {
       "source": "src_main_launchmain",
-      "target": "src_main_refreshdocker",
+      "target": "src_engines_engineinfo",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L467",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_launchmain",
+      "target": "src_network_accessoptions",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -28520,19 +28508,7 @@
     },
     {
       "source": "src_main_launchmain",
-      "target": "src_main_engineready",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L470",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_launchmain",
-      "target": "src_main_admitmain",
+      "target": "src_network_validateparallel",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -28544,7 +28520,7 @@
     },
     {
       "source": "src_main_launchmain",
-      "target": "src_main_apikeypath",
+      "target": "src_main_refreshdocker",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -28556,19 +28532,7 @@
     },
     {
       "source": "src_main_launchmain",
-      "target": "src_network_ensurekey",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L472",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_launchmain",
-      "target": "src_main_mainport",
+      "target": "src_main_engineready",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -28580,7 +28544,19 @@
     },
     {
       "source": "src_main_launchmain",
-      "target": "src_main_save",
+      "target": "src_main_admitmain",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L474",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_launchmain",
+      "target": "src_main_apikeypath",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -28592,6 +28568,42 @@
     },
     {
       "source": "src_main_launchmain",
+      "target": "src_network_ensurekey",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L475",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_launchmain",
+      "target": "src_main_mainport",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L476",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_launchmain",
+      "target": "src_main_save",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L478",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_launchmain",
       "target": "src_core_argsformodel",
       "relation": "calls",
       "_origin": "ast",
@@ -28599,7 +28611,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L479",
+      "source_location": "L482",
       "weight": 1.0
     },
     {
@@ -28611,7 +28623,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L479",
+      "source_location": "L482",
       "weight": 1.0
     },
     {
@@ -28623,7 +28635,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L481",
+      "source_location": "L484",
       "weight": 1.0
     },
     {
@@ -28635,24 +28647,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L488",
+      "source_location": "L491",
       "weight": 1.0
     },
     {
       "source": "src_main_launchmain",
       "target": "src_main_memoryline",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L490",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_launchmain",
-      "target": "src_main_send",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -28664,19 +28664,19 @@
     },
     {
       "source": "src_main_launchmain",
-      "target": "src_main_waitready",
+      "target": "src_main_send",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L500",
+      "source_location": "L496",
       "weight": 1.0
     },
     {
       "source": "src_main_launchmain",
-      "target": "src_main_freeport",
+      "target": "src_main_waitready",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -28688,6 +28688,18 @@
     },
     {
       "source": "src_main_launchmain",
+      "target": "src_main_freeport",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L506",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_launchmain",
       "target": "src_network_createproxy",
       "relation": "calls",
       "_origin": "ast",
@@ -28695,7 +28707,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L505",
+      "source_location": "L508",
       "weight": 1.0
     },
     {
@@ -28707,7 +28719,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L511",
+      "source_location": "L514",
       "weight": 1.0
     },
     {
@@ -28719,7 +28731,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L512",
+      "source_location": "L515",
       "weight": 1.0
     },
     {
@@ -28731,7 +28743,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L521",
+      "source_location": "L524",
       "weight": 1.0
     },
     {
@@ -28743,7 +28755,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L521",
+      "source_location": "L524",
       "weight": 1.0
     },
     {
@@ -28755,7 +28767,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L610",
+      "source_location": "L613",
       "weight": 1.0
     },
     {
@@ -28767,7 +28779,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L610",
+      "source_location": "L613",
       "weight": 1.0
     },
     {
@@ -28779,7 +28791,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L611",
+      "source_location": "L614",
       "weight": 1.0
     },
     {
@@ -28791,7 +28803,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L611",
+      "source_location": "L614",
       "weight": 1.0
     },
     {
@@ -28803,7 +28815,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L612",
+      "source_location": "L615",
       "weight": 1.0
     },
     {
@@ -28815,7 +28827,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L613",
+      "source_location": "L616",
       "weight": 1.0
     },
     {
@@ -28827,7 +28839,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L615",
+      "source_location": "L618",
       "weight": 1.0
     },
     {
@@ -28839,7 +28851,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L619",
+      "source_location": "L622",
       "weight": 1.0
     },
     {
@@ -28851,7 +28863,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L621",
+      "source_location": "L624",
       "weight": 1.0
     },
     {
@@ -28863,7 +28875,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L621",
+      "source_location": "L624",
       "weight": 1.0
     },
     {
@@ -28875,7 +28887,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L621",
+      "source_location": "L624",
       "weight": 1.0
     },
     {
@@ -28887,7 +28899,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L624",
+      "source_location": "L627",
       "weight": 1.0
     },
     {
@@ -28899,7 +28911,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L628",
+      "source_location": "L631",
       "weight": 1.0
     },
     {
@@ -28911,7 +28923,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L632",
+      "source_location": "L635",
       "weight": 1.0
     },
     {
@@ -29151,7 +29163,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L656",
+      "source_location": "L659",
       "weight": 1.0
     },
     {
@@ -29163,7 +29175,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L657",
+      "source_location": "L660",
       "weight": 1.0
     },
     {
@@ -29175,7 +29187,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L661",
+      "source_location": "L664",
       "weight": 1.0
     },
     {
@@ -29331,7 +29343,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L765",
+      "source_location": "L768",
       "weight": 1.0
     },
     {
@@ -29343,7 +29355,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L766",
+      "source_location": "L769",
       "weight": 1.0
     },
     {
@@ -29355,7 +29367,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L771",
+      "source_location": "L774",
       "weight": 1.0
     },
     {
@@ -29439,7 +29451,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L305",
+      "source_location": "L308",
       "weight": 1.0
     },
     {
@@ -29451,7 +29463,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L305",
+      "source_location": "L308",
       "weight": 1.0
     },
     {
@@ -29463,7 +29475,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L305",
+      "source_location": "L308",
       "weight": 1.0
     },
     {
@@ -29475,7 +29487,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L308",
+      "source_location": "L311",
       "weight": 1.0
     },
     {
@@ -29487,7 +29499,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L310",
+      "source_location": "L313",
       "weight": 1.0
     },
     {
@@ -29499,7 +29511,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L599",
+      "source_location": "L602",
       "weight": 1.0
     },
     {
@@ -29511,7 +29523,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L598",
+      "source_location": "L601",
       "weight": 1.0
     },
     {
@@ -29655,7 +29667,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L544",
+      "source_location": "L547",
       "weight": 1.0
     },
     {
@@ -29667,24 +29679,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L546",
+      "source_location": "L549",
       "weight": 1.0
     },
     {
       "source": "src_main_startdecider",
       "target": "src_main_selectedmodel",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/main.ts",
-      "source_location": "L547",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main_startdecider",
-      "target": "src_network_accessoptions",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29696,6 +29696,18 @@
     },
     {
       "source": "src_main_startdecider",
+      "target": "src_network_accessoptions",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/main.ts",
+      "source_location": "L553",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_startdecider",
       "target": "src_main_launchdecider",
       "relation": "calls",
       "_origin": "ast",
@@ -29703,7 +29715,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L552",
+      "source_location": "L555",
       "weight": 1.0
     },
     {
@@ -29715,7 +29727,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L553",
+      "source_location": "L556",
       "weight": 1.0
     },
     {
@@ -29727,7 +29739,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L601",
+      "source_location": "L604",
       "weight": 1.0
     },
     {
@@ -29739,7 +29751,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L603",
+      "source_location": "L606",
       "weight": 1.0
     },
     {
@@ -29751,7 +29763,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L604",
+      "source_location": "L607",
       "weight": 1.0
     },
     {
@@ -29763,7 +29775,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L606",
+      "source_location": "L609",
       "weight": 1.0
     },
     {
@@ -29775,7 +29787,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L607",
+      "source_location": "L610",
       "weight": 1.0
     },
     {
@@ -29799,7 +29811,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L451",
+      "source_location": "L454",
       "weight": 1.0
     },
     {
@@ -29811,7 +29823,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L451",
+      "source_location": "L454",
       "weight": 1.0
     },
     {
@@ -29823,7 +29835,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L452",
+      "source_location": "L455",
       "weight": 1.0
     },
     {
@@ -29835,7 +29847,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L452",
+      "source_location": "L455",
       "weight": 1.0
     },
     {
@@ -29847,7 +29859,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L453",
+      "source_location": "L456",
       "weight": 1.0
     },
     {
@@ -30075,7 +30087,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L525",
+      "source_location": "L528",
       "weight": 1.0
     },
     {
@@ -30087,7 +30099,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L527",
+      "source_location": "L530",
       "weight": 1.0
     },
     {
@@ -30111,7 +30123,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L319",
+      "source_location": "L322",
       "weight": 1.0
     },
     {
@@ -30123,7 +30135,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L321",
+      "source_location": "L324",
       "weight": 1.0
     },
     {
@@ -30135,7 +30147,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L323",
+      "source_location": "L326",
       "weight": 1.0
     },
     {
@@ -30147,7 +30159,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L326",
+      "source_location": "L329",
       "weight": 1.0
     },
     {
@@ -34323,7 +34335,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L245",
+      "source_location": "L247",
       "weight": 1.0
     },
     {
@@ -34335,7 +34347,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L252",
+      "source_location": "L254",
       "weight": 1.0
     },
     {
@@ -34347,7 +34359,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L304",
+      "source_location": "L307",
       "weight": 1.0
     },
     {
@@ -34371,7 +34383,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L318",
+      "source_location": "L321",
       "weight": 1.0
     },
     {
@@ -34383,7 +34395,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L449",
+      "source_location": "L452",
       "weight": 1.0
     },
     {
@@ -34395,7 +34407,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L523",
+      "source_location": "L526",
       "weight": 1.0
     },
     {
@@ -34407,7 +34419,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L527",
+      "source_location": "L530",
       "weight": 1.0
     },
     {
@@ -34419,7 +34431,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L543",
+      "source_location": "L546",
       "weight": 1.0
     },
     {
@@ -34431,7 +34443,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L580",
+      "source_location": "L583",
       "weight": 1.0
     },
     {
@@ -34443,7 +34455,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L599",
+      "source_location": "L602",
       "weight": 1.0
     },
     {
@@ -34455,7 +34467,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L600",
+      "source_location": "L603",
       "weight": 1.0
     },
     {
@@ -34479,7 +34491,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L634",
+      "source_location": "L637",
       "weight": 1.0
     },
     {
@@ -34491,7 +34503,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L655",
+      "source_location": "L658",
       "weight": 1.0
     },
     {
@@ -34539,7 +34551,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L728",
+      "source_location": "L731",
       "weight": 1.0
     },
     {
@@ -34551,7 +34563,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L758",
+      "source_location": "L761",
       "weight": 1.0
     },
     {
@@ -34563,7 +34575,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L763",
+      "source_location": "L766",
       "weight": 1.0
     },
     {
@@ -34575,7 +34587,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L813",
+      "source_location": "L816",
       "weight": 1.0
     },
     {
@@ -34587,7 +34599,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/main.ts",
-      "source_location": "L826",
+      "source_location": "L829",
       "weight": 1.0
     },
     {
@@ -35211,7 +35223,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/renderer.ts",
-      "source_location": "L640",
+      "source_location": "L641",
       "weight": 1.0
     },
     {
@@ -47858,13 +47870,24 @@
     },
     {
       "source": "src_audio",
+      "target": "src_audio_app_links",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/audio.ts",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "src_audio",
       "target": "src_audio_audiomodel",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/audio.ts",
-      "source_location": "L13",
+      "source_location": "L16",
       "weight": 1.0
     },
     {
@@ -49739,17 +49762,6 @@
     },
     {
       "source": "src_main",
-      "target": "src_main_singleinstance",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/main.ts",
-      "source_location": "L278",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main",
       "target": "src_main_parselegacyprofiles",
       "relation": "contains",
       "_origin": "ast",
@@ -49757,6 +49769,17 @@
       "confidence_score": 1.0,
       "source_file": "src/main.ts",
       "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main",
+      "target": "src_main_singleinstance",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/main.ts",
+      "source_location": "L280",
       "weight": 1.0
     },
     {
@@ -49921,7 +49944,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/main.ts",
-      "source_location": "L460",
+      "source_location": "L463",
       "weight": 1.0
     },
     {
@@ -49959,17 +49982,6 @@
     },
     {
       "source": "src_main",
-      "target": "src_main_deciderlogtext",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/main.ts",
-      "source_location": "L529",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main",
       "target": "src_main_starts",
       "relation": "contains",
       "_origin": "ast",
@@ -49977,6 +49989,17 @@
       "confidence_score": 1.0,
       "source_file": "src/main.ts",
       "source_location": "L53",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main",
+      "target": "src_main_deciderlogtext",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/main.ts",
+      "source_location": "L532",
       "weight": 1.0
     },
     {
@@ -49998,7 +50021,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/main.ts",
-      "source_location": "L555",
+      "source_location": "L558",
       "weight": 1.0
     },
     {
@@ -50010,17 +50033,6 @@
       "confidence_score": 1.0,
       "source_file": "src/main.ts",
       "source_location": "L57",
-      "weight": 1.0
-    },
-    {
-      "source": "src_main",
-      "target": "src_main_reviewerlogtext",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/main.ts",
-      "source_location": "L598",
       "weight": 1.0
     },
     {
@@ -50047,13 +50059,24 @@
     },
     {
       "source": "src_main",
+      "target": "src_main_reviewerlogtext",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/main.ts",
+      "source_location": "L601",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main",
       "target": "src_main_launchreviewer",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/main.ts",
-      "source_location": "L609",
+      "source_location": "L612",
       "weight": 1.0
     },
     {
@@ -50086,7 +50109,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/main.ts",
-      "source_location": "L759",
+      "source_location": "L762",
       "weight": 1.0
     },
     {
@@ -50097,7 +50120,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/main.ts",
-      "source_location": "L776",
+      "source_location": "L779",
       "weight": 1.0
     },
     {
@@ -50119,7 +50142,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/main.ts",
-      "source_location": "L783",
+      "source_location": "L786",
       "weight": 1.0
     },
     {
@@ -50130,7 +50153,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/main.ts",
-      "source_location": "L786",
+      "source_location": "L789",
       "weight": 1.0
     },
     {
@@ -50152,7 +50175,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/main.ts",
-      "source_location": "L824",
+      "source_location": "L827",
       "weight": 1.0
     },
     {
@@ -50163,7 +50186,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/main.ts",
-      "source_location": "L868",
+      "source_location": "L871",
       "weight": 1.0
     },
     {
@@ -55432,7 +55455,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "src/main.ts",
-      "source_location": "L374",
+      "source_location": "L377",
       "weight": 1.0
     },
     {
@@ -55480,7 +55503,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "src/renderer.ts",
-      "source_location": "L656",
+      "source_location": "L657",
       "weight": 1.0
     },
     {
@@ -55708,7 +55731,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "src/audio.ts",
-      "source_location": "L52",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -55720,7 +55743,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "src/audio.ts",
-      "source_location": "L52",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -55732,7 +55755,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "src/audio.ts",
-      "source_location": "L52",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -55744,7 +55767,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "src/audio.ts",
-      "source_location": "L52",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -55756,7 +55779,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "src/audio.ts",
-      "source_location": "L52",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -55768,7 +55791,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "src/audio.ts",
-      "source_location": "L52",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -57184,7 +57207,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "src/main.ts",
-      "source_location": "L771",
+      "source_location": "L774",
       "weight": 1.0
     },
     {
@@ -57196,7 +57219,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "src/main.ts",
-      "source_location": "L771",
+      "source_location": "L774",
       "weight": 1.0
     },
     {
@@ -57208,7 +57231,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "src/main.ts",
-      "source_location": "L771",
+      "source_location": "L774",
       "weight": 1.0
     },
     {
@@ -58701,5 +58724,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "fb6978af30dbc51ba2e3abd25a510e409d27e0e4"
+  "built_at_commit": "ef93b73546aa044808eda9cc6980113e9c121360"
 }

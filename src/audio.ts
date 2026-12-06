@@ -10,6 +10,9 @@ const LABELS: Record<string,string>=Object.freeze({higgs:'Higgs TTS',chatterbox:
 // Pastas do cache do Hugging Face: models--<dono>--<nome>.
 const HF_PATTERNS: [RegExp,string][]=[[/^models--ResembleAI--chatterbox/i,'chatterbox'],[/^models--Qwen--Qwen3-TTS/i,'qwen'],[/^models--hexgrad--Kokoro/i,'kokoro']];
 
+// Páginas da última versão no GitHub: o usuário vê a versão e as notas antes de baixar; o launcher não baixa nada.
+const APP_LINKS: Record<string,string>=Object.freeze({voz:'https://github.com/valmorbida4-eng/Voz/releases/latest',deptriagem:'https://github.com/valmorbida4-eng/DepTriagem/releases/latest'});
+
 interface AudioModel {key: string; engine: string; label: string; name: string; path: string; source: 'gguf'|'hf'; size?: number}
 
 const isAudioArchitecture=(arch: unknown)=>/tts/i.test(String(arch||''));
@@ -49,4 +52,4 @@ function vozArgs(model: {engine: string; path?: string; source?: string}): strin
   return args;
 }
 
-module.exports={ENGINES,LABELS,isAudioArchitecture,hfCacheDir,scanHfAudio,ggufAudio,findVoz,vozArgs};
+module.exports={APP_LINKS,ENGINES,LABELS,isAudioArchitecture,hfCacheDir,scanHfAudio,ggufAudio,findVoz,vozArgs};

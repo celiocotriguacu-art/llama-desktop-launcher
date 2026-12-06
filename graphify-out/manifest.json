@@ -1,8 +1,8 @@
 {
   "package.json": {
-    "mtime": 1796526541.4787862,
-    "seen": 1796526715.4809678,
-    "ast_hash": "39b0fd40c98382bfe0992e74bf45f3d9",
+    "mtime": 1796531167.8760343,
+    "seen": 1796531275.2219555,
+    "ast_hash": "5cf81ae3bb532c769532b4a07f0117aa",
     "semantic_hash": ""
   },
   "scripts/build.js": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "src/electron-api.d.ts": {
-    "mtime": 1796526502.2080965,
-    "seen": 1796526715.4809678,
-    "ast_hash": "43d2d5b5643af77b453a76599703e1b1",
+    "mtime": 1796530836.0587022,
+    "seen": 1796531275.2234879,
+    "ast_hash": "d59e0316d654f7ee7eca4bb1ee0e3c3a",
     "semantic_hash": ""
   },
   "src/engine.ts": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "src/main.ts": {
-    "mtime": 1796526502.2055898,
-    "seen": 1796526715.4809678,
-    "ast_hash": "bfc32c839b04cb508ea7e6ab9ec71efd",
+    "mtime": 1796531226.0625606,
+    "seen": 1796531275.2234879,
+    "ast_hash": "60d46ce86becb1a29e8a33a5dd72b7bd",
     "semantic_hash": ""
   },
   "src/network.ts": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "src/preload.ts": {
-    "mtime": 1796526502.206589,
-    "seen": 1796526715.4809678,
-    "ast_hash": "26b5ad809dbb8384f3b34d6f36548346",
+    "mtime": 1796530836.0642295,
+    "seen": 1796531275.2234879,
+    "ast_hash": "3b2682d910454f64acfe1d41b8ec9d0c",
     "semantic_hash": ""
   },
   "src/profile_import.ts": {
@@ -156,9 +156,9 @@
     "semantic_hash": "ecc6e7aad0ce2dd942b233d7d8cae4ce"
   },
   "src/renderer.ts": {
-    "mtime": 1796526664.6548874,
-    "seen": 1796526715.4809678,
-    "ast_hash": "9baface1a70c2caaf6ca343a1ff9d410",
+    "mtime": 1796531226.0580313,
+    "seen": 1796531275.2234879,
+    "ast_hash": "f52ad936a03ea5ec26491aef92727c5d",
     "semantic_hash": ""
   },
   "src/terminal_cli.ts": {
@@ -384,9 +384,9 @@
     "semantic_hash": ""
   },
   "src/index.html": {
-    "mtime": 1796526531.623806,
-    "seen": 1796526715.4809678,
-    "ast_hash": "45c6f002bc24bdf4b2c7dc7e1d607a8c",
+    "mtime": 1796531162.3135622,
+    "seen": 1796531275.2234879,
+    "ast_hash": "64502eea78e54bd9fbcd0712af908d61",
     "semantic_hash": ""
   },
   "docs/MANUAL-en.pdf": {
@@ -1194,26 +1194,26 @@
     "semantic_hash": ""
   },
   "src/audio.ts": {
-    "mtime": 1796526484.8708224,
-    "seen": 1796526715.4809678,
-    "ast_hash": "1b8a0ca60a0463f0eb8906b573d34152",
+    "mtime": 1796531162.3100634,
+    "seen": 1796531275.2234879,
+    "ast_hash": "c5cdaa5fe4feb01a59de7688df5de236",
     "semantic_hash": ""
   },
   "tests/audio.test.js": {
-    "mtime": 1796526470.6936164,
-    "seen": 1796526715.4809678,
-    "ast_hash": "d1703d75f14ba4274a3cc5af1324355f",
+    "mtime": 1796531162.317644,
+    "seen": 1796531275.2234879,
+    "ast_hash": "e20878236994c773d1017dd7676c199f",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-12-06-audio-e-cartoes-recolhidos.md": {
-    "mtime": 1796526455.7815273,
-    "seen": 1796526715.4809678,
+    "mtime": 1796530836.0327063,
+    "seen": 1796531275.2234879,
     "ast_hash": "dc2b69aacbe628b52f7d264e4dfe3f12",
     "semantic_hash": ""
   },
   "docs/superpowers/specs/2026-12-06-audio-e-cartoes-recolhidos-design.md": {
-    "mtime": 1796526430.0673094,
-    "seen": 1796526715.4809678,
+    "mtime": 1796530836.035601,
+    "seen": 1796531275.2234879,
     "ast_hash": "43dd31bbf115324ec720bc526c8a75ec",
     "semantic_hash": ""
   }
