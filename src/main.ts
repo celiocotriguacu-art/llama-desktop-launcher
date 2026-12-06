@@ -33,6 +33,8 @@ const decisions=require('./decider');
 const control=require('./control_api');
 const monitor=require('./monitor');
 const cloud=require('./cloud_bridge');
+const audio=require('./audio');
+let audioGguf: any[]=[];
 let cloudBridge: any=null,cloudActive: any=null;
 const sockets=monitor.createSocketTracker();
 const review=require('./reviewer');
@@ -122,7 +124,10 @@ function allModels() {
   // Uma única varredura das pastas para GGUF e pastas Hugging Face.
   const found=core.walkModels(configuration.modelDirs,{hf:supported.has('vllm')});
   // Modelos de decisão (metadados <arquitetura>.decision.*) só rodam no decisor, não no servidor principal.
-  const gguf=found.gguf.map((m: any)=>{const model={...m,engine:'llamacpp'};const info=modelInfo.modelInfo(model);return {...model,decision:info&&!info.error?info.decision||null:null};}),hf=found.hf;
+  // Modelos de voz (arquitetura *tts*, como o Higgs) não rodam no llama-server: vão para o cartão Áudio.
+  const all=found.gguf.map((m: any)=>{const model={...m,engine:'llamacpp'};const info=modelInfo.modelInfo(model);const ok=info&&!info.error;return {...model,architecture:ok?info.architecture||'':'',decision:ok?info.decision||null:null};});
+  audioGguf=audio.ggufAudio(all);
+  const gguf=all.filter((m: any)=>!audio.isAudioArchitecture(m.architecture)),hf=found.hf;
   const strata=supported.has('strata')&&configuration.strataDir?engines.scanStrataConfigs(configuration.strataDir):[];
   return [...gguf,...hf,...strata];
 }
@@ -137,7 +142,10 @@ function deciderBusy() {return !!deciderProcess||starts.has('decider');}
 function reviewerBusy() {return !!reviewerProcess||starts.has('reviewer');}
 function reviewerState() {return {running:reviewerBusy(),active:reviewerActive,config:{...review.DEFAULTS,...(configuration.reviewer||{})}};}
 function deciderState() {return {running:deciderBusy(),active:deciderActive,config:{...decisions.DEFAULTS,...(configuration.decider||{})},models:decisions.MODELS,cpuMaxBytes:decisions.CPU_MAX_BYTES};}
-function state() {return {appVersion:app.getVersion(),llamaEngines:installedEngines(),mainEngineKey:mainKey(),enginesRoot:enginesRoot(),profileDefaults:profileStore.DEFAULTS,roleEngines:roleEngineState(),controlApi:controlApiState(),config:configuration,models:allModels(),engines:engineStatus(),hardware:core.detectHardware(),platform:process.platform,backendOptions:engine.backendOptions(),engineReady:llamaReady(),running:serverBusy(),chatRunning:chatBusy(),chatReady:!!conversation,accessOptions:network.accessOptions(),active,update:updateInfo,decider:deciderState(),reviewer:reviewerState(),cloud:cloudState()};}
+function audioState() {const voz=audio.findVoz();return {models:[...audioGguf,...audio.scanHfAudio(audio.hfCacheDir())],voz:!!voz,platform:process.platform};}
+// Um modelo de voz salvo como modelo principal (versões antigas) é ignorado aqui, sem reescrever o settings.json.
+function stateConfig(models: any[]) {return models.some((m: any)=>m.path===configuration.selectedModelPath)||!configuration.selectedModelPath?configuration:{...configuration,selectedModelPath:''};}
+function state() {const models=allModels();return {appVersion:app.getVersion(),llamaEngines:installedEngines(),mainEngineKey:mainKey(),enginesRoot:enginesRoot(),profileDefaults:profileStore.DEFAULTS,roleEngines:roleEngineState(),controlApi:controlApiState(),config:stateConfig(models),models,audio:audioState(),engines:engineStatus(),hardware:core.detectHardware(),platform:process.platform,backendOptions:engine.backendOptions(),engineReady:llamaReady(),running:serverBusy(),chatRunning:chatBusy(),chatReady:!!conversation,accessOptions:network.accessOptions(),active,update:updateInfo,decider:deciderState(),reviewer:reviewerState(),cloud:cloudState()};}
 function freePort(host: string='127.0.0.1',first=0,last=0): Promise<number> {return new Promise<number>((resolve,reject)=>{let port=first;const tryNext=()=>{const s=net.createServer();s.once('error',e=>{if(e.code==='EADDRINUSE'&&port<last){port++;tryNext();}else reject(e);});s.listen(port,host,()=>{const found=s.address().port;s.close(()=>resolve(found));});};tryNext();});}
 // 8081–8089 são do revisor e 8090–8098 do decisor: com a 8080 ocupada, o principal vai para 8100–8180.
 async function mainPort(host: string) {
@@ -879,3 +887,14 @@ ipcMain.handle('cloud-start',async(e,modelsText)=>{
 ipcMain.handle('cloud-stop',e=>{validateSender(e);cloudBridge?.close();cloudBridge=null;cloudActive=null;return state();});
 ipcMain.handle('cloud-copy-endpoint',e=>{validateSender(e);if(!cloudActive)throw Error('Ligue a ponte primeiro.');clipboard.writeText(cloudActive.endpoint);return cloudActive.endpoint;});
 ipcMain.handle('monitor-cancel-cloud',(e,id)=>{validateSender(e);if(!cloudBridge)throw Error('A ponte está desligada.');if(!cloudBridge.cancel(Number(id)))throw Error('O pedido já terminou.');return true;});
+
+ipcMain.handle('open-in-voz',async(e,key)=>{
+  validateSender(e);
+  const voz=audio.findVoz();
+  if(!voz)throw Error('App Voz não encontrado em %LOCALAPPDATA%\Programs\Voz.');
+  const model=audioState().models.find((m: any)=>m.key===key);
+  if(!model)throw Error('Modelo de voz não encontrado. Atualize a lista.');
+  const args=audio.vozArgs(model);
+  await new Promise<void>((resolve,reject)=>{const child=spawn(voz,args,{detached:true,stdio:'ignore',windowsHide:false});child.once('error',reject);child.once('spawn',()=>{child.unref();resolve();});});
+  return {engine:model.engine,label:model.label};
+});
