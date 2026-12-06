@@ -212,7 +212,7 @@ function fillEngines(s){
 }
 function showConnection(result){$('sharing-controls').hidden=!result?.sharingEndpoint;$('sharing-endpoint').textContent=result?.sharingEndpoint?'API compartilhada: '+result.sharingEndpoint:'';$('connection').hidden=!result;$('firewall-controls').hidden=snapshot?.platform!=='win32'||!result||result.scope==='Local';$('runtime-values').hidden=!result?.runtime||!Object.keys(result.runtime).length;if(result?.runtime){const r=result.runtime,parts=[r.context?`contexto ${r.context}`:'',r.gpuLayers?`camadas na GPU ${r.gpuLayers}`:'',r.slots?`sessões ${r.slots}`:'',r.ubatch?`microbatch ${r.ubatch}`:'',r.kvTokens?`cache KV ${r.kvTokens} tokens`:'',r.concurrency?`concorrência máxima ${r.concurrency}x`:''].filter(Boolean);$('runtime-values').textContent=parts.length?`Em uso: ${parts.join(' · ')}`:'';}
   if(result){$('endpoint').textContent=`API: ${result.endpoint} · Modelo API: ${result.modelId} · Interface: ${result.remoteUrl}`;if(result.scope!=='Local')$('firewall-range').value=result.scope==='Tailscale'?'100.64.0.0/10':result.host.split('.').slice(0,3).join('.')+'.0/24';}}
-async function refresh(preferred?: string){snapshot=await window.llama.state();const s=snapshot;$('app-version').textContent='· v'+s.appVersion;$('update-check').checked=s.config.updateCheck!==false;showUpdate(s.update);const old=preferred||s.config.selectedModelPath||$('model').value;
+async function refresh(preferred?: string){snapshot=await window.llama.state();const s=snapshot;renderAudio(s);$('app-version').textContent='· v'+s.appVersion;$('update-check').checked=s.config.updateCheck!==false;showUpdate(s.update);const old=preferred||s.config.selectedModelPath||$('model').value;
   if(currentView===null)showView((!anyEngineReady(s)||!s.models.length||!s.config.selectedModelPath)?'settings':'llama');
   $('memory').textContent=bytes(s.hardware.memoryBytes);$('cpu').textContent=`${s.hardware.logicalCores} threads`;$('models-memory').textContent=bytes(s.hardware.memoryBytes);$('models-cpu').textContent=`${s.hardware.logicalCores} threads`;$('local-count').textContent=String(s.models.length);
   $('firewall-rules-card').hidden=s.platform!=='win32';$('platform').textContent=({win32:'Windows',linux:'Linux',darwin:'macOS'})[s.platform]||s.platform;$('engine-status').textContent=s.engineReady?'Pronto':'Pendente';$('settings-engine-status').textContent=s.engineReady?'Motor pronto':'Motor pendente';$('engine-badge').textContent=s.engineReady?'Motor pronto':'Motor pendente';$('settings-engine-badge').textContent=s.engineReady?'Pronto':'Pendente';$('engine-path').textContent=s.config.engineDir||'Nenhuma pasta selecionada';{const llama=s.engines?.find(e=>e.id==='llamacpp');$('engine-build').textContent=llama?.build?`Motor principal: ${llama.version}`:'';$('engine-build').hidden=!llama?.build;}fillBackends(s);fillInstalledEngines(s);$('folder-0').textContent=s.config.modelDirs[0]||'Não configurado';$('folder-1').textContent=s.config.modelDirs[1]||'Não configurado';
@@ -618,4 +618,40 @@ $('cloud-stop').onclick=cloudAction(async()=>{renderCloud(await window.llama.clo
 $('cloud-copy-endpoint').onclick=cloudAction(async()=>{await window.llama.cloudCopyEndpoint();cloudMessage('Link da API copiado.');});
 $('cloud-copy-key').onclick=cloudAction(async()=>{await window.llama.copyKey();cloudMessage('Chave copiada.');});
 window.llama.state().then(renderCloud).catch(()=>{});
+
+// Cartão Áudio (tela Modelos): modelos de voz abrem no app Voz com o motor certo.
+function renderAudio(st){
+  const a=st?.audio;if(!a)return;
+  const list=$('audio-list');list.replaceChildren();
+  $('audio-badge').textContent=a.voz?'Voz instalado':'Voz não encontrado';
+  for(const m of a.models){
+    const row=document.createElement('div');row.className='audio-row';
+    const info=document.createElement('div');const title=document.createElement('strong');title.textContent=m.label;const detail=document.createElement('small');
+    detail.textContent=`${m.name}${m.size?` · ${(m.size/1024**3).toFixed(1).replace('.',',')} GB`:''} · ${m.source==='gguf'?m.path:'cache do Hugging Face'}`;info.append(title,detail);
+    const b=document.createElement('button');b.className='secondary small';b.textContent='Abrir no Voz';b.disabled=!a.voz;if(!a.voz)b.title='Instale o app Voz em %LOCALAPPDATA%\Programs\Voz.';
+    b.onclick=async()=>{const box=$('audio-message');try{const r=await window.llama.openInVoz(m.key);box.textContent=`Voz aberto com ${r.label}.`;box.classList.remove('error');}catch(e){box.textContent=e.message||String(e);box.classList.add('error');}};
+    row.append(info,b);list.appendChild(row);
+  }
+  if(!a.models.length){const p=document.createElement('p');p.textContent='Nenhum modelo de voz encontrado nas pastas de modelos nem no cache do Hugging Face.';list.appendChild(p);}
+  if(!a.voz){$('audio-message').textContent='App Voz não encontrado em %LOCALAPPDATA%\Programs\Voz: instale-o para abrir os modelos.';}
+}
+// Cartões Revisor, Decisor e Nuvem: recolhidos quando parados; abertos enquanto rodam.
+// A escolha de cada um fica no localStorage; padrão: recolhido.
+function makeCollapsible(cardId: string){
+  const card=$(cardId),head=card.querySelector('.section-head') as HTMLElement,h2=head.querySelector('h2') as HTMLElement,badge=head.querySelector('.badge') as HTMLElement;
+  const body=document.createElement('div');body.className='collapse-body';body.id=`${cardId}-body`;
+  for(const node of [...card.children])if(node!==head)body.appendChild(node);
+  card.appendChild(body);
+  const btn=document.createElement('button');btn.type='button';btn.className='collapse-toggle';btn.setAttribute('aria-controls',body.id);
+  const chevron=document.createElement('span');chevron.className='chevron';chevron.setAttribute('aria-hidden','true');chevron.textContent='▸';
+  const text=document.createElement('span');const descToggle=h2.querySelector('.desc-toggle');text.textContent=[...h2.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();btn.append(chevron,text);h2.replaceChildren(btn);if(descToggle)h2.append(descToggle);
+  const key=`launcher.collapse.${cardId}`;
+  const running=()=>{const t=(badge?.textContent||'').trim();return !!t&&!/^(Parado|Desligada|—)/.test(t);};
+  const apply=()=>{const open=running()||localStorage.getItem(key)==='open';card.classList.toggle('collapsed',!open);btn.setAttribute('aria-expanded',String(open));btn.title=running()?'Em execução: fica aberto':open?'Recolher':'Abrir para escolher e iniciar';};
+  btn.onclick=()=>{if(running())return;localStorage.setItem(key,btn.getAttribute('aria-expanded')==='true'?'closed':'open');apply();};
+  if(badge)new MutationObserver(apply).observe(badge,{childList:true,characterData:true,subtree:true});
+  apply();
+}
+for(const id of ['reviewer-card','decider-card','cloud-card'])makeCollapsible(id);
+window.llama.state().then(renderAudio).catch(()=>{});
 })();

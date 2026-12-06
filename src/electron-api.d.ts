@@ -24,6 +24,7 @@ interface RendererApi {
   monitorKill(pid: number): Promise<boolean>;
   monitorCancelCloud(id: number): Promise<boolean>;
   cloudStart(models: string): Promise<any>;
+  openInVoz(key: string): Promise<{ engine: string; label: string }>;
   cloudStop(): Promise<any>;
   cloudCopyEndpoint(): Promise<string>;
   checkUpdate(): Promise<UpdateInfo>;
