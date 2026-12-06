@@ -372,7 +372,7 @@ ipcMain.handle('install-vllm',async e=>{
 });
 ipcMain.handle('engine-recipe',async(e,modelPath,dir)=>{validateSender(e);const model=selectedModel(modelPath);if(model.engine!=='llamacpp')return null;const target=engineDirFor(dir);
   const build=roleEngines.samePath(target,configuration.engineDir)?currentBuild()||await refreshBuild():await buildFor(target);return engineBuild.recipeFor(build,model,draftModelsFor(model));});
-ipcMain.handle('open-engine-link',async(e,kind)=>{validateSender(e);const url=Object.hasOwn(engineBuild.links,kind)?engineBuild.links[kind]:Object.hasOwn(engines.links,kind)?engines.links[kind]:Object.hasOwn(guidance.engineLinks,kind)?guidance.engineLinks[kind]:Object.hasOwn(decisions.links,kind)?decisions.links[kind]:null;if(!url)throw Error('Link inválido.');await shell.openExternal(url);return url;});
+ipcMain.handle('open-engine-link',async(e,kind)=>{validateSender(e);const url=Object.hasOwn(engineBuild.links,kind)?engineBuild.links[kind]:Object.hasOwn(engines.links,kind)?engines.links[kind]:Object.hasOwn(guidance.engineLinks,kind)?guidance.engineLinks[kind]:Object.hasOwn(decisions.links,kind)?decisions.links[kind]:Object.hasOwn(audio.APP_LINKS,kind)?audio.APP_LINKS[kind]:null;if(!url)throw Error('Link inválido.');await shell.openExternal(url);return url;});
 // dir: motor do perfil editado em Configurações (vazio = o do principal). Salvar no mesmo tipo substitui o perfil desse tipo.
 ipcMain.handle('save-profile',async(e,modelPath,settings,dir)=>{validateSender(e);const model=selectedModel(modelPath);const target=engineDirFor(dir);await checkSettings(model,settings,target);storeProfile(model,settings,target);save();return state();});
 ipcMain.handle('parameter-schema',async(e,modelPath,settings,dir)=>{validateSender(e);const model=selectedModel(modelPath);const target=engineDirFor(dir);const ctx=await paramContext(model,settings||{},target);
@@ -894,7 +894,7 @@ ipcMain.handle('monitor-cancel-cloud',(e,id)=>{validateSender(e);if(!cloudBridge
 ipcMain.handle('open-in-voz',async(e,key)=>{
   validateSender(e);
   const voz=audio.findVoz();
-  if(!voz)throw Error('App Voz não encontrado em %LOCALAPPDATA%\Programs\Voz.');
+  if(!voz)throw Error('App Voz não encontrado em %LOCALAPPDATA%\\Programs\\Voz. Baixe-o pelo botão "Baixar o Voz no GitHub".');
   const model=audioState().models.find((m: any)=>m.key===key);
   if(!model)throw Error('Modelo de voz não encontrado. Atualize a lista.');
   const args=audio.vozArgs(model);

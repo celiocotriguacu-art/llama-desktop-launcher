@@ -628,12 +628,13 @@ function renderAudio(st){
     const row=document.createElement('div');row.className='audio-row';
     const info=document.createElement('div');const title=document.createElement('strong');title.textContent=m.label;const detail=document.createElement('small');
     detail.textContent=`${m.name}${m.size?` · ${(m.size/1024**3).toFixed(1).replace('.',',')} GB`:''} · ${m.source==='gguf'?m.path:'cache do Hugging Face'}`;info.append(title,detail);
-    const b=document.createElement('button');b.className='secondary small';b.textContent='Abrir no Voz';b.disabled=!a.voz;if(!a.voz)b.title='Instale o app Voz em %LOCALAPPDATA%\Programs\Voz.';
+    const b=document.createElement('button');b.className='secondary small';b.textContent='Abrir no Voz';b.disabled=!a.voz;if(!a.voz)b.title='Instale o app Voz (botão "Baixar o Voz no GitHub").';
     b.onclick=async()=>{const box=$('audio-message');try{const r=await window.llama.openInVoz(m.key);box.textContent=`Voz aberto com ${r.label}.`;box.classList.remove('error');}catch(e){box.textContent=e.message||String(e);box.classList.add('error');}};
     row.append(info,b);list.appendChild(row);
   }
   if(!a.models.length){const p=document.createElement('p');p.textContent='Nenhum modelo de voz encontrado nas pastas de modelos nem no cache do Hugging Face.';list.appendChild(p);}
-  if(!a.voz){$('audio-message').textContent='App Voz não encontrado em %LOCALAPPDATA%\Programs\Voz: instale-o para abrir os modelos.';}
+  $('audio-download').hidden=a.voz;
+  if(!a.voz){$('audio-message').textContent='App Voz não encontrado em %LOCALAPPDATA%\\Programs\\Voz: baixe e instale pelo botão abaixo para abrir os modelos.';}
 }
 // Cartões Revisor, Decisor e Nuvem: recolhidos quando parados; abertos enquanto rodam.
 // A escolha de cada um fica no localStorage; padrão: recolhido.
@@ -654,4 +655,7 @@ function makeCollapsible(cardId: string){
 }
 for(const id of ['reviewer-card','decider-card','cloud-card'])makeCollapsible(id);
 window.llama.state().then(renderAudio).catch(()=>{});
+const openAppLink=(kind,box)=>async()=>{try{await window.llama.openEngineLink(kind);}catch(e){const m=$(box);m.textContent=e.message||String(e);m.classList.add('error');}};
+$('audio-download').onclick=openAppLink('voz','audio-message');
+$('download-deptriagem').onclick=openAppLink('deptriagem','control-api-message');
 })();

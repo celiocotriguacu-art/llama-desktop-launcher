@@ -54,3 +54,9 @@ test('acha o Voz instalado em LOCALAPPDATA', () => {
   assert.equal(audio.findVoz({ LOCALAPPDATA: 'L:/local' }, () => false), null);
   assert.equal(audio.findVoz({}, () => true), null);
 });
+
+test('links de download apontam para a última versão no GitHub do projeto', () => {
+  assert.equal(audio.APP_LINKS.voz, 'https://github.com/valmorbida4-eng/Voz/releases/latest');
+  assert.equal(audio.APP_LINKS.deptriagem, 'https://github.com/valmorbida4-eng/DepTriagem/releases/latest');
+  assert.ok(Object.isFrozen(audio.APP_LINKS));
+});
