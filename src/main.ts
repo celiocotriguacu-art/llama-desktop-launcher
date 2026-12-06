@@ -250,7 +250,51 @@ async function checkUpdates() {
   if(info.available) send('update-available',info);
   return info;
 }
-// Downloads the verified package; Windows runs the installer and quits, other systems hand the file to the user.
+// Linux: a AppImage é trocada no lugar e o .deb/.rpm é instalado pelo pkexec (o sistema pede a senha); depois o
+// launcher reabre na versão nova. Sem permissão, sem pkexec ou se a instalação falhar, volta ao modo manual.
+const RUNNING_NOTICE=' Os modelos em execução (servidor, conversa, revisor e decisor) serão encerrados.';
+async function confirmInstall(message,always) {
+  const running=anythingRunning();if(!always&&!running)return true;
+  const answer=await dialog.showMessageBox(win,{type:'question',buttons:['Instalar e reabrir','Cancelar'],defaultId:0,cancelId:1,message:message+(running?RUNNING_NOTICE:'')});
+  return answer.response===0;
+}
+function runInstaller(command,args) {
+  return new Promise<{code:number|null,output:string}>(resolve=>{
+    let output='';const child=spawn(command,args,{stdio:['ignore','pipe','pipe']});
+    const keep=(chunk: Buffer)=>{output=(output+chunk).slice(-2000);};
+    child.stdout.on('data',keep);child.stderr.on('data',keep);
+    child.on('error',error=>resolve({code:null,output:String(error.message)}));
+    child.on('close',code=>resolve({code,output}));
+  });
+}
+async function installLinuxUpdate(file) {
+  const version=updateInfo.version;
+  if(file.endsWith('.AppImage')) {
+    const current=process.env.APPIMAGE;
+    if(current&&fs.existsSync(current)) {
+      if(!await confirmInstall(`Instalar a v${version} agora?`,false))return {action:'cancelled',file};
+      try {
+        updater.replaceAppImage(file,current);
+        app.relaunch({execPath:current,args:[]});setTimeout(()=>app.quit(),300);
+        return {action:'restarting',file:current};
+      } catch {}
+    }
+    let target=file;
+    if(current){const beside=path.join(path.dirname(current),path.basename(file));try{if(!fs.existsSync(beside))fs.copyFileSync(file,beside);target=beside;}catch{}}
+    fs.chmodSync(target,0o755);shell.showItemInFolder(target);
+    return {action:'appimage',file:target};
+  }
+  const command=updater.linuxInstallCommand(file),hint=updater.installHint(file);
+  if(!command){shell.showItemInFolder(file);return {action:'package',file,command:hint};}
+  if(!await confirmInstall(`Instalar a v${version} agora? O sistema vai pedir a senha de administrador e o launcher reabre na versão nova.`,true))return {action:'cancelled',file};
+  send('update-progress',{percent:100,label:'Instalando (aguardando a senha do sistema)…'});
+  const result=await runInstaller(command.command,command.args);
+  if(result.code===0){app.relaunch();setTimeout(()=>app.quit(),300);return {action:'restarting',file};}
+  if(result.code!==null&&updater.PKEXEC_DENIED.has(result.code))return {action:'cancelled',file};
+  const detail=result.output.trim().split(/\r?\n/).slice(-3).join(' ');
+  throw Error(`A instalação não terminou${result.code===null?'':` (código ${result.code})`}${detail?`: ${detail}`:''}. O pacote verificado ficou em ${file}; instale com: ${hint}`);
+}
+// Downloads the verified package; Windows runs the installer and quits, Linux installs and relaunches, macOS opens the disk image.
 async function installUpdate() {
   if(!updateInfo?.available)throw Error('Nenhuma atualização disponível.');
   if(updateBusy)throw Error('A atualização já está em andamento.');
@@ -265,15 +309,7 @@ async function installUpdate() {
       return {action:'installer',file};
     }
     if(process.platform==='darwin'){const error=await shell.openPath(file);if(error)throw Error(error);return {action:'opened',file};}
-    if(file.endsWith('.AppImage')) {
-      let target=file;
-      const current=process.env.APPIMAGE;
-      if(current){const beside=path.join(path.dirname(current),path.basename(file));try{if(!fs.existsSync(beside))fs.copyFileSync(file,beside);target=beside;}catch{}}
-      fs.chmodSync(target,0o755);shell.showItemInFolder(target);
-      return {action:'appimage',file:target};
-    }
-    shell.showItemInFolder(file);
-    return {action:'package',file,command:updater.installHint(file)};
+    return await installLinuxUpdate(file);
   } finally {updateBusy=false;}
 }
 // Uma instância só: abrir pelo atalho com o launcher aberto traz a janela existente (e a API de controle dela).

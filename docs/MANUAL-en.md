@@ -346,12 +346,13 @@ Preferences and profiles are stored in `settings.json`, in the app data folder. 
 
 At startup and once a day, the app checks the latest release on GitHub. When a new version exists, the header shows **vX.Y.Z disponível**. Open **Settings > 05 · Atualizações** to read the notes. Untick **Verificar atualizações ao iniciar** to turn the check off and use **Verificar agora** (Check now) whenever you want.
 
-**Baixar e instalar** (or **Baixar atualização**) downloads your system's package and checks it against the release's `SHA256SUMS.txt` before using it.
+**Baixar e instalar** (or **Baixar atualização** on macOS) downloads your system's package and checks it against the release's `SHA256SUMS.txt` before using it.
 
-- **Windows:** the app asks to stop the server and chat, opens the installer and quits.
+- **Windows and Linux:** if models are running, the app warns that it will stop them.
+- **Windows:** the app opens the installer and quits.
 - **macOS:** the disk image opens; drag the app to **Applications** and replace the current version.
-- **Linux AppImage:** the new AppImage is saved next to the current one, already executable.
-- **Linux DEB/RPM:** the verified package is shown in its folder, with the `sudo apt install` or `sudo dnf install` command. Close the app before installing.
+- **Linux AppImage:** the current AppImage is replaced by the new one in the same file (shortcuts keep working) and the app reopens on the new version. If the folder is not writable, the new AppImage is saved next to the current one, already executable.
+- **Linux DEB/RPM:** the app asks for confirmation, the system opens its administrator password window (pkexec), the package is installed with `apt-get`, `dnf`, `zypper` or `rpm`, and the app reopens on the new version. The launcher never sees the password. Closing the password window cancels. Without pkexec, or if the install fails, the verified package stays in its folder with the `sudo apt install` or `sudo dnf install` command to install by hand.
 
 Engines, models, profiles and the API key are kept. The installers are not yet code-signed: the check protects against corrupted downloads, not against a tampered release.
 

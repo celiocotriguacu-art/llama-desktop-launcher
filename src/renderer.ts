@@ -178,7 +178,7 @@ function showUpdate(info?){
   if(info)updateState=info;const u=updateState;
   $('update-badge').textContent=snapshot?.appVersion?'v'+snapshot.appVersion:'—';
   $('update-available').hidden=!u?.available;if(u?.available)$('update-available').textContent=`v${u.version} disponível`;
-  $('install-update').hidden=!u?.available||!u.asset;$('install-update').textContent=snapshot?.platform==='win32'?'Baixar e instalar':'Baixar atualização';
+  $('install-update').hidden=!u?.available||!u.asset;$('install-update').textContent=snapshot?.platform==='darwin'?'Baixar atualização':'Baixar e instalar';
   $('update-release').hidden=!u?.available;if(u?.available)$('update-release').setAttribute('href',u.url);
   $('update-notes').hidden=!u?.available||!u.notes;$('update-notes').textContent=u?.available?u.notes:'';
   $('update-status').textContent=!u?'Nenhuma verificação nesta sessão.':u.available?(u.asset?`A versão ${u.version} está disponível. Você usa a ${u.currentVersion}.`:`A versão ${u.version} está disponível, mas não há pacote para este sistema. Use as notas da versão para baixar.`):`Você já usa a versão mais recente (${u.currentVersion}).`;
@@ -255,7 +255,7 @@ $('update-available').onclick=()=>{showView('settings');$('update-card').scrollI
 $('check-update').onclick=()=>updateAction(async()=>{$('check-update').disabled=true;$('update-message').textContent='Consultando releases…';try{showUpdate(await window.llama.checkUpdate());$('update-message').textContent='';}finally{$('check-update').disabled=false;}});
 $('update-check').onchange=()=>updateAction(()=>window.llama.setUpdateCheck($('update-check').checked));
 $('install-update').onclick=()=>updateAction(async()=>{
-  const outcome={installer:()=>'Instalador aberto. O launcher será fechado para concluir a atualização.',opened:()=>'Imagem de disco aberta. Arraste o Llama Desktop Launcher para Aplicativos, substitua a versão atual e abra o app novamente.',appimage:r=>`Nova AppImage salva em ${r.file}. Feche este app e abra a nova versão.`,package:r=>`Pacote verificado salvo em ${r.file}. Feche o launcher e instale com: ${r.command}`,cancelled:r=>`Atualização cancelada. O instalador verificado ficou em ${r.file}.`};
+  const outcome={restarting:()=>'Atualização instalada. O launcher vai reabrir na versão nova.',installer:()=>'Instalador aberto. O launcher será fechado para concluir a atualização.',opened:()=>'Imagem de disco aberta. Arraste o Llama Desktop Launcher para Aplicativos, substitua a versão atual e abra o app novamente.',appimage:r=>`Nova AppImage salva em ${r.file}. Feche este app e abra a nova versão.`,package:r=>`Pacote verificado salvo em ${r.file}. Feche o launcher e instale com: ${r.command}`,cancelled:r=>`Atualização cancelada. O pacote verificado ficou em ${r.file}.`};
   $('install-update').disabled=true;$('check-update').disabled=true;$('update-progress').hidden=false;$('update-message').textContent='Baixando e conferindo o pacote…';
   try{const result=await window.llama.installUpdate();$('update-message').textContent=outcome[result.action](result);}
   finally{$('install-update').disabled=false;$('check-update').disabled=false;$('update-progress').hidden=true;}
