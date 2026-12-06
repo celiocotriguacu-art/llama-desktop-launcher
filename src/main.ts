@@ -31,6 +31,10 @@ const profileStore=require('./profiles');
 const modelInfo=require('./model_info');
 const decisions=require('./decider');
 const control=require('./control_api');
+const monitor=require('./monitor');
+const cloud=require('./cloud_bridge');
+let cloudBridge: any=null,cloudActive: any=null;
+const sockets=monitor.createSocketTracker();
 const review=require('./reviewer');
 const roleEngines=require('./role_engines');
 const {createPlanner}=require('./admission');
@@ -133,7 +137,7 @@ function deciderBusy() {return !!deciderProcess||starts.has('decider');}
 function reviewerBusy() {return !!reviewerProcess||starts.has('reviewer');}
 function reviewerState() {return {running:reviewerBusy(),active:reviewerActive,config:{...review.DEFAULTS,...(configuration.reviewer||{})}};}
 function deciderState() {return {running:deciderBusy(),active:deciderActive,config:{...decisions.DEFAULTS,...(configuration.decider||{})},models:decisions.MODELS,cpuMaxBytes:decisions.CPU_MAX_BYTES};}
-function state() {return {appVersion:app.getVersion(),llamaEngines:installedEngines(),mainEngineKey:mainKey(),enginesRoot:enginesRoot(),profileDefaults:profileStore.DEFAULTS,roleEngines:roleEngineState(),controlApi:controlApiState(),config:configuration,models:allModels(),engines:engineStatus(),hardware:core.detectHardware(),platform:process.platform,backendOptions:engine.backendOptions(),engineReady:llamaReady(),running:serverBusy(),chatRunning:chatBusy(),chatReady:!!conversation,accessOptions:network.accessOptions(),active,update:updateInfo,decider:deciderState(),reviewer:reviewerState()};}
+function state() {return {appVersion:app.getVersion(),llamaEngines:installedEngines(),mainEngineKey:mainKey(),enginesRoot:enginesRoot(),profileDefaults:profileStore.DEFAULTS,roleEngines:roleEngineState(),controlApi:controlApiState(),config:configuration,models:allModels(),engines:engineStatus(),hardware:core.detectHardware(),platform:process.platform,backendOptions:engine.backendOptions(),engineReady:llamaReady(),running:serverBusy(),chatRunning:chatBusy(),chatReady:!!conversation,accessOptions:network.accessOptions(),active,update:updateInfo,decider:deciderState(),reviewer:reviewerState(),cloud:cloudState()};}
 function freePort(host: string='127.0.0.1',first=0,last=0): Promise<number> {return new Promise<number>((resolve,reject)=>{let port=first;const tryNext=()=>{const s=net.createServer();s.once('error',e=>{if(e.code==='EADDRINUSE'&&port<last){port++;tryNext();}else reject(e);});s.listen(port,host,()=>{const found=s.address().port;s.close(()=>resolve(found));});};tryNext();});}
 // 8081–8089 são do revisor e 8090–8098 do decisor: com a 8080 ocupada, o principal vai para 8100–8180.
 async function mainPort(host: string) {
@@ -268,7 +272,7 @@ if(!singleInstance)app.quit();
 else app.on('second-instance',()=>{if(win&&!win.isDestroyed()){if(win.isMinimized())win.restore();win.focus();}});
 app.whenReady().then(()=>{if(!singleInstance)return;load();createWindow();refreshControlApi().catch(()=>{});refreshBuild().catch(()=>{});refreshDocker().then(()=>send('engines-changed',null)).catch(()=>{});app.on('activate',()=>{if(BrowserWindow.getAllWindows().length===0)createWindow();});});
 app.on('window-all-closed',()=>{if(process.platform!=='darwin') app.quit();});
-app.on('before-quit',()=>{starts.cancelAll();reviewerProcess?.kill();controlServer?.close();controlServer=null;tuneAbort?.abort();shareProxy?.close();shareProxy=null;proxy?.close();conversation?.stop();stopContainer();if(server)server.kill();if(deciderProcess)deciderProcess.kill();});
+app.on('before-quit',()=>{cloudBridge?.close();cloudBridge=null;starts.cancelAll();reviewerProcess?.kill();controlServer?.close();controlServer=null;tuneAbort?.abort();shareProxy?.close();shareProxy=null;proxy?.close();conversation?.stop();stopContainer();if(server)server.kill();if(deciderProcess)deciderProcess.kill();});
 
 ipcMain.handle('state',e=>{validateSender(e);return state();});
 ipcMain.handle('check-update',e=>{validateSender(e);return checkUpdates();});
@@ -490,10 +494,10 @@ ${memoryLine(admitted.result)}`);
     if(key){
       const localPort=await freePort();
       const sessionToken=crypto.randomBytes(24).toString('hex');
-      proxy=await network.createProxy(access.host,port,key,localPort,sessionToken);
+      proxy=await network.createProxy(access.host,port,key,localPort,sessionToken);sockets.watch(proxy,'proxy');
       browserUrl=`http://127.0.0.1:${localPort}${info.browserPath}?token=${sessionToken}`;
     }
-    if(key){const sharePort=await freePort(access.host,8181,8280);shareProxy=await sharing.createShareProxy(access.host,port,key,sharePort);}
+    if(key){const sharePort=await freePort(access.host,8181,8280);shareProxy=await sharing.createShareProxy(access.host,port,key,sharePort);sockets.watch(shareProxy.server,'share');}
     const modelId=model.engine==='strata'?model.modelName:core.apiModelId;
     // Valores em uso: registro do motor e, no llama.cpp, o /props (contexto real quando o -fit escolheu).
     const runtime=params.parseRuntimeLog(model.engine,engineLog.text());
@@ -757,6 +761,7 @@ async function refreshControlApi() {
   try {
     controlServer=await control.createControlServer({token:()=>control.resolveToken(controlTokenPath()).token,
       handlers:{models:()=>control.catalog(allModels()),servers:controlServers,start:controlStart,stop:controlStop,quit:()=>app.quit()}});
+    sockets.watch(controlServer,'control');
     controlError=null;
   } catch(error) {controlError=error.code==='EADDRINUSE'?`A porta ${control.PORT} já está em uso por outro programa.`:String(error.message||error);}
 }
@@ -806,3 +811,71 @@ async function controlStop(role: string) {
 ipcMain.handle('set-control-api',async(e,enabled)=>{validateSender(e);if(typeof enabled!=='boolean')throw Error('Valor inválido.');configuration.controlApi=enabled;save();await refreshControlApi();return state();});
 ipcMain.handle('copy-control-token',e=>{validateSender(e);const token=control.ensureToken(controlTokenPath());if(!token.token)throw Error(token.error||'Token indisponível.');clipboard.writeText(token.token);return token.source;});
 ipcMain.handle('rotate-control-token',e=>{validateSender(e);const current=control.resolveToken(controlTokenPath());if(current.source==='env')throw Error(`O token vem da variável ${current.envVar}; troque o valor dela e reabra o launcher.`);control.rotateToken(controlTokenPath());return state();});
+
+// Monitor de conexões e recursos. Só encerra processos que o próprio launcher iniciou, um por vez, com confirmação.
+const slotHistory=new Map<string,{task: number; decoded: number; at: number}>();
+let cpuTimes: any=null;
+function launcherServers() {
+  const list: {role: string; label: string; pid: number|null; host: string; port: number; key: string|null; slots: boolean}[]=[];
+  const keyFor=(scope: string)=>scope==='Local'?null:network.ensureKey(apiKeyPath());
+  if(active&&server)list.push({role:'chat',label:`Principal · ${active.engineLabel||active.engine}`,pid:server.pid||null,host:active.host,port:active.port,key:keyFor(active.scope),slots:active.engine==='llamacpp'&&!active.containerName});
+  if(reviewerActive&&reviewerProcess)list.push({role:'reviewer',label:'Revisor',pid:reviewerProcess.pid||null,host:reviewerActive.host,port:reviewerActive.port,key:null,slots:true});
+  if(deciderActive&&deciderProcess)list.push({role:'decider',label:'Decisor',pid:deciderProcess.pid||null,host:deciderActive.host,port:deciderActive.port,key:keyFor(deciderActive.scope),slots:true});
+  return list;
+}
+ipcMain.handle('monitor-snapshot',async e=>{
+  validateSender(e);
+  const servers=launcherServers(),at=Date.now();
+  const ports=servers.map(s=>s.port);
+  let sample: any=null,note: string|null=null;
+  if(process.platform==='win32'){const out=await monitor.runScript(monitor.monitorScript(ports));sample=out?monitor.parseMonitor(out):null;if(!sample)note='Não foi possível ler os contadores do Windows.';}
+  if(!sample){const basic=monitor.basicSample(cpuTimes);cpuTimes=basic.cpuTimes;sample=basic.sample;if(process.platform!=='win32')note='Neste sistema o monitor mostra só RAM e CPU; VRAM e conexões TCP são lidas no Windows.';}
+  const owned=new Map(servers.filter(s=>s.pid).map(s=>[s.pid,s]));
+  const slots: any[]=[],slotErrors: any[]=[];
+  await Promise.all(servers.filter(s=>s.slots).map(async s=>{const r=await monitor.fetchSlots(s.host,s.port,s.key);if(r.slots)slots.push(...monitor.summarizeSlots(r.slots,slotHistory,s.role,at));else slotErrors.push({role:s.role,error:r.error});}));
+  const byPort=new Map(servers.map(s=>[s.port,s]));
+  const connections=sample.connections.map((c: any)=>({...c,role:byPort.get(c.localPort)?.role||null,label:byPort.get(c.localPort)?.label||`porta ${c.localPort}`}));
+  const processes=sample.processes.map((p: any)=>({...p,role:(owned.get(p.pid) as any)?.role||null,label:(owned.get(p.pid) as any)?.label||'Externo ao launcher'}));
+  return {at:new Date(at).toISOString(),platform:process.platform,note,ram:sample.ram,cpu:sample.cpu,adapters:sample.adapters,processes,connections,slots,slotErrors,
+    servers:servers.map(({key,...rest})=>rest),cloud:cloudBridge?{endpoint:cloudActive.endpoint,limit:cloudBridge.limit,jobs:cloudBridge.jobs()}:null,proxied:sockets.list(),control:controlServer?{address:`http://${control.HOST}:${control.PORT}`}:null};
+});
+ipcMain.handle('monitor-drop-connection',(e,id)=>{validateSender(e);if(!Number.isSafeInteger(id))throw Error('Conexão inválida.');if(!sockets.drop(id))throw Error('A conexão já foi encerrada.');return true;});
+ipcMain.handle('monitor-erase-slot',async(e,role,id)=>{
+  validateSender(e);const target=launcherServers().find(s=>s.role===role&&s.slots);
+  if(!target)throw Error('Servidor não encontrado ou sem /slots.');
+  return monitor.eraseSlot(target.host,target.port,target.key,Number(id));
+});
+ipcMain.handle('monitor-kill',async(e,pid)=>{
+  validateSender(e);
+  const target=launcherServers().find(s=>s.pid===pid);
+  if(!target)throw Error('Só é possível encerrar um llama-server iniciado por este launcher.');
+  const answer=await dialog.showMessageBox(win,{type:'warning',buttons:['Encerrar este processo','Cancelar'],defaultId:1,cancelId:1,title:'Encerrar processo',
+    message:`Encerrar ${target.label} (PID ${pid})?`,detail:'Todas as conexões e pedidos deste servidor serão interrompidos. Outros llama-server não são afetados.'});
+  if(answer.response!==0)return false;
+  await controlStop(target.role);
+  return true;
+});
+
+// Ponte de nuvem pelo opencode (motor "Nuvem via opencode"). Escuta só em 127.0.0.1 e exige a chave do launcher.
+function cloudState() {
+  const saved=configuration?.cloudBridge||{};
+  return {running:!!cloudBridge,models:typeof saved.models==='string'?saved.models:'',limit:2,endpoint:cloudActive?.endpoint||null,opencode:cloud.resolveOpencode()?true:false};
+}
+ipcMain.handle('cloud-start',async(e,modelsText)=>{
+  validateSender(e);
+  if(cloudBridge)throw Error('A ponte já está ligada.');
+  const models=cloud.parseModels(modelsText);
+  if(!models.length)throw Error('Informe ao menos um modelo, como openrouter/qwen/qwen4-35b-a3b.');
+  const opencode=cloud.resolveOpencode();
+  if(!opencode)throw Error('opencode não encontrado no PATH. Instale e configure o opencode primeiro.');
+  configuration.cloudBridge={models:models.join('\n')};save();
+  const bridge=cloud.createBridge({opencode,workDir:path.join(app.getPath('userData'),'opencode-bridge'),models,key:network.ensureKey(apiKeyPath()),limit:2});
+  const port=await freePort(cloud.HOST,cloud.PORTS.first,cloud.PORTS.last);
+  await bridge.listen(port);
+  sockets.watch(bridge.server,'cloud');
+  cloudBridge=bridge;cloudActive={port,endpoint:`http://${cloud.HOST}:${port}/v1`};
+  return state();
+});
+ipcMain.handle('cloud-stop',e=>{validateSender(e);cloudBridge?.close();cloudBridge=null;cloudActive=null;return state();});
+ipcMain.handle('cloud-copy-endpoint',e=>{validateSender(e);if(!cloudActive)throw Error('Ligue a ponte primeiro.');clipboard.writeText(cloudActive.endpoint);return cloudActive.endpoint;});
+ipcMain.handle('monitor-cancel-cloud',(e,id)=>{validateSender(e);if(!cloudBridge)throw Error('A ponte está desligada.');if(!cloudBridge.cancel(Number(id)))throw Error('O pedido já terminou.');return true;});

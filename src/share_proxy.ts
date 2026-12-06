@@ -46,6 +46,6 @@ function createShareProxy(host,targetPort,key,port=0){
   });
   server.on('clientError',(_e,socket)=>socket.destroy());
   const disconnect=()=>{for(const socket of sockets)socket.destroy();};
-  return new Promise<any>((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{actualPort=server.address().port;resolve({port:actualPort,endpoint:origin()+'/v1',link:()=>origin()+'/#token='+token,accessKey:()=>token,revoke:()=>{token=crypto.randomBytes(32).toString('base64url');disconnect();},close:()=>{disconnect();server.close();}});});});
+  return new Promise<any>((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{actualPort=server.address().port;resolve({server,port:actualPort,endpoint:origin()+'/v1',link:()=>origin()+'/#token='+token,accessKey:()=>token,revoke:()=>{token=crypto.randomBytes(32).toString('base64url');disconnect();},close:()=>{disconnect();server.close();}});});});
 }
 module.exports={createShareProxy};

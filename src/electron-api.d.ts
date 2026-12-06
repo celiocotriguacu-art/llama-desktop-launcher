@@ -18,6 +18,14 @@ interface RendererApi {
   copyControlToken(): Promise<'env' | 'file'>;
   rotateControlToken(): Promise<any>;
   onControlChanged(callback: () => void): void;
+  monitorSnapshot(): Promise<any>;
+  monitorDropConnection(id: number): Promise<boolean>;
+  monitorEraseSlot(role: string, id: number): Promise<{ ok: boolean; status: number; text: string }>;
+  monitorKill(pid: number): Promise<boolean>;
+  monitorCancelCloud(id: number): Promise<boolean>;
+  cloudStart(models: string): Promise<any>;
+  cloudStop(): Promise<any>;
+  cloudCopyEndpoint(): Promise<string>;
   checkUpdate(): Promise<UpdateInfo>;
   installUpdate(): Promise<UpdateResult>;
   setUpdateCheck(enabled: boolean): Promise<any>;

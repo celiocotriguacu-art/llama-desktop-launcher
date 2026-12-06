@@ -10,6 +10,7 @@
   <nav aria-label="Navegação principal">
     <button id="nav-llama" class="nav-button">Llama</button>
     <button id="nav-models" class="nav-button">Modelos</button>
+    <button id="nav-monitor" class="nav-button">Monitor</button>
     <button id="nav-settings" class="nav-button">Configurações</button>
   </nav>
   <button id="update-available" class="update-pill small" hidden></button>
@@ -61,6 +62,14 @@
       <details class="decider-models"><summary>Modelos de decisão sugeridos</summary><div id="decider-models" class="suggestion-list"></div></details>
       <details class="log-accordion"><summary>Registro do decisor</summary><pre id="decider-log">Nenhum registro ainda.</pre></details>
     </section>
+    <section id="cloud-card" class="card model-card">
+      <div class="section-head"><div><span class="eyebrow">NUVEM · VIA OPENCODE</span><h2>Modelos de nuvem</h2></div><span id="cloud-badge" class="badge">Desligada</span></div>
+      <p>Uma API compatível com OpenAI em <code>127.0.0.1</code> que atende cada pedido com o <code>opencode run</code>, sem ferramentas. As chaves dos provedores ficam no opencode; aqui só vai o nome do modelo. Até 2 pedidos ao mesmo tempo (os outros esperam na fila); cada cliente escolhe o modelo no campo <code>model</code>, e o contexto de cada um não se mistura. Exige a chave do launcher. Cada pedido é cobrado pelo provedor.</p>
+      <div class="fields"><label class="wide">Modelos liberados, um por linha <span>provedor/modelo</span><textarea id="cloud-models" rows="3" placeholder="openrouter/qwen/qwen4-35b-a3b"></textarea></label></div>
+      <div class="actions"><button id="cloud-start" class="primary">Ligar ponte</button><button id="cloud-stop" class="danger" hidden>Desligar ponte</button><button id="cloud-copy-endpoint" class="secondary small" hidden>Copiar link da API</button><button id="cloud-copy-key" class="secondary small">Copiar chave</button></div>
+      <div id="cloud-endpoint" class="path" hidden></div>
+      <div id="cloud-message" class="message" role="status"></div>
+    </section>
     <section class="card model-card">
       <div class="section-head"><div><span class="eyebrow">CONVERSA</span><h2>Terminal integrado</h2></div><div class="actions"><button id="start-chat" class="secondary">Conversar aqui</button><button id="open-cli-terminal" class="secondary">Abrir CLI no terminal ↗</button><button id="stop-chat" class="danger" hidden>Encerrar conversa</button></div></div>
       <p>A conversa integrada mantém o histórico nesta janela. A CLI abre em um terminal separado; feche a sessão por lá quando terminar.</p>
@@ -79,6 +88,15 @@
     <section class="card model-card prompt-card"><div><span class="eyebrow">PROMPT PRONTO</span><h2>Peça uma análise ao modelo</h2><p>Com um modelo instalado, ele pode revisar o hardware e os ajustes selecionados. Confira a resposta antes de alterar qualquer configuração.</p></div><div class="actions"><button id="copy-guidance-prompt" class="secondary">Copiar prompt</button><button id="analyze-model" class="primary">Analisar com modelo selecionado</button></div><div id="prompt-text" class="prompt-preview" hidden></div></section>
   </section>
 
+  <section id="monitor-view" class="view" hidden>
+    <div class="view-heading"><div><span class="eyebrow">MONITOR</span><h1>Conexões e recursos.</h1><p>Atualiza a cada 3 segundos enquanto esta tela está aberta. Só os servidores iniciados por este launcher podem ser encerrados, um por vez.</p></div><div class="actions"><label class="check"><input id="monitor-auto" type="checkbox" checked> Atualizar sozinho</label><button id="monitor-refresh" class="secondary small">Atualizar agora</button></div></div>
+    <section class="card"><div class="section-head"><div><span class="eyebrow">RECURSOS</span><h2>Memória e CPU</h2></div><small id="monitor-time"></small></div><div id="monitor-resources" class="monitor-grid"></div><small id="monitor-note"></small></section>
+    <section class="card"><div class="section-head"><div><span class="eyebrow">PROCESSOS</span><h2>llama-server</h2></div></div><table class="monitor-table"><thead><tr><th>PID</th><th>Papel</th><th>RAM</th><th>VRAM dedicada</th><th>VRAM compartilhada</th><th>Iniciado</th><th></th></tr></thead><tbody id="monitor-processes"></tbody></table></section>
+    <section class="card"><div class="section-head"><div><span class="eyebrow">SLOTS</span><h2>Pedidos em andamento</h2></div></div><table class="monitor-table"><thead><tr><th>Servidor</th><th>Slot</th><th>Estado</th><th>Tarefa</th><th>Tokens gerados</th><th>Tokens/s</th><th>Contexto</th><th></th></tr></thead><tbody id="monitor-slots"></tbody></table><small>"Limpar slot" apaga o cache do slot; com um pedido em andamento o llama-server só faz isso quando o pedido termina. Para interromper já, derrube a conexão (quando passa por um proxy do launcher) ou encerre o processo.</small></section>
+    <section class="card"><div class="section-head"><div><span class="eyebrow">CONEXÕES</span><h2>Clientes conectados</h2></div></div><table class="monitor-table"><thead><tr><th>Destino</th><th>Cliente</th><th>Desde</th><th></th></tr></thead><tbody id="monitor-connections"></tbody></table><small>Conexões diretas ao llama-server aparecem pelo Windows e não podem ser derrubadas uma a uma sem privilégio de administrador; as que passam pela API de controle ou pelos proxies de rede do launcher podem.</small></section>
+    <section class="card"><div class="section-head"><div><span class="eyebrow">NUVEM</span><h2>Pedidos na ponte do opencode</h2></div><small id="monitor-cloud-info"></small></div><table class="monitor-table"><thead><tr><th>Pedido</th><th>Modelo</th><th>Cliente</th><th>Estado</th><th>PID</th><th>Desde</th><th></th></tr></thead><tbody id="monitor-cloud"></tbody></table></section>
+    <div id="monitor-message" role="status" class="message"></div>
+  </section>
   <section id="settings-view" class="view" hidden>
     <div class="view-heading"><div><span class="eyebrow">CONFIGURAÇÕES</span><h1>Prepare seu ambiente.</h1><p>Configure o motor, as pastas de modelos e os ajustes que serão salvos por modelo.</p></div><span id="settings-engine-status" class="badge">Motor pendente</span></div>
     <div class="columns">
