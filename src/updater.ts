@@ -90,5 +90,29 @@ function installHint(file) {
   if(file.endsWith('.rpm')) return `sudo dnf install "${file}"`;
   return null;
 }
+// Linux: o pacote é instalado como root pela janela de senha do próprio sistema (pkexec/polkit); o launcher nunca vê a senha.
+// Sem pkexec ou sem gerenciador conhecido devolve null e o usuário instala à mão com installHint.
+function linuxInstallCommand(file,exists=fs.existsSync) {
+  if(!path.posix.isAbsolute(String(file||'')))return null;
+  const find=(...names)=>names.find(name=>exists(name))||null;
+  const pkexec=find('/usr/bin/pkexec','/bin/pkexec');if(!pkexec)return null;
+  if(file.endsWith('.deb')){const apt=find('/usr/bin/apt-get','/bin/apt-get');return apt?{command:pkexec,args:[apt,'install','-y',file]}:null;}
+  if(file.endsWith('.rpm')){
+    const dnf=find('/usr/bin/dnf','/bin/dnf');if(dnf)return {command:pkexec,args:[dnf,'install','-y',file]};
+    const zypper=find('/usr/bin/zypper');if(zypper)return {command:pkexec,args:[zypper,'--non-interactive','install','--allow-unsigned-rpm',file]};
+    const rpm=find('/usr/bin/rpm','/bin/rpm');return rpm?{command:pkexec,args:[rpm,'-U','--replacepkgs',file]}:null;
+  }
+  return null;
+}
+// pkexec devolve 126 quando a janela de senha é fechada ou a autorização é negada, e 127 quando não há agente de senha.
+const PKEXEC_DENIED=new Set([126,127]);
+// Troca a AppImage em uso pela nova no mesmo caminho (atalhos continuam valendo). A cópia vai para um temporário
+// na mesma pasta e o rename é atômico; a AppImage aberta segue rodando do arquivo antigo até o launcher fechar.
+function replaceAppImage(file,current,ops=fs) {
+  const temp=`${current}.update`;
+  try {ops.copyFileSync(file,temp);ops.chmodSync(temp,0o755);ops.renameSync(temp,current);}
+  catch(error) {try{ops.rmSync(temp,{force:true});}catch{}throw error;}
+  return current;
+}
 
-module.exports={REPOSITORY,CHECK_INTERVAL_MS,parseVersion,isNewer,linuxFormat,packageName,parseChecksums,checkForUpdate,downloadUpdate,installHint};
+module.exports={REPOSITORY,CHECK_INTERVAL_MS,parseVersion,isNewer,linuxFormat,packageName,parseChecksums,checkForUpdate,downloadUpdate,installHint,linuxInstallCommand,PKEXEC_DENIED,replaceAppImage};

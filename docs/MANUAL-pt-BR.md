@@ -346,12 +346,13 @@ As preferências e os perfis ficam em `settings.json`, na pasta de dados do apli
 
 Ao abrir e uma vez por dia, o aplicativo consulta a release mais recente no GitHub. Quando há versão nova, o cabeçalho mostra **vX.Y.Z disponível**. Abra **Configurações > 05 · Atualizações** para ver as notas. Desmarque **Verificar atualizações ao iniciar** para desligar a consulta e use **Verificar agora** quando quiser.
 
-**Baixar e instalar** (ou **Baixar atualização**) baixa o pacote do seu sistema e o confere com o `SHA256SUMS.txt` da release antes de usar.
+**Baixar e instalar** (ou **Baixar atualização**, no macOS) baixa o pacote do seu sistema e o confere com o `SHA256SUMS.txt` da release antes de usar.
 
-- **Windows:** o aplicativo pede para encerrar o servidor e a conversa, abre o instalador e fecha.
+- **Windows e Linux:** se houver modelos rodando, o aplicativo avisa que vai encerrá-los.
+- **Windows:** o aplicativo abre o instalador e fecha.
 - **macOS:** a imagem de disco é aberta; arraste o app para **Aplicativos** e substitua a versão atual.
-- **Linux AppImage:** a nova AppImage é salva ao lado da atual, já executável.
-- **Linux DEB/RPM:** o pacote verificado é mostrado na pasta, com o comando `sudo apt install` ou `sudo dnf install`. Feche o app antes de instalar.
+- **Linux AppImage:** a AppImage atual é trocada pela nova no mesmo arquivo (os atalhos continuam valendo) e o app reabre na versão nova. Se a pasta não permitir gravar, a nova AppImage é salva ao lado da atual, já executável.
+- **Linux DEB/RPM:** o app pede confirmação, o sistema abre a janela da senha de administrador (pkexec), o pacote é instalado com `apt-get`, `dnf`, `zypper` ou `rpm` e o app reabre na versão nova. O launcher não vê a senha. Fechar a janela da senha cancela. Sem o pkexec, ou se a instalação falhar, o pacote verificado fica na pasta com o comando `sudo apt install` ou `sudo dnf install` para instalar à mão.
 
 Motores, modelos, perfis e a chave da API são mantidos. Os instaladores ainda não têm assinatura digital: a verificação protege contra download corrompido, não contra uma release adulterada.
 

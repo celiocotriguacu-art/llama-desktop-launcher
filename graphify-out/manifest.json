@@ -1,8 +1,8 @@
 {
   "package.json": {
-    "mtime": 1796531167.8760343,
-    "seen": 1796531275.2219555,
-    "ast_hash": "5cf81ae3bb532c769532b4a07f0117aa",
+    "mtime": 1796556640.5865374,
+    "seen": 1796556681.910915,
+    "ast_hash": "a269997f111c19d21893a5591c45ba35",
     "semantic_hash": ""
   },
   "scripts/build.js": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "src/main.ts": {
-    "mtime": 1796531226.0625606,
-    "seen": 1796531275.2234879,
-    "ast_hash": "60d46ce86becb1a29e8a33a5dd72b7bd",
+    "mtime": 1796556582.0359933,
+    "seen": 1796556681.9119291,
+    "ast_hash": "c3bbb43338a088c6be82828f6b0c0a08",
     "semantic_hash": ""
   },
   "src/network.ts": {
@@ -156,9 +156,9 @@
     "semantic_hash": "ecc6e7aad0ce2dd942b233d7d8cae4ce"
   },
   "src/renderer.ts": {
-    "mtime": 1796531226.0580313,
-    "seen": 1796531275.2234879,
-    "ast_hash": "f52ad936a03ea5ec26491aef92727c5d",
+    "mtime": 1796556506.9442527,
+    "seen": 1796556681.9119291,
+    "ast_hash": "30d56336afdac748458d5bfd3cc297d9",
     "semantic_hash": ""
   },
   "src/terminal_cli.ts": {
@@ -372,15 +372,15 @@
     "semantic_hash": ""
   },
   "docs/MANUAL-en.md": {
-    "mtime": 1796499104.2714467,
-    "seen": 1796500575.2824588,
-    "ast_hash": "5f34cf6d1372bfc5bef6d414d3e05509",
+    "mtime": 1796556638.5363646,
+    "seen": 1796556681.9119291,
+    "ast_hash": "9ba79db93b57a5c5ce0dfe8730951380",
     "semantic_hash": ""
   },
   "docs/MANUAL-pt-BR.md": {
-    "mtime": 1796499104.2765584,
-    "seen": 1796500575.2824588,
-    "ast_hash": "a8452f2279fc8a99cfc44d6d2690318f",
+    "mtime": 1796556638.5337684,
+    "seen": 1796556681.9119291,
+    "ast_hash": "4eb59872eec9b29291b13662e6ab5c69",
     "semantic_hash": ""
   },
   "src/index.html": {
@@ -558,15 +558,15 @@
     "semantic_hash": ""
   },
   "src/updater.ts": {
-    "mtime": 1796499104.2583888,
-    "seen": 1796500575.2824588,
-    "ast_hash": "ae9caee2cb2e664852fc8a8dc0cd01ce",
+    "mtime": 1796556428.610294,
+    "seen": 1796556681.9119291,
+    "ast_hash": "2b74ce2e6a07443a63c1d21d5367af99",
     "semantic_hash": ""
   },
   "tests/updater.test.js": {
-    "mtime": 1796499104.330441,
-    "seen": 1796500575.2824588,
-    "ast_hash": "24e2c1872fc0dd19390783623fab18e8",
+    "mtime": 1796556444.4418945,
+    "seen": 1796556681.9119291,
+    "ast_hash": "10d7263d9c907343fbbbb8584476a92b",
     "semantic_hash": ""
   },
   "docs/adr/app-update-check.md": {

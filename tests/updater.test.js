@@ -64,3 +64,33 @@ test('download só é aceito quando confere com SHA256SUMS.txt',async t=>{
   serve(t,{[download+'SHA256SUMS.txt']:`${good}  outro.exe\n`});
   await assert.rejects(updater.downloadUpdate(info,path.join(root,'missing')),/não lista/);
 });
+
+test('Linux: instala .deb e .rpm pelo pkexec, sem shell e com o caminho como um argumento só', () => {
+  const has = list => f => list.includes(f);
+  const deb = '/home/u/.config/Llama Desktop Launcher/updates/llama-desktop-launcher_0.21.0_amd64.deb';
+  assert.deepEqual(updater.linuxInstallCommand(deb, has(['/usr/bin/pkexec', '/usr/bin/apt-get'])), { command: '/usr/bin/pkexec', args: ['/usr/bin/apt-get', 'install', '-y', deb] });
+  const rpm = '/tmp/x/llama-desktop-launcher-0.21.0.x86_64.rpm';
+  assert.deepEqual(updater.linuxInstallCommand(rpm, has(['/usr/bin/pkexec', '/usr/bin/dnf', '/usr/bin/rpm'])).args, ['/usr/bin/dnf', 'install', '-y', rpm]);
+  assert.deepEqual(updater.linuxInstallCommand(rpm, has(['/usr/bin/pkexec', '/usr/bin/zypper'])).args[0], '/usr/bin/zypper');
+  assert.deepEqual(updater.linuxInstallCommand(rpm, has(['/bin/pkexec', '/usr/bin/rpm'])), { command: '/bin/pkexec', args: ['/usr/bin/rpm', '-U', '--replacepkgs', rpm] });
+  assert.equal(updater.linuxInstallCommand(deb, has(['/usr/bin/apt-get'])), null, 'sem pkexec fica manual');
+  assert.equal(updater.linuxInstallCommand(deb, has(['/usr/bin/pkexec'])), null, 'sem apt-get fica manual');
+  assert.equal(updater.linuxInstallCommand('relativo.deb', () => true), null);
+  assert.equal(updater.linuxInstallCommand('/tmp/a.AppImage', () => true), null);
+  assert.ok(updater.PKEXEC_DENIED.has(126) && updater.PKEXEC_DENIED.has(127) && !updater.PKEXEC_DENIED.has(1));
+});
+
+test('Linux: troca a AppImage no mesmo caminho e limpa o temporário se falhar', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'appimage-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const current = path.join(dir, 'Llama.Desktop.Launcher-0.20.0.AppImage'), fresh = path.join(dir, 'novo.AppImage');
+  fs.writeFileSync(current, 'velha'); fs.writeFileSync(fresh, 'nova');
+  assert.equal(updater.replaceAppImage(fresh, current), current);
+  assert.equal(fs.readFileSync(current, 'utf8'), 'nova');
+  assert.equal(fs.existsSync(`${current}.update`), false);
+  const ops = { ...fs, renameSync: () => { throw Object.assign(Error('sem permissão'), { code: 'EACCES' }); } };
+  fs.writeFileSync(fresh, 'outra');
+  assert.throws(() => updater.replaceAppImage(fresh, current, ops), /sem permissão/);
+  assert.equal(fs.readFileSync(current, 'utf8'), 'nova', 'a AppImage atual fica intacta');
+  assert.equal(fs.existsSync(`${current}.update`), false);
+});
