@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Llama Desktop Launcher</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -140,5 +141,6 @@
   <footer><span>Projeto independente · baseado no launcher criado para Célio</span><div><span class="docs-links">PT-BR: <button id="manual-pt" class="link-button" data-doc="MANUAL" data-lang="pt-BR">Uso</button> · <button class="link-button" data-doc="INTEGRATION" data-lang="pt-BR">Integração</button> · <button class="link-button" data-doc="DIAGNOSTICS" data-lang="pt-BR">Diagnóstico</button></span><span class="docs-links">EN: <button id="manual-en" class="link-button" data-doc="MANUAL" data-lang="en">Usage</button> · <button class="link-button" data-doc="INTEGRATION" data-lang="en">Integration</button> · <button class="link-button" data-doc="DIAGNOSTICS" data-lang="en">Diagnostics</button></span><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">llama.cpp e seus criadores ↗</a></div></footer>
 </main>
 <script src="renderer.js"></script>
+<dialog id="confirm-dialog" class="confirm" closedby="any"><form method="dialog"><p id="confirm-text"></p><div class="confirm-actions"><button value="cancel" class="secondary">Cancelar</button><button id="confirm-ok" value="ok" class="primary">Confirmar</button></div></form></dialog>
 </body>
 </html>
