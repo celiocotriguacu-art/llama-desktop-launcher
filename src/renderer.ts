@@ -583,10 +583,10 @@ function renderMonitor(m){renderCloud({cloud:{...(snapshotCloud||{}),running:!!m
   const res=$('monitor-resources');res.replaceChildren();
   if(m.ram)res.appendChild(tile('RAM',`${mb(m.ram.used)} de ${mb(m.ram.total)}`,null,m.ram.used/m.ram.total));
   if(m.cpu!=null)res.appendChild(tile('CPU',`${Math.round(m.cpu)}%`,null,m.cpu/100));
-  for(const a of m.adapters){res.appendChild(tile(a.name,`${mb(a.dedicated)} dedicada`,`de ${mb(a.total)} · compartilhada em uso ${mb(a.shared)}`,a.total>0?a.dedicated/a.total:null));}
+  for(const a of m.adapters){const parts=[a.total>0?`de ${mb(a.total)}`:null,a.shared!=null?`compartilhada em uso ${mb(a.shared)}`:null,a.util!=null?`uso ${Math.round(a.util)}%`:null].filter(Boolean);res.appendChild(tile(a.name,a.dedicated!=null?`${mb(a.dedicated)} dedicada`:a.util!=null?`${Math.round(a.util)}% em uso`:'—',parts.join(' · ')||null,a.total>0&&a.dedicated!=null?a.dedicated/a.total:a.util!=null?a.util/100:null));}
   const pb=$('monitor-processes');pb.replaceChildren();
   for(const p of m.processes){const r=document.createElement('tr');cell(r,String(p.pid));cell(r,p.label);cell(r,mb(p.workingSet));cell(r,mb(p.gpu));cell(r,mb(p.gpuShared));cell(r,when(p.started));const td=cell(r,'');if(p.role)button(td,'Encerrar processo','danger',async()=>{if(await window.llama.monitorKill(p.pid)){message(`PID ${p.pid} encerrado.`);monitorTick(true);}});else td.textContent='não gerenciado';pb.appendChild(r);}
-  if(!m.processes.length)emptyRow(pb,7,m.platform==='win32'?'Nenhum llama-server em execução.':'Lista de processos disponível no Windows.');
+  if(!m.processes.length)emptyRow(pb,7,m.platform==='win32'||m.platform==='linux'?'Nenhum llama-server em execução.':'Lista de processos disponível no Windows e no Linux.');
   const sb=$('monitor-slots');sb.replaceChildren();
   const label=(role)=>m.servers.find(s=>s.role===role)?.label||role;
   for(const s of m.slots){const r=document.createElement('tr');cell(r,label(s.role));cell(r,String(s.id));cell(r,s.busy?'Ocupado':'Livre');cell(r,s.task==null?'—':String(s.task));cell(r,s.busy?String(s.decoded):'—');cell(r,s.speed==null?'—':String(s.speed).replace('.',','));cell(r,s.context?String(s.context):'—');const td=cell(r,'');button(td,'Limpar slot','ghost',async()=>{const x=await window.llama.monitorEraseSlot(s.role,s.id);message(x.ok?`Slot ${s.id} limpo.`:`O llama-server respondeu ${x.status}: ${x.text}`,!x.ok);});sb.appendChild(r);}

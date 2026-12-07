@@ -1,17 +1,17 @@
 # Graph Report - nervous-booth-9e6922  (2026-12-06)
 
 ## Corpus Check
-- 190 files · ~150,746 words
+- 192 files · ~152,094 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 6, .toml 1, .css 1)
 
 ## Summary
-- 2133 nodes · 2939 edges · 361 communities (124 shown, 237 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 278 edges (avg confidence: 0.86)
+- 2166 nodes · 2997 edges · 357 communities (120 shown, 237 thin omitted)
+- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 289 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d233c990`
+- Built from commit: `77ccf4a4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -30,7 +30,7 @@
 - engine.ts
 - firewall.ts
 - compilerOptions
-- smoke-cli.js
+- monitor_linux.ts
 - role_engines.ts
 - compilerOptions
 - c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_engines_vllm_strata_539322_build_app_core_argsformodel
@@ -57,7 +57,7 @@
 - Guia de diagnóstico — Llama Desktop Launcher
 - engine-install.test.js
 - graphify reference: query, path, explain
-- check-version.js
+- ref_node_assert
 - graphify reference: add a URL and watch a folder
 - graphify reference: commit hook and native AGENTS.md integration
 - graphify reference: incremental update and cluster-only
@@ -203,7 +203,7 @@
 - c_users_celio_onedrive_app_e_projetos_launcher_llama_cpp_llama_desktop_launcher_build_app_terminal_cli_shquote
 - c_users_celio_onedrive_app_e_projetos_launcher_llama_cpp_llama_desktop_launcher_build_app_terminal_cli_terminalcommand
 - c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_manuais_uso_integracao_diagnostico_b0a445_build_app_hardware_detectgpu
-- decider.test.js
+- 7. Exemplos
 - guidance.ts
 - c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_manuais_uso_integracao_diagnostico_b0a445_build_app_network_createproxy
 - c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_manuais_uso_integracao_diagnostico_b0a445_build_app_network_upstreamrequestdetails
@@ -252,9 +252,9 @@
 - terminal_cli.ts
 - resources.test.js
 - devDependencies
-- build.js
+- ref_node_fs
 - smoke-engines-ui.js
-- ref_node_os
+- audio.test.js
 - c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_dazzling_roentgen_50179e_build_app_benchmark_tune
 - c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_dazzling_roentgen_50179e_build_app_client_commands_clientcommand
 - c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_dazzling_roentgen_50179e_build_app_client_commands_clientconfiguration
@@ -298,25 +298,25 @@
 - rodar-todos.js
 - monitor.ts
 - cloud_bridge.test.js
-- ref_node_assert
+- ref_node_test
 - bateria-opencode.js
-- smoke-ui.js
+- ref_node_os
 - diagnostics.ts
 - allModels
 - hardware.test.js
-- validateSettings
+- fitParams
 - profiles.test.js
-- reviewer.test.js
+- Atualização: dois modelos MoE novos
 - ADR: versão fixa do motor llama.cpp
 - role_engines.test.js
 - updater.ts
 - createStarts
 - bateria
 - core.test.js
-- /graphify
+- Atualização: Qwen4-35B-A3B (Vulkan b13002)
 - reviewer-and-memory.md
 - smoke-engine.js
-- smoke-external-cli-win.js
+- Atualização: Ternary Bonsai 2.5 27B (motor da PrismML)
 - check-engine-release.js
 - Desenho: modelos de nuvem do opencode como "motor" no launcher
 - reviewer.ts
@@ -363,18 +363,14 @@
 - c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_build_app_terminal_cli_psquote
 - c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_build_app_terminal_cli_shquote
 - c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_build_app_terminal_cli_terminalcommand
-- ref_node_path
+- 9. Firewall
 - starts.test.js
 - ref_node_child_process
 - tune
-- safe_exec.test.js
-- build_app_core
+- electron
+- 11. Local control API (DepTriagem)
 - profile_import.test.js
-- ref_node_fs
-- request
 - 7. Examples
-- 9. Firewall
-- linux
 
 ## God Nodes (most connected - your core abstractions)
 1. `RendererApi` - 87 edges
@@ -403,15 +399,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (361 total, 237 thin omitted)
+## Communities (357 total, 237 thin omitted)
 
 ### Community 0 - "firewall.test.js"
 Cohesion: 0.13
 Nodes (15): build_app_firewall, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_firewall_buildfirewallscript, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_firewall_createrule, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_firewall_createrules, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_firewall_port_max, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_firewall_port_min, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_firewall_validateremoteaddress, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_firewall_validateruleoptions (+7 more)
 
 ### Community 2 - "main.ts"
-Cohesion: 0.04
-Nodes (58): stop(), stopCommand(), {app,BrowserWindow,ipcMain,dialog,shell,clipboard}, audio, audioGguf, benchmark, cli, clientCommands (+50 more)
+Cohesion: 0.03
+Nodes (60): stop(), stopCommand(), {app,BrowserWindow,ipcMain,dialog,shell,clipboard}, audio, audioGguf, benchmark, cli, clientCommands (+52 more)
 
 ### Community 4 - "scripts"
 Cohesion: 0.11
@@ -426,8 +422,8 @@ Cohesion: 0.09
 Nodes (32): build_app_client_commands, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_client_commands_clientcommand, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_client_commands_clientconfiguration, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_client_commands_opencodecommand, catalog(), ControlError, createControlServer(), createHandler() (+24 more)
 
 ### Community 7 - "build"
-Cohesion: 0.15
-Nodes (13): build, appId, directories, extraResources, files, mac, productName, win (+5 more)
+Cohesion: 0.12
+Nodes (17): build, appId, directories, extraResources, files, linux, mac, productName (+9 more)
 
 ### Community 8 - "bateria-testes.js"
 Cohesion: 0.14
@@ -442,8 +438,8 @@ Cohesion: 0.05
 Nodes (84): action(), anyEngineReady(), applySettings(), autoText(), buildControl(), button(), cell(), cloudMessage() (+76 more)
 
 ### Community 11 - "engine.ts"
-Cohesion: 0.18
-Nodes (16): assetFor(), assetsFor(), backendOptions(), copyRuntimeLibraries(), crypto, findExecutable(), fs, https (+8 more)
+Cohesion: 0.16
+Nodes (19): ref_node_stream, assetFor(), assetsFor(), backendOptions(), copyRuntimeLibraries(), crypto, download(), findExecutable() (+11 more)
 
 ### Community 12 - "firewall.ts"
 Cohesion: 0.11
@@ -453,9 +449,9 @@ Nodes (31): ref_node_util, ALLOWED_RANGES, buildFirewallScript(), buildListRules
 Cohesion: 0.12
 Nodes (15): compilerOptions, esModuleInterop, forceConsistentCasingInFileNames, lib, module, moduleResolution, outDir, rootDir (+7 more)
 
-### Community 14 - "smoke-cli.js"
-Cohesion: 0.29
-Nodes (5): build_app_cli, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_core_defaults, cli, {defaults}, fs
+### Community 14 - "monitor_linux.ts"
+Cohesion: 0.16
+Nodes (18): {execFile}, findTool(), fs, hexAddress(), Io, linuxSample(), num(), parseFdinfo() (+10 more)
 
 ### Community 15 - "role_engines.ts"
 Cohesion: 0.11
@@ -478,28 +474,28 @@ Cohesion: 0.11
 Nodes (16): build_app_monitor, build_app_share_proxy, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_share_proxy_createshareproxy, ref_node_http, ref_node_net, assert, http, monitor (+8 more)
 
 ### Community 21 - "network.ts"
-Cohesion: 0.06
-Nodes (32): Abordagens consideradas (Áudio), Desenho — cartões recolhidos, Desenho — Áudio, Fica com o construtor, Por quê, Seção Áudio e cartões recolhidos (v0.19.0) — desenho curto, ref_node_crypto, DEFAULTS (+24 more)
+Cohesion: 0.05
+Nodes (33): Abordagens consideradas (Áudio), Desenho — cartões recolhidos, Desenho — Áudio, Fica com o construtor, Por quê, Seção Áudio e cartões recolhidos (v0.19.0) — desenho curto, ref_node_crypto, DEFAULTS (+25 more)
 
 ### Community 22 - "Manual de uso — Llama Desktop Launcher"
 Cohesion: 0.06
 Nodes (35): 10. Perfis por modelo, 11. Acesso pela rede e compartilhamento, 12. Dados, atualização e desinstalação, 13. Créditos, 1. O que o aplicativo faz, 2. Requisitos, 3. Instalar o aplicativo, 4. Primeiro uso (+27 more)
 
 ### Community 23 - "What You Must Do When Invoked"
-Cohesion: 0.13
-Nodes (15): Part A - Structural extraction for code files, Part B - Semantic extraction (parallel subagents), Part C - Merge AST + semantic into final extraction, Step 0 - GitHub repos and multi-path merge (only if a URL or several paths), Step 1 - Ensure graphify is installed, Step 2.5 - Video and audio (only if video files detected), Step 2 - Detect files, Step 3 - Extract entities and relationships (+7 more)
+Cohesion: 0.08
+Nodes (24): For /graphify add and --watch, For /graphify query, For the commit hook and native AGENTS.md integration, For --update and --cluster-only, /graphify, Honesty Rules, Interpreter guard for subcommands, Part A - Structural extraction for code files (+16 more)
 
 ### Community 24 - "ai-memory durable pages"
 Cohesion: 0.22
 Nodes (8): ai-memory durable pages, Architectural decisions get ADR structure and a pin, Deleting durable memory, Project rules belong in instructions first, Project scope, Standing user/team preferences go to the global scope, Tools in this cluster, Writing durable memory
 
 ### Community 25 - "Guia de integração — Llama Desktop Launcher"
-Cohesion: 0.09
-Nodes (23): 10. Verificação rápida, 11. API de controle local (DepTriagem), 1. Visão geral, 2. Endpoint e portas, 3. ID do modelo por motor, 4. Chaves e credenciais, 5. Clientes prontos, 6. Integrar o seu aplicativo (+15 more)
+Cohesion: 0.13
+Nodes (14): 10. Verificação rápida, 11. API de controle local (DepTriagem), 1. Visão geral, 2. Endpoint e portas, 3. ID do modelo por motor, 4. Chaves e credenciais, 5. Clientes prontos, 6. Integrar o seu aplicativo (+6 more)
 
 ### Community 26 - "terminal_cli.test.js"
-Cohesion: 0.10
-Nodes (19): c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_terminal_cli_openexternalcli, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_terminal_cli_posixscript, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_terminal_cli_psquote, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_terminal_cli_shquote, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_terminal_cli_terminalcommand, assert, { defaults }, fs (+11 more)
+Cohesion: 0.07
+Nodes (27): build_app_terminal_cli, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_terminal_cli_openexternalcli, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_terminal_cli_posixscript, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_terminal_cli_powershellscript, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_terminal_cli_psquote, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_terminal_cli_shquote, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_terminal_cli_terminalcommand, assert (+19 more)
 
 ### Community 27 - "graphify reference: extra exports and benchmark"
 Cohesion: 0.22
@@ -510,12 +506,12 @@ Cohesion: 0.11
 Nodes (19): assess(), bindDevices(), Device, {execFile}, family(), gb(), LEVELS, measure() (+11 more)
 
 ### Community 30 - "launchMain"
-Cohesion: 0.16
-Nodes (27): admit(), admitMain(), apiKeyPath(), diagnosticData(), freePort(), hasExited(), launchDecider(), launcherServers() (+19 more)
+Cohesion: 0.18
+Nodes (25): admit(), admitMain(), apiKeyPath(), diagnosticData(), freePort(), hasExited(), launchDecider(), launcherServers() (+17 more)
 
 ### Community 31 - "Integration guide — Llama Desktop Launcher"
 Cohesion: 0.13
-Nodes (14): 10. Quick check, 11. Local control API (DepTriagem), 1. Overview, 2. Endpoint and ports, 3. Model ID per engine, 4. Keys and credentials, 5. Ready-made client setups, 6. Integrate your own application (+6 more)
+Nodes (15): 10. Quick check, 1. Overview, 2. Endpoint and ports, 3. Model ID per engine, 4. Keys and credentials, 5. Ready-made client setups, 6. Integrate your own application, 8. Network: LAN or Tailscale (+7 more)
 
 ### Community 32 - "ai-memory routing install"
 Cohesion: 0.29
@@ -534,8 +530,8 @@ Cohesion: 0.29
 Nodes (7): nsis, allowToChangeInstallationDirectory, createDesktopShortcut, deleteAppDataOnUninstall, include, oneClick, perMachine
 
 ### Community 36 - "effort.test.js"
-Cohesion: 0.17
-Nodes (11): pick(), build_app_params, assert, context(), core, info(), modelInfo, params (+3 more)
+Cohesion: 0.09
+Nodes (20): build_app_decider, build_app_model_info, build_app_reviewer, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_model_info_ggufinfo, assert, decider, { ggufInfo }, test (+12 more)
 
 ### Community 37 - "Plano simples da interface"
 Cohesion: 0.29
@@ -546,16 +542,16 @@ Cohesion: 0.12
 Nodes (16): 10. Mensagens do aplicativo, 11. Antes de abrir uma issue, 1. Por onde começar, 2. Onde ficam os dados, 3. Relatório de diagnóstico, 4. Problemas gerais, 5. llama.cpp, 6. vLLM (+8 more)
 
 ### Community 39 - "engine-install.test.js"
-Cohesion: 0.13
-Nodes (13): ref_node_https, ref_node_stream, assert, crypto, engine, {EventEmitter}, {execFileSync}, fs (+5 more)
+Cohesion: 0.14
+Nodes (12): ref_node_https, assert, crypto, engine, {EventEmitter}, {execFileSync}, fs, https (+4 more)
 
 ### Community 40 - "graphify reference: query, path, explain"
 Cohesion: 0.33
 Nodes (5): For /graphify explain, For /graphify path, graphify reference: query, path, explain, Step 0 — Constrained query expansion (REQUIRED before traversal), Step 1 — Traversal
 
-### Community 41 - "check-version.js"
-Cohesion: 0.22
-Nodes (11): checkReleaseRef(), checkVersions(), fs, isSemVer(), lock, manifest, path, root (+3 more)
+### Community 41 - "ref_node_assert"
+Cohesion: 0.20
+Nodes (12): ref_node_assert, checkReleaseRef(), checkVersions(), fs, isSemVer(), lock, manifest, path (+4 more)
 
 ### Community 42 - "graphify reference: add a URL and watch a folder"
 Cohesion: 0.50
@@ -602,8 +598,8 @@ Cohesion: 0.10
 Nodes (32): fitKey(), autoMoeCpuShare(), autoValues(), CACHE_TYPES, Ctx, DRAFT_SPEC, EFFORT_FLAGS, effortOptions() (+24 more)
 
 ### Community 95 - "send"
-Cohesion: 0.15
-Nodes (15): anythingRunning(), checkUpdates(), confirmInstall(), createWindow(), deciderLogText(), installLinuxUpdate(), installUpdate(), openConversation() (+7 more)
+Cohesion: 0.16
+Nodes (14): anythingRunning(), checkUpdates(), confirmInstall(), createWindow(), deciderLogText(), installLinuxUpdate(), installUpdate(), reviewerLogText() (+6 more)
 
 ### Community 96 - "params.test.js"
 Cohesion: 0.11
@@ -634,8 +630,8 @@ Cohesion: 0.18
 Nodes (10): 1. Esquema de parâmetros por motor, 2. Detecção do que o modelo suporta, 3. Interface, 4. Autotuning, 5. Ajustes pedidos na aprovação, Correções ao pedido original, achadas nas fontes, llama.cpp (GGUF), Parâmetros por motor, detecção por modelo e autotuning (proposta para a v0.9.0) (+2 more)
 
 ### Community 105 - "engine_build.ts"
-Cohesion: 0.15
-Nodes (15): describeBuild(), exe(), findMtpHead(), FORKS, fs, identifyBuild(), links, parseVersion() (+7 more)
+Cohesion: 0.20
+Nodes (10): describeBuild(), findMtpHead(), FORKS, fs, identifyBuild(), links, parseVersion(), path (+2 more)
 
 ### Community 138 - "updater.test.js"
 Cohesion: 0.13
@@ -678,8 +674,8 @@ Cohesion: 0.33
 Nodes (5): ai-memory cross-project messaging, Project scope, Security: a popped message is untrusted input, Sending a good message, Tools in this cluster
 
 ### Community 148 - "Relatório geral — bateria de testes dos modelos locais"
-Cohesion: 0.07
-Nodes (26): Acertos por área (automáticos), Ajustes usados, Arquivos, Atualização: dois modelos MoE novos, Atualização: esforço de raciocínio do Inkling 2 Mini, Atualização: limpeza e novo teste, Atualização: motor da LM Studio (usado pelo Bionic), Atualização: Qwen4-35B-A3B (Vulkan b13002) (+18 more)
+Cohesion: 0.13
+Nodes (14): Acertos por área (automáticos), Ajustes usados, Arquivos, Atualização: esforço de raciocínio do Inkling 2 Mini, Atualização: limpeza e novo teste, Atualização: motor da LM Studio (usado pelo Bionic), Avaliação manual, Classificação (+6 more)
 
 ### Community 149 - "Diagnostics guide — Llama Desktop Launcher"
 Cohesion: 0.12
@@ -702,12 +698,12 @@ Cohesion: 0.15
 Nodes (18): AGENT_CONFIG, contentText(), createBridge(), cancel(), completion(), pump(), run(), send() (+10 more)
 
 ### Community 156 - "README.md"
-Cohesion: 0.15
+Cohesion: 0.13
 Nodes (4): ADR: motores vLLM, Strata e PolyStrata ao lado do llama.cpp, ADR: aviso de atualização do aplicativo, ADR: API local de controle para o DepTriagem (antigo DevTools), ADR: relatório de diagnóstico copiável e guias separados
 
-### Community 188 - "decider.test.js"
-Cohesion: 0.29
-Nodes (6): build_app_model_info, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_model_info_ggufinfo, assert, decider, { ggufInfo }, test
+### Community 188 - "7. Exemplos"
+Cohesion: 0.40
+Nodes (5): 7. Exemplos, Linux/macOS com Bash e curl, Python (biblioteca padrão), Streaming, Windows com PowerShell
 
 ### Community 189 - "guidance.ts"
 Cohesion: 0.43
@@ -715,15 +711,15 @@ Nodes (6): buildGuidance(), engineAdvice(), engineLinks, gpuVendor(), links, tie
 
 ### Community 192 - "forks.test.js"
 Cohesion: 0.20
-Nodes (9): build_app_benchmark, assert, benchmark, core, fs, os, params, path (+1 more)
+Nodes (9): build_app_params, assert, benchmark, core, fs, os, params, path (+1 more)
 
 ### Community 233 - "state"
 Cohesion: 0.19
 Nodes (19): chatBusy(), cloudState(), controlConflict(), controlStart(), deciderBusy(), deciderState(), llamaReady(), requireGenerative() (+11 more)
 
 ### Community 234 - "terminal_cli.ts"
-Cohesion: 0.13
-Nodes (22): ref_node_string_decoder, argsForConversation(), core, createSession(), executableName(), executablePath(), fs, path (+14 more)
+Cohesion: 0.11
+Nodes (24): ref_node_string_decoder, argsForConversation(), core, createSession(), executableName(), executablePath(), fs, path (+16 more)
 
 ### Community 235 - "resources.test.js"
 Cohesion: 0.15
@@ -733,17 +729,17 @@ Nodes (10): build_app_resources, assert, { createPlanner }, fs, IGPU, os, path, 
 Cohesion: 0.40
 Nodes (5): devDependencies, electron, electron-builder, @types/node, typescript
 
-### Community 237 - "build.js"
-Cohesion: 0.22
-Nodes (8): compiler, fs, output, path, renderer, result, root, { spawnSync }
+### Community 237 - "ref_node_fs"
+Cohesion: 0.10
+Nodes (18): ref_node_fs, ref_node_path, compiler, fs, output, path, renderer, result (+10 more)
 
 ### Community 238 - "smoke-engines-ui.js"
 Cohesion: 0.17
 Nodes (12): {app,BrowserWindow}, engineDir, fs, gguf, main(), modelDir, os, path (+4 more)
 
-### Community 239 - "ref_node_os"
-Cohesion: 0.22
-Nodes (8): build_app_audio, ref_node_os, assert, audio, fs, os, path, test
+### Community 239 - "audio.test.js"
+Cohesion: 0.25
+Nodes (7): build_app_audio, assert, audio, fs, os, path, test
 
 ### Community 278 - "ADR: forks compatíveis do llama.cpp (Avalon, tandem.cpp)"
 Cohesion: 0.40
@@ -754,8 +750,8 @@ Cohesion: 0.17
 Nodes (9): build_app_control_api, assert, control, fs, http, MODELS, os, path (+1 more)
 
 ### Community 280 - "rodar-todos.js"
-Cohesion: 0.12
-Nodes (16): config, core, data, engines, fs, outDir, params, path (+8 more)
+Cohesion: 0.11
+Nodes (19): config, core, data, engines, fs, outDir, params, path (+11 more)
 
 ### Community 281 - "monitor.ts"
 Cohesion: 0.12
@@ -765,41 +761,41 @@ Nodes (10): Adapter, Conn, {execFile}, http, intList(), luidOf(), monitorScript(
 Cohesion: 0.18
 Nodes (8): build_app_cloud_bridge, assert, cloud, fs, os, path, { spawn }, test
 
-### Community 283 - "ref_node_assert"
-Cohesion: 0.20
-Nodes (9): ref_node_assert, ref_node_test, assert, engine, release, test, assert, pkg (+1 more)
+### Community 283 - "ref_node_test"
+Cohesion: 0.15
+Nodes (10): build_app_monitor_linux, ref_node_test, assert, engine, release, test, assert, ml (+2 more)
 
 ### Community 284 - "bateria-opencode.js"
 Cohesion: 0.20
 Nodes (8): fs, head, [model,out], path, repo, {spawn}, src, {TESTS}
 
-### Community 285 - "smoke-ui.js"
-Cohesion: 0.17
-Nodes (9): electron, {app,BrowserWindow}, fs, os, path, temporary, withModel, {contextBridge,ipcRenderer} (+1 more)
+### Community 285 - "ref_node_os"
+Cohesion: 0.12
+Nodes (14): build_app_engine_build, ref_node_os, {app,BrowserWindow}, fs, os, path, temporary, withModel (+6 more)
 
 ### Community 286 - "diagnostics.ts"
 Cohesion: 0.48
 Nodes (5): buildReport(), escapeRegExp(), gib(), redact(), yes()
 
 ### Community 287 - "allModels"
-Cohesion: 0.24
-Nodes (10): ggufAudio(), isAudioArchitecture(), detectHardware(), allModels(), availableModelDiskBytes(), draftModelsFor(), gpuDetails(), modelGuidance() (+2 more)
+Cohesion: 0.16
+Nodes (15): ggufAudio(), isAudioArchitecture(), detectHardware(), exe(), probeBuild(), allModels(), availableModelDiskBytes(), buildFor() (+7 more)
 
 ### Community 288 - "hardware.test.js"
 Cohesion: 0.29
 Nodes (5): build_app_hardware, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_hardware_detectgpu, assert, { detectGpu }, test
 
-### Community 289 - "validateSettings"
-Cohesion: 0.29
-Nodes (7): fitParams(), argsForModel(), validateSettings(), checkSettings(), llamaEnv(), parseExtraEnv(), parseFitOutput()
+### Community 289 - "fitParams"
+Cohesion: 0.50
+Nodes (4): fitParams(), llamaEnv(), parseExtraEnv(), parseFitOutput()
 
 ### Community 290 - "profiles.test.js"
 Cohesion: 0.20
 Nodes (9): build_app_profiles, build_app_role_engines, assert, fs, os, path, profiles, roles (+1 more)
 
-### Community 291 - "reviewer.test.js"
-Cohesion: 0.25
-Nodes (7): build_app_decider, build_app_reviewer, assert, decider, model, reviewer, test
+### Community 291 - "Atualização: dois modelos MoE novos"
+Cohesion: 0.50
+Nodes (4): Atualização: dois modelos MoE novos, Conclusão com perfis otimizados, Perfis otimizados, engine()
 
 ### Community 292 - "ADR: versão fixa do motor llama.cpp"
 Cohesion: 0.40
@@ -810,8 +806,8 @@ Cohesion: 0.18
 Nodes (9): build_app_admission, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_admission_createplanner, assert, { createPlanner }, fs, os, path, roles (+1 more)
 
 ### Community 294 - "updater.ts"
-Cohesion: 0.29
-Nodes (10): checkForUpdate(), engine, fs, isNewer(), linuxFormat(), packageName(), parseVersion(), path (+2 more)
+Cohesion: 0.23
+Nodes (14): request(), checkForUpdate(), downloadUpdate(), engine, fs, isNewer(), linuxFormat(), packageName() (+6 more)
 
 ### Community 295 - "createStarts"
 Cohesion: 0.50
@@ -822,20 +818,20 @@ Cohesion: 0.25
 Nodes (7): agent, bateria, description, mode, prompt, tools, $schema
 
 ### Community 297 - "core.test.js"
-Cohesion: 0.13
-Nodes (14): c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_core_iswithin, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_core_recommend, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_core_scanmodels, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_core_validatesettings, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_engine_assetfor, assert, {assetFor}, cli (+6 more)
+Cohesion: 0.07
+Nodes (25): build_app_benchmark, build_app_cli, build_app_core, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_benchmark_tune, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_core_defaults, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_core_iswithin, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_core_recommend, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_core_scanmodels (+17 more)
 
-### Community 298 - "/graphify"
-Cohesion: 0.20
-Nodes (9): For /graphify add and --watch, For /graphify query, For the commit hook and native AGENTS.md integration, For --update and --cluster-only, /graphify, Honesty Rules, Interpreter guard for subcommands, Usage (+1 more)
+### Community 298 - "Atualização: Qwen4-35B-A3B (Vulkan b13002)"
+Cohesion: 0.50
+Nodes (4): Atualização: Qwen4-35B-A3B (Vulkan b13002), Bateria, Conclusão, Perfil
 
 ### Community 300 - "smoke-engine.js"
 Cohesion: 0.22
 Nodes (10): c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_core_argsformodel, check(), {defaults,argsForModel}, freePort(), fs, http, main(), net (+2 more)
 
-### Community 301 - "smoke-external-cli-win.js"
-Cohesion: 0.20
-Nodes (8): build_app_terminal_cli, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_terminal_cli_powershellscript, assert, fs, os, path, { powershellScript }, { spawn }
+### Community 301 - "Atualização: Ternary Bonsai 2.5 27B (motor da PrismML)"
+Cohesion: 0.50
+Nodes (4): Atualização: Ternary Bonsai 2.5 27B (motor da PrismML), Bateria, Conclusão, Esforço medium
 
 ### Community 302 - "check-engine-release.js"
 Cohesion: 0.32
@@ -853,73 +849,57 @@ Nodes (9): effortArgs(), DEFAULTS, memoryArgs(), params, PORTS, PROFILE_FLAGS, r
 Cohesion: 0.70
 Nodes (5): gguf(), encode(), str(), u32(), u64()
 
-### Community 349 - "ref_node_path"
-Cohesion: 0.22
-Nodes (8): build_app_engine_build, ref_node_path, assert, build, fs, os, path, test
+### Community 349 - "9. Firewall"
+Cohesion: 0.50
+Nodes (4): 9. Firewall, Linux, macOS, Windows
 
 ### Community 350 - "starts.test.js"
 Cohesion: 0.25
 Nodes (5): build_app_starts, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_starts_createstarts, assert, { createStarts }, test
 
 ### Community 351 - "ref_node_child_process"
-Cohesion: 0.25
-Nodes (6): ref_node_child_process, fs, mountpoint, os, path, { spawnSync }
+Cohesion: 0.12
+Nodes (13): ref_node_child_process, fs, mountpoint, os, path, { spawnSync }, assert, fs (+5 more)
 
 ### Community 352 - "tune"
-Cohesion: 0.43
-Nodes (8): createSearch(), measure(), stage(), pickMoeCache(), scoreOf(), tune(), tuneVllm(), uniq()
-
-### Community 353 - "safe_exec.test.js"
-Cohesion: 0.25
-Nodes (7): assert, fs, os, path, root, { spawnSync }, test
-
-### Community 354 - "build_app_core"
 Cohesion: 0.29
-Nodes (5): build_app_core, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_benchmark_tune, {defaults}, fs, {tune}
+Nodes (11): createSearch(), measure(), stage(), pickMoeCache(), scoreOf(), tune(), tuneVllm(), uniq() (+3 more)
+
+### Community 353 - "electron"
+Cohesion: 0.50
+Nodes (3): electron, {contextBridge,ipcRenderer}, invoke()
+
+### Community 354 - "11. Local control API (DepTriagem)"
+Cohesion: 0.67
+Nodes (3): 11. Local control API (DepTriagem), PowerShell example, Turn it on
 
 ### Community 355 - "profile_import.test.js"
 Cohesion: 0.29
 Nodes (5): build_app_profile_import, c_users_celio_onedrive_app_e_projetos_llama_desktop_launcher_claude_worktrees_nervous_booth_9e6922_build_app_profile_import_parselegacyprofiles, assert, { parseLegacyProfiles }, test
 
-### Community 356 - "ref_node_fs"
-Cohesion: 0.29
-Nodes (6): ref_node_fs, cwd, file, fs, path, pkg
-
-### Community 357 - "request"
-Cohesion: 0.47
-Nodes (6): download(), request(), saveDownload(), downloadUpdate(), parseChecksums(), readText()
-
 ### Community 358 - "7. Examples"
 Cohesion: 0.40
 Nodes (5): 7. Examples, Linux/macOS with Bash and curl, Python (standard library), Streaming, Windows with PowerShell
 
-### Community 359 - "9. Firewall"
-Cohesion: 0.50
-Nodes (4): 9. Firewall, Linux, macOS, Windows
-
-### Community 360 - "linux"
-Cohesion: 0.50
-Nodes (4): linux, category, maintainer, target
-
 ## Knowledge Gaps
-- **895 isolated node(s):** `fs`, `path`, `os`, `http`, `{spawnSync}` (+890 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1398 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **906 isolated node(s):** `fs`, `path`, `os`, `http`, `{spawnSync}` (+901 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1411 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **237 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `ADR: API local de controle para o DepTriagem (antigo DevTools)` connect `README.md` to `state`, `main.ts`, `createPlanner`?**
-  _High betweenness centrality (0.143) - this node is a cross-community bridge._
+  _High betweenness centrality (0.160) - this node is a cross-community bridge._
 - **Why does `startServer()` connect `state` to `main.ts`, `README.md`, `launchMain`?**
-  _High betweenness centrality (0.066) - this node is a cross-community bridge._
+  _High betweenness centrality (0.075) - this node is a cross-community bridge._
 - **Why does `stopServer()` connect `main.ts` to `README.md`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+  _High betweenness centrality (0.069) - this node is a cross-community bridge._
 - **What connects `fs`, `path`, `os` to the rest of the system?**
-  _895 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _906 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `firewall.test.js` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
 - **Should `RendererApi` be split into smaller, more focused modules?**
   _Cohesion score 0.023255813953488372 - nodes in this community are weakly interconnected._
 - **Should `main.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.035842293906810034 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.03461538461538462 - nodes in this community are weakly interconnected._

@@ -32,6 +32,7 @@ const modelInfo=require('./model_info');
 const decisions=require('./decider');
 const control=require('./control_api');
 const monitor=require('./monitor');
+const monitorLinux=require('./monitor_linux');
 const cloud=require('./cloud_bridge');
 const audio=require('./audio');
 let audioGguf: any[]=[];
@@ -862,6 +863,7 @@ ipcMain.handle('rotate-control-token',e=>{validateSender(e);const current=contro
 // Monitor de conexões e recursos. Só encerra processos que o próprio launcher iniciou, um por vez, com confirmação.
 const slotHistory=new Map<string,{task: number; decoded: number; at: number}>();
 let cpuTimes: any=null;
+const linuxConnSeen=new Map<string,number>();
 function launcherServers() {
   const list: {role: string; label: string; pid: number|null; host: string; port: number; key: string|null; slots: boolean}[]=[];
   const keyFor=(scope: string)=>scope==='Local'?null:network.ensureKey(apiKeyPath());
@@ -876,7 +878,12 @@ ipcMain.handle('monitor-snapshot',async e=>{
   const ports=servers.map(s=>s.port);
   let sample: any=null,note: string|null=null;
   if(process.platform==='win32'){const out=await monitor.runScript(monitor.monitorScript(ports));sample=out?monitor.parseMonitor(out):null;if(!sample)note='Não foi possível ler os contadores do Windows.';}
-  if(!sample){const basic=monitor.basicSample(cpuTimes);cpuTimes=basic.cpuTimes;sample=basic.sample;if(process.platform!=='win32')note='Neste sistema o monitor mostra só RAM e CPU; VRAM e conexões TCP são lidas no Windows.';}
+  if(!sample){const basic=monitor.basicSample(cpuTimes);cpuTimes=basic.cpuTimes;sample=basic.sample;
+    if(process.platform==='linux'){
+      try{const extra=await monitorLinux.linuxSample(ports,{seen:linuxConnSeen});sample={...sample,adapters:extra.adapters,processes:extra.processes,connections:extra.connections};
+        note=[extra.adapters.length?null:'Nenhuma placa de vídeo lida: instale a nvtop 3.1 ou mais nova, ou use o driver amdgpu ou o nvidia-smi.',extra.connections.length?'No Linux, o início de cada conexão é a primeira leitura em que ela apareceu.':null].filter(Boolean).join(' ');}
+      catch{note='Não foi possível ler o /proc; o monitor mostra só RAM e CPU.';}
+    } else if(process.platform!=='win32')note='Neste sistema o monitor mostra só RAM e CPU; VRAM e conexões TCP são lidas no Windows e no Linux.';}
   const owned=new Map(servers.filter(s=>s.pid).map(s=>[s.pid,s]));
   const slots: any[]=[],slotErrors: any[]=[];
   await Promise.all(servers.filter(s=>s.slots).map(async s=>{const r=await monitor.fetchSlots(s.host,s.port,s.key);if(r.slots)slots.push(...monitor.summarizeSlots(r.slots,slotHistory,s.role,at));else slotErrors.push({role:s.role,error:r.error});}));
