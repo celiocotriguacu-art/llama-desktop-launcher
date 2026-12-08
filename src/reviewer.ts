@@ -1,13 +1,14 @@
 'use strict';
-// Revisor: um segundo llama-server generativo, sempre em loopback, para revisar o que o principal escreveu.
+// Revisor: um segundo llama-server generativo, local por padrão, para revisar o que o principal escreveu.
 // Roda inteiro no dispositivo escolhido (sem -fit): ou cabe, ou o launcher não inicia.
 const params=require('./params');
+const network=require('./network');
 
 const ALIAS='modelo-revisor';
 // 8081 é o padrão do campo "Revisor local" do DepTriagem.
 const PORTS=Object.freeze({first:8081,last:8089});
 const HOST='127.0.0.1';
-const DEFAULTS=Object.freeze({device:'',context:'8192'});
+const DEFAULTS=Object.freeze({device:'',context:'8192',host:HOST});
 // O driver da AMD reinicia quando um lote passa de 2 s na placa. Com o modelo inteiro no Vulkan, 128 passou
 // nos testes da RX 6600 e da integrada; 512 derruba modelos densos.
 const VULKAN_UBATCH=128;
@@ -20,7 +21,9 @@ function validateOptions(options: any={}) {
   if(!DEVICE.test(device))throw Error('Dispositivo do revisor inválido.');
   const context=Number(options.context??DEFAULTS.context);
   if(!Number.isInteger(context)||context<1024||context>131072)throw Error('Contexto do revisor deve ficar entre 1024 e 131072 tokens.');
-  return {device,context:String(context)};
+  const host=String(options.host??DEFAULTS.host);
+  if(network.scopeOf(host)===null)throw Error('Endereço de rede do revisor inválido.');
+  return {device,context:String(context),host};
 }
 function requireModel(model: any) {
   if(model?.decision||(model?.engine||'llamacpp')!=='llamacpp')throw Error('Escolha um modelo GGUF que gere texto para o revisor.');
@@ -38,11 +41,13 @@ function memoryArgs(options: any,profile: any={}) {
   }
   return a;
 }
-function serverArgs(model: any,options: any,port: number,profile: any={}) {
+function serverArgs(model: any,options: any,port: number,profile: any={},keyPath: string | null=null) {
   requireModel(model);
   if(!Number.isInteger(port)||port<1||port>65535)throw Error('Porta do revisor inválida.');
   // O esforço fica fora de memoryArgs: o llama-fit-params não conhece essas opções.
-  return ['-m',model.path,...memoryArgs(options,profile),...params.effortArgs(profile),'--parallel','1','--alias',ALIAS,'--host',HOST,'--port',String(port)];
+  const {host}=validateOptions(options);
+  if(host!==HOST&&!keyPath)throw Error('Chave de API obrigatória na rede.');
+  return ['-m',model.path,...memoryArgs(options,profile),...params.effortArgs(profile),'--parallel','1','--alias',ALIAS,'--host',host,'--port',String(port),...(host!==HOST?['--api-key-file',keyPath]:[])];
 }
 
 module.exports={ALIAS,PORTS,HOST,DEFAULTS,VULKAN_UBATCH,validateOptions,requireModel,memoryArgs,serverArgs};

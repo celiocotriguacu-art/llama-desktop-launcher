@@ -416,7 +416,7 @@ let reviewerCheck: {key: string; result: {level: string; text: string} | null}={
 function plainError(e: any){return String(e?.message||e).replace(/^Error invoking remote method '[^']+': (?:Error: )?/,'');}
 function reviewerMessage(text: string,error=false){const box=$('reviewer-message');box.textContent=text;box.classList.toggle('error',error);}
 async function reviewerAction(fn: () => Promise<any>){try{await fn();}catch(e){reviewerMessage(plainError(e),true);}}
-function reviewerOptions(){return {device:$('reviewer-device').value,context:$('reviewer-context').value.trim()};}
+function reviewerOptions(){return {device:$('reviewer-device').value,context:$('reviewer-context').value.trim(),host:$('reviewer-host').value||'127.0.0.1'};}
 function deviceName(device: string,role: Role='reviewer'){const found=roleDevices[role].list?.find(x=>x.name===device);return device==='cpu'?'CPU':found?`${found.name} (${found.description})`:device||'automático';}
 function updateReviewerStart(){
   const s=snapshot;if(!s)return;
@@ -451,10 +451,15 @@ function fillReviewer(s: any){
   deviceSelect.replaceChildren(...deviceOptions('reviewer'));
   if(wanted&&![...deviceSelect.options].some(o=>o.value===wanted))deviceSelect.append(option(wanted,wanted));deviceSelect.value=wanted;
   if(!$('reviewer-context').value||r.active)$('reviewer-context').value=r.active?.context||cfg.context||'8192';
-  for(const id of ['reviewer-model','reviewer-device','reviewer-context'])$(id).disabled=running;
+  const hostSelect=$('reviewer-host'),host=r.active?.host||(hostSelect.dataset.ready?hostSelect.value:cfg.host)||'127.0.0.1';
+  hostSelect.dataset.ready='1';
+  hostSelect.replaceChildren(...s.accessOptions.map(item=>option(item.host,item.name)));
+  hostSelect.value=s.accessOptions.some(item=>item.host===host)?host:'127.0.0.1';
+  $('reviewer-network').hidden=hostSelect.value==='127.0.0.1';
+  for(const id of ['reviewer-model','reviewer-device','reviewer-context','reviewer-host'])$(id).disabled=running;
   fillReviewerEffort(s);
   $('start-reviewer').hidden=running;$('check-reviewer').hidden=running;$('stop-reviewer').hidden=!running;$('copy-reviewer-endpoint').hidden=!ready;
-  $('reviewer-badge').textContent=ready?'Ativo · Local':running?'Carregando…':'Parado';
+  $('reviewer-badge').textContent=ready?`Ativo · ${r.active.scope||'Local'}`:running?'Carregando…':'Parado';
   $('reviewer-endpoint').hidden=!ready;$('reviewer-endpoint').textContent=ready?`API: ${r.active.endpoint} · Modelo API: ${r.active.modelId} · ${r.active.name} · ${deviceName(r.active.device)} · contexto ${r.active.context}${r.active.effort?` · esforço ${effortText[r.active.effort]||r.active.effort}`:''}`:'';
   scheduleReviewerCheck();fillTrio(s);
 }
@@ -506,6 +511,8 @@ for(const role of ['reviewer','decider'] as Role[])$(`${role}-engine`).onchange=
 for(const id of ['reviewer-model','reviewer-device'])$(id).onchange=()=>{scheduleReviewerCheck();if(id==='reviewer-model'&&snapshot)fillReviewerEffort(snapshot);};
 $('reviewer-context').oninput=()=>scheduleReviewerCheck();
 $('check-reviewer').onclick=()=>{reviewerCheck.key='';scheduleReviewerCheck();};
+$('reviewer-host').onchange=()=>{$('reviewer-network').hidden=$('reviewer-host').value==='127.0.0.1';};
+$('copy-reviewer-key').onclick=()=>reviewerAction(async()=>{await window.llama.copyKey();reviewerMessage('Chave copiada.');});
 $('start-reviewer').onclick=()=>reviewerAction(async()=>{const path=$('reviewer-model').value;if(!path)throw Error('Escolha o modelo revisor.');
   $('start-reviewer').disabled=true;reviewerMessage('Conferindo a memória e carregando o revisor…');$('reviewer-log').textContent='';
   try{await window.llama.startReviewer(path,reviewerOptions());reviewerMessage('Revisor pronto. Use o link da API no seu cliente (no DepTriagem, campo Revisor local).');}

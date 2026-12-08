@@ -205,7 +205,7 @@ O **Registro do motor**, abaixo dos botões, mostra a saída do motor e as mensa
 
 ### Revisor: um segundo modelo
 
-O card **Modelo revisor** roda um segundo GGUF que gera texto, para revisar o que o principal escreveu. Ele escuta só em `127.0.0.1`, na primeira porta livre entre 8081 e 8089, e responde na API do OpenAI com o modelo `modelo-revisor`.
+O card **Modelo revisor** roda um segundo GGUF que gera texto, para revisar o que o principal escreveu. Por padrão, ele escuta em `127.0.0.1` sem chave. Para compartilhar, selecione um endereço de LAN ou Tailscale em **Endereço de acesso** e use **Copiar chave** para obter a chave da API do Launcher. O revisor usa a primeira porta livre entre 8081 e 8089 e responde na API compatível com OpenAI como `modelo-revisor`.
 
 1. Escolha o modelo, o dispositivo e o contexto (8192 por padrão). Em **Automático**, o launcher prefere a placa dedicada, depois a GPU integrada e, por último, a CPU, conforme a folga de memória.
 2. Leia a linha de memória. **Cabe**: há folga. **No limite**: inicia, mas pode ficar lento. **Não cabe**: o botão fica desligado e o launcher recusa o início. **Sem medição**: avisa e deixa iniciar. **Medir de novo** refaz a conta depois que você fecha outros programas.

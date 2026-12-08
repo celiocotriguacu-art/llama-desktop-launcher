@@ -29,7 +29,7 @@ Choose the **Endereço de acesso** (access address) before clicking **Iniciar se
 Right below it, the **Em uso** (In use) line shows the server's real values, such as `Em uso: contexto 32768 · camadas na GPU 25/25 · sessões 2`. With context on Auto, the engine picks the size; use the number from that line (divided by the simultaneous sessions) as the client's context limit. Speculative decoding and the other profile settings do not change the API.
 
 - **Direct API:** port **8080** on the chosen address or, if it is busy, the first free one between **8100 and 8180**. **Copiar link da API** copies the address ending in `/v1`.
-- **Reviewer:** the first free port between **8081 and 8089**, always on `127.0.0.1` and without a key, with the model `modelo-revisor`. In DepTriagem, use the **Revisor local** field.
+- **Reviewer:** the first free port between **8081 and 8089**, on `127.0.0.1` without a key by default, or on the selected LAN or Tailscale address with the Launcher API key, with the model `modelo-revisor`. In DepTriagem, use the **Revisor local** field.
 - **Decider:** the first free port between **8090 and 8098**.
 - **Shared API:** with LAN or Tailscale, a second port between **8181 and 8280**, shown as **API compartilhada**.
 - **Local bridge:** when you click **Abrir no navegador** (Open in browser) with network access, the launcher opens the interface through a `127.0.0.1` port that is already authenticated. It only serves this computer.

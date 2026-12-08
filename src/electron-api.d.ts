@@ -92,7 +92,7 @@ interface RendererApi {
   testDecider(input: { state: string; question: string; options: string }): Promise<{ headline: string; rows: [string, number][]; ms: number }>;
   onDeciderLog(callback: (value: string) => void): void;
   onDeciderStopped(callback: (value: number | string | null) => void): void;
-  startReviewer(modelPath: string, options: { device: string; context: string }): Promise<any>;
+  startReviewer(modelPath: string, options: { device: string; context: string; host?: string }): Promise<any>;
   stopReviewer(): Promise<boolean>;
   checkReviewer(modelPath: string, options: { device: string; context: string }): Promise<{ device: string; result: MemoryVerdict }>;
   copyReviewerEndpoint(): Promise<string>;

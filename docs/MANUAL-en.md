@@ -205,7 +205,7 @@ The **Registro do motor** (engine log), below the buttons, shows the engine outp
 
 ### Reviewer: a second model
 
-The **Modelo revisor** (reviewer model) card runs a second text-generating GGUF to review what the main model wrote. It listens only on `127.0.0.1`, on the first free port between 8081 and 8089, and answers on the OpenAI API as `modelo-revisor`.
+The **Modelo revisor** (reviewer model) card runs a second text-generating GGUF to review what the main model wrote. By default it listens on `127.0.0.1` without a key. Choose a LAN or Tailscale address in **Endereço de acesso** to share it, and use **Copiar chave** to get the Launcher API key. The reviewer uses the first free port between 8081 and 8089 and serves the OpenAI-compatible model `modelo-revisor`.
 
 1. Choose the model, the device and the context (8192 by default). With **Automático** (automatic), the launcher prefers the dedicated card, then the integrated GPU and finally the CPU, according to the memory headroom.
 2. Read the memory line. **Cabe** (fits): there is headroom. **No limite** (tight): it starts but may be slow. **Não cabe** (does not fit): the button is disabled and the launcher refuses to start it. **Sem medição** (not measured): it warns and lets you start. **Medir de novo** (measure again) repeats the check after you close other programs.

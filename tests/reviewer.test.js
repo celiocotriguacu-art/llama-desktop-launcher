@@ -34,7 +34,17 @@ test('o revisor recusa modelos de decisão, outros motores e opções inválidas
   assert.throws(() => reviewer.serverArgs({ ...model, engine: 'vllm' }, {}, 8081), /GGUF/);
   assert.throws(() => reviewer.validateOptions({ context: 512 }), /Contexto/);
   assert.throws(() => reviewer.validateOptions({ device: 'cpu --host x' }), /Dispositivo/);
-  assert.deepEqual(reviewer.validateOptions({}), { device: '', context: '8192' });
+  assert.deepEqual(reviewer.validateOptions({}), { device: '', context: '8192', host: '127.0.0.1' });
+});
+
+test('o revisor de rede exige arquivo de chave e usa o IP escolhido', () => {
+  const opts = { host: '100.64.0.5' };
+  assert.throws(() => reviewer.serverArgs(model, opts, 8081), /obrigatória/);
+  const args = reviewer.serverArgs(model, opts, 8081, {}, 'key.txt');
+  assert.equal(args[args.indexOf('--host') + 1], opts.host);
+  assert.equal(args[args.indexOf('--api-key-file') + 1], 'key.txt');
+  assert.ok(!reviewer.serverArgs(model, {}, 8081, {}, 'key.txt').includes('--api-key-file'));
+  assert.throws(() => reviewer.serverArgs(model, { host: '0.0.0.0' }, 8081, {}, 'key.txt'), /Endereço/);
 });
 
 test('revisor e decisor têm faixas de porta separadas', () => {

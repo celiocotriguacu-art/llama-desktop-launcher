@@ -27,7 +27,7 @@ Escolha o **Endereço de acesso** antes de clicar em **Iniciar servidor**. Depoi
 Logo abaixo, a linha **Em uso** mostra os valores reais do servidor, como `Em uso: contexto 32768 · camadas na GPU 25/25 · sessões 2`. Com o contexto em Auto, o motor escolhe o tamanho; use o número dessa linha (dividido pelas sessões simultâneas) como limite de contexto no cliente. Decodificação especulativa e os demais ajustes do perfil não mudam a API.
 
 - **API direta:** a porta **8080** no endereço escolhido ou, se ela estiver ocupada, a primeira livre entre **8100 e 8180**. **Copiar link da API** copia o endereço terminado em `/v1`.
-- **Revisor:** a primeira porta livre entre **8081 e 8089**, sempre em `127.0.0.1` e sem chave, com o modelo `modelo-revisor`. No DepTriagem, use o campo **Revisor local**.
+- **Revisor:** a primeira porta livre entre **8081 e 8089**, em `127.0.0.1` sem chave por padrão ou no endereço LAN ou Tailscale escolhido com a chave da API do Launcher, com o modelo `modelo-revisor`. No DepTriagem, use o campo **Revisor local**.
 - **Decisor:** a primeira porta livre entre **8090 e 8098**.
 - **API compartilhada:** com LAN ou Tailscale, uma segunda porta entre **8181 e 8280**, mostrada como **API compartilhada**.
 - **Ponte local:** quando você clica em **Abrir no navegador** com acesso em rede, o launcher abre a interface por uma porta local de `127.0.0.1` que já autentica. Ela só serve para este computador.
